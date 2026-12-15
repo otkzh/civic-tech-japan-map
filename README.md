@@ -43,8 +43,8 @@
 
 - `index.html` / `assets/` — 地図サイト本体（GitHub Pagesで公開、外部CDN不使用）
 - `favicon.ico` / `favicon-32.png` / `apple-touch-icon.png` / `ogp.png` — アイコンとOGP画像
-- `civic-tech-groups-japan_20261216_v8.csv` / `.xlsx` — 団体リスト本体367件（うち関連団体64件）
-- `group-reports_20261216_v5.md` / `.json` — 団体レポート全367件
+- `civic-tech-groups-japan_20261216_v9.csv` / `.xlsx` — 団体リスト本体367件（うち関連団体64件）
+- `group-reports_20261216_v6.md` / `.json` — 団体レポート全367件
 - `prefecture-summaries_20261215_v4.md` / `.json` — 都道府県概要
 - `events_20261215_v2.json` / `.csv` — イベント184件（団体紐付け付き）
 
