@@ -191,7 +191,7 @@ dl.report dd{margin:5px 0 0;font-size:14.5px;line-height:1.8;white-space:pre-wra
 /* 団体概要・レポートの回遊（読み終わった後の末尾だけに置く） */
 .rec-progress-box{border:1px solid #bcd8d0;background:#eef6f3;
   border-radius:12px;padding:10px 12px;margin:0 0 14px;min-width:0}
-.rec-progress{display:flex;align-items:center;gap:8px;min-width:0;
+.rec-progress{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;
   font-size:12.5px;color:var(--sub);line-height:1.5}
 .rec-progress>span:first-child,.rec-progress>span:last-child{white-space:nowrap}
 .rec-progress b{color:var(--accent);font-size:15px}
@@ -437,6 +437,41 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
   color:var(--accent);border-radius:999px;padding:3px 11px;font-size:12.5px;
   font-weight:700;min-height:30px;max-width:100%;overflow-wrap:anywhere}
 .group-tags button:hover{border-color:var(--accent)}
+.group-tags button.tag-more{background:var(--panel);border-style:dashed;color:var(--sub)}
+.group-tags .tag-extra{display:contents}
+.group-tags .tag-extra[hidden]{display:none}
+/* タグ一覧：分類ごとのクラウド＋タグ名の絞り込み */
+.tag-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.tag-tools input{flex:1 1 200px;height:40px;border:1px solid var(--line);
+  border-radius:9px;background:var(--panel);padding:0 12px;font-size:14px}
+.tag-tools select{height:40px;border:1px solid var(--line);border-radius:9px;
+  background:var(--panel);padding:0 10px;font-size:14px}
+.tag-cat{margin-top:20px}
+.tag-cat h3{font-size:16px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.tag-cat h3 .n{font-size:12px;color:var(--sub);font-weight:400;margin-left:6px}
+.tag-cat .tag-cloud{margin:8px 0 0}
+.tag-home-cat{margin-top:14px}
+.tag-home-cat h4{margin:0;font-size:13px;color:var(--sub);
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif}
+.tag-home-cat .tag-cloud{margin:4px 0 0}
+/* レポート一覧：ランダム閲覧・並び順・既読の表示切替 */
+.report-tools{border:1px solid #bcd8d0;background:#eef6f3;border-radius:12px;
+  padding:12px;margin:12px 0;min-width:0}
+.report-tools .rec-progress-box{border:0;background:none;padding:0;margin:0 0 10px}
+.report-tools-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.report-tools-row select{height:38px;border:1px solid var(--line);border-radius:9px;
+  background:var(--panel);padding:0 10px;font-size:13.5px}
+.report-tools .sub{margin:8px 0 0}
+/* 記事遷移のアンカー：ペイン先頭とレポートの節が画面上端に張り付かないように */
+.panel{scroll-margin-top:10px}
+.panel h2{scroll-margin-top:10px}
+.report-body h3{scroll-margin-top:14px}
+/* 非同期で本文が伸びたとき、ブラウザのスクロールアンカリング補正で
+   表示位置が本文途中へずれるのを防ぐ（遷移先は常に先頭から） */
+html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
+/* 出典はURL文字列ではなく「ページタイトル（ドメイン）」で表示する */
+.report-body li a,.src-link{word-break:normal;overflow-wrap:anywhere}
+.src-domain{color:var(--sub);font-size:.92em}
 .city-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .city-chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;
   padding:4px 12px;font-size:13px;min-height:32px}
@@ -530,8 +565,8 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
 <footer>
 <details class="about"><summary>データについて（判定基準・出典・注記）— 団体リスト v9（2026-12-16、367件）／イベント184件</summary><div class="about-body">
   境界データ：「国土数値情報（行政区域データ）」（国土交通省）を加工して作成（geolonia/japanese-admins 経由、2026年1月1日時点の行政区域、形状を間引き・軽量化）。地図は境界ポリゴンのみで描画しており、位置は概略です。<br>
-  団体データ：全国シビックテック団体リスト v9（2026-12-16、367件。活動中188／不明83／終了96。通常収録303件＋関連団体64件）。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件を追加し、追加分の活動状況・公式URL・活動地域を調査済みです。名前に「Code for」「Civictech／Civic Tech」「シビックテック」を含むものはシビックテック団体として通常収録し、団体かプロジェクトか判断が微妙なものは「関連団体」として収録しています（上部の収録区分チップで切り替えられます）。活動状況はWeb・ニュース・ブログ・SNSの発信をもとに判定したもので、「不明」は発信が確認できない団体、「終了」には最終確認が古いため終了と判定した団体（存続の可能性を否定するものではありません）を含みます。市区町村は活動地域の記載から特定できた団体のみ割り当てています（推測では割り当てていません）。各団体の出典URLは概要とレポート内に記載しています。個人名は、代表者・理事・発起人や登壇者など公開情報で氏名と役割が明記されている人のみを掲載し、一般参加者・未成年・個人の連絡先・家族など私的事情は載せない基準で全件を点検し、v8でキーパーソン・連絡先欄とレポート本文を修正しました（活動名義がある人は活動名義で表記）。<br>
-  団体レポート：全367件に作成（平均約2,730字）。v5収録の280件は平均約3,066字で、公開情報が限られる36件は水増しせず短めにし、理由をレポート冒頭に明記しています。構成は概要／成り立ち・沿革／主な活動と代表事例／近年の動き／キーパーソンと運営体制／地域における位置づけ・他団体との関係／現状と課題・今後の見通し／出典です。v7で追加した87件は平均約1,649字で、概要／成り立ち・沿革／主な活動／近年の動き／キーパーソン／出典の構成とし、確認できていない事項は推測で埋めず本文に明記しています。追加87件は概要タブにも出典URLと活動状況の判定根拠を示しています。<br>
+  団体データ：全国シビックテック団体リスト v9（2026-12-16、367件。活動中188／不明83／終了96。通常収録303件＋関連団体64件）。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件を追加し、追加分の活動状況・公式URL・活動地域を調査済みです。名前に「Code for」「Civictech／Civic Tech」「シビックテック」を含むものはシビックテック団体として通常収録し、団体かプロジェクトか判断が微妙なものは「関連団体」として収録しています（上部の収録区分チップで切り替えられます）。活動状況はWeb・ニュース・ブログ・SNSの発信をもとに判定したもので、「不明」は発信が確認できない団体、「終了」には最終確認が古いため終了と判定した団体（存続の可能性を否定するものではありません）を含みます。市区町村は活動地域の記載から特定できた団体のみ割り当てています（推測では割り当てていません）。各団体の出典は概要とレポート内に、ページタイトルとドメインで記載しています。個人名は、代表者・理事・発起人や登壇者など公開情報で氏名と役割が明記されている人のみを掲載し、一般参加者・未成年・個人の連絡先・家族など私的事情は載せない基準で全件を点検し、v8でキーパーソン・連絡先欄とレポート本文を修正しました（活動名義がある人は活動名義で表記）。<br>
+  団体レポート：全367件に作成（平均約2,730字）。v5収録の280件は平均約3,066字で、公開情報が限られる36件は水増しせず短めにし、理由をレポート冒頭に明記しています。構成は概要／成り立ち・沿革／主な活動と代表事例／近年の動き／キーパーソンと運営体制／地域における位置づけ・他団体との関係／現状と課題・今後の見通し／出典です。v7で追加した87件は平均約1,649字で、概要／成り立ち・沿革／主な活動／近年の動き／キーパーソン／出典の構成とし、確認できていない事項は推測で埋めず本文に明記しています。追加87件は概要タブにも出典と活動状況の判定根拠を示しています。<br>
   イベントデータ：各地のシビックテック関連イベント184件（開催予定73件／開催済み110件／中止1件、2026年9月15日〜2027年3月開催分、2026年12月15日時点の調査）。うち94件は収録団体50件に紐付け、残り90件は自治体・大学などリスト外主催の関連イベントです。日時・会場・参加費など確認できなかった項目は「未確認」と表示しています。申込方法や最新の開催可否は、申込・出典リンク先で確認してください。地図の「イベント」表示では開催予定のみを市区町村の中心に橙の○で示し（会場の正確な位置ではありません）、オンラインのみの開催予定は地図に出さず件数を凡例に注記しています。複数日のイベントは見出しに「○日間 開始〜終了」、応募・申込の締切が分かるものは「締切 ○/○・あと○日」（基準日2026年12月15日時点）を表示し、カレンダーでは締切日にも赤い印を置いています。締切が確認できない応募系は「締切未確認」と明記します。
 </div></details>
 <div class="footer-brand">
@@ -548,6 +583,7 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
 <script src="assets/events.js"></script>
 <script src="assets/slugs.js"></script>
 <script src="assets/recommend-data.js"></script>
+<script src="assets/source-titles.js"></script>
 <script>
 (function(){
 "use strict";
@@ -562,7 +598,7 @@ EVENTS.forEach(function(e){EV_BY_ID[e.event_id]=e;});
 GROUPS.forEach(function(g){GROUP_BY_NAME[g.name]=g;});
 var state={status:"all",cat:"all",mode:"home",pref:null,muni:null,group:null,groupTab:"overview",
   mapLayer:"groups",panelKind:"home",cityEvent:null,
-  back:null,reportFilters:{q:"",pref:"all",status:"all"},
+  back:null,reportFilters:{q:"",pref:"all",status:"all",sort:"unread",showRead:false},
   eventFilters:{q:"",pref:"all",status:"開催予定",online:"all"},eventBack:null,
   eventView:"list",calY:2026,calM:12,calDay:"2026-12-15"};
 var svg=document.getElementById("map"), panel=document.getElementById("panel");
@@ -1208,7 +1244,7 @@ var currentContext=null;      /* 表示中画面の検索文脈 */
 var pendingSection=null;      /* レポートの節アンカー */
 var searchSavedScroll=null;   /* 検索結果のスクロール位置 */
 var focusState=null;          /* 地図の強調対象 */
-var QUERY_ORDER=["q","type","status","cat","pref","city","from","to","sort","view",
+var QUERY_ORDER=["q","type","status","cat","pref","city","from","to","sort","read","view",
   "layer","online","month","day","dfrom","lat","lng","z"];
 function buildQuery(q){
   var parts=[];
@@ -1217,6 +1253,83 @@ function buildQuery(q){
   return parts.length?"?"+parts.join("&"):"";}
 function hashFor(path,query,section){
   return "#"+path+buildQuery(query)+(section?"#"+section:"");}
+/* ---- スクロール位置 ----
+   記事（団体概要・レポート・イベント詳細）や一覧へ進むときは、前の画面の
+   スクロール位置を引き継がず、ペイン先頭（見出しのアンカー位置）から
+   即座に表示する。戻る操作（ブラウザの戻る／画面内の「戻る」）では、
+   その画面を離れたときの位置（ペイン内スクロール＋ページスクロール）を
+   ルートごとに復元する。レポート本文や検索結果のように非同期で高さが
+   変わる画面は、読み込み後にもう一度復元を試みる（その間に読者が
+   スクロールしていたら上書きしない）。 */
+try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}
+var scrollByRoute={},currentScrollKey=null,scrollRestoreArmed=false,
+  pendingScrollRestore=null,deferredScrollRestore=null,scrollKeepOnce=false,
+  topScrollGuard=null;
+function routeScrollKey(path,query){
+  var q={};Object.keys(query||{}).forEach(function(k){
+    if(["lat","lng","z","layer"].indexOf(k)<0)q[k]=query[k];});
+  return path+buildQuery(q);}
+function captureScroll(){
+  if(currentScrollKey)
+    scrollByRoute[currentScrollKey]={panel:panel.scrollTop,y:window.scrollY};}
+function armScrollRestore(){scrollRestoreArmed=true;}
+function applyScrollRestore(pos){
+  panel.scrollTop=pos.panel;window.scrollTo(0,pos.y);
+  deferredScrollRestore={panel:pos.panel,y:pos.y,
+    panelAt:panel.scrollTop,yAt:window.scrollY};}
+function reapplyDeferredScroll(){
+  var d=deferredScrollRestore;if(!d)return;
+  if(Math.abs(panel.scrollTop-d.panelAt)<=2&&
+     Math.abs(window.scrollY-d.yAt)<=2){
+    panel.scrollTop=d.panel;window.scrollTo(0,d.y);}
+  deferredScrollRestore=null;}
+function restoreScrollIfPending(){
+  if(!pendingScrollRestore)return false;
+  var pos=pendingScrollRestore;pendingScrollRestore=null;
+  applyScrollRestore(pos);return true;}
+function alignPanelTop(){
+  panel.scrollTop=0;
+  var h=panel.querySelector("h2");
+  if(h&&!h.id)h.id="panelTitle";
+  if(window.innerWidth<=900){
+    panel.scrollIntoView({behavior:"auto",block:"start"});
+  }else{
+    var rect=panel.getBoundingClientRect();
+    if(rect.top<0||rect.top>window.innerHeight*0.6)
+      window.scrollTo(0,window.scrollY+rect.top-10);
+  }
+}
+/* 新規遷移の直後は、非同期描画（レポート本文の読み込み）や地図の高さ
+   変化でレイアウトが確定するまで先頭位置を守る。読者が自分で
+   スクロールしたら（wheel/touchmove/キー）即座に解除する。 */
+function armTopScrollGuard(){
+  topScrollGuard={key:currentScrollKey,until:Date.now()+5000,userMoved:false};
+  [0,60,350].forEach(function(ms){
+    setTimeout(settleTopScroll,ms);});
+  if(window.requestAnimationFrame)
+    requestAnimationFrame(function(){requestAnimationFrame(settleTopScroll);});
+}
+function settleTopScroll(){
+  var g=topScrollGuard;
+  if(!g||g.userMoved||Date.now()>g.until||g.key!==currentScrollKey)return;
+  if(pendingScrollRestore||deferredScrollRestore)return;
+  alignPanelTop();
+}
+["wheel","touchmove"].forEach(function(ev){
+  window.addEventListener(ev,function(){
+    if(topScrollGuard)topScrollGuard.userMoved=true;
+  },{passive:true});});
+window.addEventListener("keydown",function(e){
+  if(topScrollGuard&&["ArrowDown","ArrowUp","PageDown","PageUp"," ","End","Home"]
+      .indexOf(e.key)>=0)topScrollGuard.userMoved=true;});
+function scrollPanelToTop(){
+  if(scrollKeepOnce){scrollKeepOnce=false;topScrollGuard=null;
+    panel.scrollTop=0;return;}
+  if(restoreScrollIfPending()){topScrollGuard=null;return;}
+  deferredScrollRestore=null;
+  alignPanelTop();
+  armTopScrollGuard();
+}
 function canonicalURL(path,query){
   /* 紹介用リンク。検索文脈（from等）と地図位置は含めない正規URL */
   var q={};
@@ -1233,6 +1346,15 @@ function syncRoute(path,query,title,opts){
   pendingContext=null;
   currentContext=ctx||null;
   if(ctx)Object.keys(ctx).forEach(function(k){if(q[k]==null)q[k]=ctx[k];});
+  var newScrollKey=routeScrollKey(path,q);
+  if(newScrollKey!==currentScrollKey){
+    captureScroll();
+    deferredScrollRestore=null;
+    pendingScrollRestore=scrollRestoreArmed
+      ?(scrollByRoute[newScrollKey]||null):null;
+    currentScrollKey=newScrollKey;
+  }
+  scrollRestoreArmed=false;
   currentRoute={path:path,query:q,title:title||"全国シビックテック団体マップ"};
   document.title=title?title+" | 全国シビックテック団体マップ"
     :"全国シビックテック団体マップ";
@@ -1257,6 +1379,7 @@ function replaceRouteQuery(patch){
   Object.keys(patch).forEach(function(k){
     if(patch[k]==null||patch[k]==="")delete q[k];else q[k]=patch[k];});
   currentRoute.query=q;
+  currentScrollKey=routeScrollKey(currentRoute.path,q);
   if(routeSuppress)return;
   var hash=hashFor(currentRoute.path,q);
   var curHash2=location.hash;
@@ -1339,6 +1462,7 @@ function bindSearchBack(){
     var params={};Object.keys(currentContext).forEach(function(k){
       if(k==="from")return;
       params[k==="dfrom"?"from":k]=currentContext[k];});
+    armScrollRestore();
     showSearch(params,{restoreScroll:true});});}
 
 /* ---- 地図フォーカス ---- */
@@ -1820,13 +1944,13 @@ function showSearch(params,opts){
       panel.scrollTop=searchSavedScroll.panel;
       window.scrollTo(0,searchSavedScroll.y);
     }
+    if(opts.restoreScroll)reapplyDeferredScroll();
   }
   if(params.q&&!allReportsLoaded){
     loadAllReports(render);
   }else render();
-  if(!opts.restoreScroll)panel.scrollTop=0;
-  if(window.innerWidth<=900&&!opts.restoreScroll)
-    panel.scrollIntoView({behavior:"smooth",block:"start"});
+  if(opts.restoreScroll)restoreScrollIfPending();
+  else scrollPanelToTop();
 }
 
 /* ---- 団体一覧・テーマ・イベント詳細 ---- */
@@ -1864,7 +1988,7 @@ function showGroupList(opts){
   document.getElementById("glTags").addEventListener("click",showTagList);
   document.getElementById("glSearch").addEventListener("click",function(){
     showSearch({type:"groups"});});
-  bindCards();panel.scrollTop=0;
+  bindCards();scrollPanelToTop();
 }
 function showTopicList(){
   state.mode="topics";state.panelKind="topics";state.cityEvent=null;
@@ -1882,7 +2006,7 @@ function showTopicList(){
   document.getElementById("backHome").addEventListener("click",goHome);
   panel.querySelectorAll("[data-topic]").forEach(function(b){
     b.addEventListener("click",function(){showTopic(b.getAttribute("data-topic"));});});
-  bindCards();panel.scrollTop=0;
+  bindCards();scrollPanelToTop();
 }
 function showTopic(slug){
   state.topicSlug=slug;
@@ -1908,9 +2032,9 @@ function showTopic(slug){
     '<h3 class="sec">イベント（'+events.length+'件）</h3>'+
     (events.length?eventCardsHTML(events)
       :'<p class="empty">該当するイベントはありません。</p>');
-  document.getElementById("backTopics").addEventListener("click",showTopicList);
-  bindCards();panel.scrollTop=0;
-  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+  document.getElementById("backTopics").addEventListener("click",function(){
+    armScrollRestore();showTopicList();});
+  bindCards();scrollPanelToTop();
 }
 /* ---- タグ ---- */
 function showTagList(){
@@ -1920,13 +2044,44 @@ function showTagList(){
   var list=recTagIndex().list;
   panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
     '<h2>タグ一覧</h2><p class="sub">テーマ・活動内容のタグ'+list.length+
-    '種類。文字の大きさは団体の数です。タグをタップすると、そのタグの'+
-    '団体一覧へ進みます。タグは活動内容のキーワードから機械的に付けた'+
-    '目安で、団体の自己申告ではありません。</p>'+
+    '種類を、分類ごとに表示しています。文字の大きさは団体の数です。'+
+    'タグをタップすると、そのタグの団体一覧へ進みます。タグは活動内容の'+
+    'キーワードから機械的に付けた目安で、団体の自己申告ではありません。</p>'+
     shareRowHTML("/tags/",{},"タグ一覧")+
-    tagCloudHTML();
+    '<div class="tag-tools"><input id="tagFilter" type="search" '+
+    'placeholder="タグ名で絞り込み（例：保育、バス、猫）" aria-label="タグ名で絞り込み">'+
+    '<select id="tagSort" aria-label="タグの並び順">'+
+    '<option value="count">団体の多い順</option>'+
+    '<option value="name">名前順</option></select></div>'+
+    '<p class="sub" id="tagFilterCount"></p><div id="tagCats"></div>';
   document.getElementById("backHome").addEventListener("click",goHome);
-  bindTags(panel);panel.scrollTop=0;
+  var filterEl=document.getElementById("tagFilter"),
+      sortEl=document.getElementById("tagSort"),
+      catsEl=document.getElementById("tagCats"),
+      countEl=document.getElementById("tagFilterCount");
+  function renderTagCats(){
+    var q=filterEl.value.trim().toLowerCase();
+    var shown=0;
+    catsEl.innerHTML=TAG_CATS.map(function(cat){
+      var inCat=list.filter(function(t){
+        return t.cat===cat.id&&(!q||t.name.toLowerCase().indexOf(q)>=0);});
+      if(sortEl.value==="name")
+        inCat=inCat.slice().sort(function(a,b){
+          return a.name.localeCompare(b.name,"ja");});
+      shown+=inCat.length;
+      if(!inCat.length)return "";
+      return '<section class="tag-cat"><h3>'+esc(cat.label)+
+        '<span class="n">'+inCat.length+'種類</span></h3>'+
+        tagCloudHTML(inCat)+'</section>';
+    }).join("")||'<p class="empty">「'+esc(filterEl.value.trim())+
+      '」に合うタグはありません。</p>';
+    countEl.textContent=q?shown+"種類を表示中（全"+list.length+"種類）":"";
+    bindTags(catsEl);
+  }
+  filterEl.addEventListener("input",renderTagCats);
+  sortEl.addEventListener("change",renderTagCats);
+  renderTagCats();
+  scrollPanelToTop();
 }
 function showTag(name){
   var index=recTagIndex();
@@ -1951,7 +2106,11 @@ function showTag(name){
     return co[y]-co[x]||x.localeCompare(y,"ja");}).slice(0,14);
   panel.innerHTML='<button class="backbtn" id="backTags">← タグ一覧に戻る</button>'+
     '<h2>#'+esc(name)+'</h2><p class="sub">「'+esc(name)+'」タグの団体'+
-    groups.length+'件。タグは活動内容のキーワードから機械的に付けた目安です。</p>'+
+    groups.length+'件'+(function(){
+      var t=index.list.filter(function(x){return x.name===name;})[0];
+      var cat=t?TAG_CATS.filter(function(c){return c.id===t.cat;})[0]:null;
+      return cat?'（分類：'+esc(cat.label)+'）':"";})()+
+    '。タグは活動内容のキーワードから機械的に付けた目安です。</p>'+
     shareRowHTML(tagPath(name),{},"タグ「"+name+"」")+
     '<div class="btnrow"><button class="chip" id="tagSearch">「'+esc(name)+
     '」を検索で見る</button></div>'+
@@ -1962,11 +2121,11 @@ function showTag(name){
         return '<button data-tag="'+esc(other)+'">#'+esc(other)+
           '<span class="tag-count">'+co[other]+'</span></button>';
       }).join("")+'</div>':"");
-  document.getElementById("backTags").addEventListener("click",showTagList);
+  document.getElementById("backTags").addEventListener("click",function(){
+    armScrollRestore();showTagList();});
   document.getElementById("tagSearch").addEventListener("click",function(){
     showSearch({q:name});});
-  bindCards();panel.scrollTop=0;
-  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+  bindCards();scrollPanelToTop();
 }
 function showEventDetail(ev){
   if(!ev)return;
@@ -1990,9 +2149,8 @@ function showEventDetail(ev){
           return g?groupCard(g):"";}).join(""):"");
   bindSearchBack();
   document.getElementById("backEvents").addEventListener("click",function(){
-    showEventList({view:"list",returnTo:null});});
-  bindCards();panel.scrollTop=0;
-  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+    armScrollRestore();showEventList({view:"list",returnTo:null});});
+  bindCards();scrollPanelToTop();
 }
 
 /* ---- ルート適用 ---- */
@@ -2028,6 +2186,8 @@ function applyRoute(route,opts){
   if(path.length>1&&path.charAt(path.length-1)!=="/")path+="/";
   var q=route.query||{};
   pendingSection=route.section||null;
+  if(opts.fromHistory&&!pendingSection)armScrollRestore();
+  if(pendingSection)scrollRestoreArmed=false;
   /* 検索文脈 */
   if(q.from==="search"){
     var ctx={from:"search"};
@@ -2097,7 +2257,8 @@ function applyRoute(route,opts){
         q:q.q||"",
         pref:q.pref?((PREFS.filter(function(p){
           return p.code===q.pref;})[0]||{}).name||"all"):"all",
-        status:q.status&&STATUS_JA[q.status]?STATUS_JA[q.status]:"all"};
+        status:q.status&&STATUS_JA[q.status]?STATUS_JA[q.status]:"all",
+        sort:q.sort||"unread",showRead:q.read==="1"};
       showReportList();}
     else renderHome();
   }finally{routeSuppress=false;}
@@ -2343,8 +2504,7 @@ function eventCard(ev,currentGroupName){
     ?'<a class="evapply" href="'+esc(ev.application_url)+'" target="_blank" rel="noopener">申込・詳細ページ</a>'
     :'<span>申込：未確認</span>';
   var srcs=(ev.source_urls||[]).map(function(u){
-    var host=u.replace(/^https?:\/\//,"").split("/")[0];
-    return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(host)+'</a>';}).join("／");
+    return sourceLinkHTML(u);}).join("／");
   var groups="";
   if((ev.linked_groups||[]).length){
     groups='<div class="evgroups"><span>関連団体：</span>'+ev.linked_groups.map(function(n){
@@ -2449,9 +2609,12 @@ function renderHome(keepView){
     '<button class="chip" id="tagsBtn2">タグ一覧</button>'+
     '<button class="chip" id="repBtn2">団体レポート一覧（'+Object.keys(REPORT_META).length+'件）</button></div>'+
     '<h3 class="sec">タグで探す</h3>'+
-    '<p class="sub">テーマ・活動内容のタグ。文字の大きさは団体の数です。'+
-    'タップするとそのタグの団体一覧へ進みます。</p>'+
-    tagCloudHTML()+
+    '<p class="sub">テーマ・活動内容のタグ'+recTagIndex().list.length+
+    '種類から、分類ごとに団体の多いものを表示しています。文字の大きさは'+
+    '団体の数です。タップするとそのタグの団体一覧へ進みます。</p>'+
+    tagHomeHTML()+
+    '<div class="btnrow"><button class="chip" id="tagsAllBtn">タグ一覧をすべて見る（'+
+    recTagIndex().list.length+'種類）</button></div>'+
     '<h3 class="sec">直近の開催予定イベント</h3>'+
     '<p class="sub">'+EV_BASE.replace(/-/g,"/")+'以降に始まる直近5件。</p>'+
     eventCardsHTML(sortEvents(EVENTS.filter(function(e){
@@ -2467,12 +2630,14 @@ function renderHome(keepView){
   document.getElementById("searchBtn2").addEventListener("click",function(){showSearch({});});
   document.getElementById("topicsBtn2").addEventListener("click",showTopicList);
   document.getElementById("tagsBtn2").addEventListener("click",showTagList);
-  document.getElementById("repBtn2").addEventListener("click",showReportList);
+  document.getElementById("tagsAllBtn").addEventListener("click",showTagList);
+  document.getElementById("repBtn2").addEventListener("click",function(){
+    showReportList({reshuffle:true});});
   document.getElementById("evBtn2").addEventListener("click",function(){showEventList({view:"list"});});
   document.getElementById("calBtn2").addEventListener("click",function(){showEventList({view:"calendar"});});
-  bindCards();
+  bindCards();restoreScrollIfPending();
 }
-function goHome(){renderHome();}
+function goHome(){armScrollRestore();renderHome();}
 function selectPref(name){
   state.mode="pref";state.panelKind="pref";state.cityEvent=null;
   state.pref=name;state.muni=null;state.group=null;crumb(name);
@@ -2524,7 +2689,7 @@ function renderPref(){
   var peb=document.getElementById("prefEvBtn");
   if(peb)peb.addEventListener("click",function(){
     showEventList({pref:name,status:"all",returnTo:{mode:"pref",pref:name}});});
-  bindCards();
+  bindCards();restoreScrollIfPending();
 }
 function selectMuni(pref,muni){
   state.mode="pref";state.panelKind="muni";state.cityEvent=null;state.pref=pref;
@@ -2548,9 +2713,9 @@ function selectMuni(pref,muni){
     (cityEvents.length?eventCardsHTML(cityEvents)
       :'<p class="empty">この市区町村のイベントは収録されていません。</p>');
   bindSearchBack();
-  document.getElementById("backPref").addEventListener("click",function(){selectPref(pref);});
-  bindCards();
-  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+  document.getElementById("backPref").addEventListener("click",function(){
+    armScrollRestore();selectPref(pref);});
+  bindCards();scrollPanelToTop();
 }
 /* イベント表示で市区町村（○マーカーや境界）をタップしたときの詳細。
    日時・会場・主催・申込リンクはイベントカードで表示する。 */
@@ -2577,11 +2742,10 @@ function showCityEvents(pref,city){
     '<div class="btnrow"><button class="chip" id="cityEvAllBtn">'+esc(pref)+
     'のイベントをすべて見る（'+prefAll.length+'件）</button></div>';
   document.getElementById("backPref").addEventListener("click",function(){
-    selectPref(pref);});
+    armScrollRestore();selectPref(pref);});
   document.getElementById("cityEvAllBtn").addEventListener("click",function(){
     showEventList({pref:pref,status:"all",returnTo:{mode:"pref",pref:pref}});});
-  panel.scrollTop=0;
-  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+  scrollPanelToTop();
 }
 function showNational(keepView){
   state.mode="national";state.panelKind="national";state.cityEvent=null;
@@ -2601,8 +2765,7 @@ function showNational(keepView){
     countsHTML(list)+(s?'<p class="overview">'+esc(s["概要文"])+'</p>':'')+
     '<h3 class="sec">団体一覧（'+filtered(list).length+'件表示中）</h3>'+groupList(list);
   document.getElementById("backHome").addEventListener("click",goHome);
-  bindCards();
-  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+  bindCards();scrollPanelToTop();
 }
 function openNational(keepView){
   if(state.mapLayer!=="groups")setMapLayer("groups");
@@ -2634,6 +2797,66 @@ function field(label,val){
   return '<dt>'+esc(label)+'</dt><dd>'+linkify(val)+'</dd>';}
 function linesField(label,val){ /* ；区切りの列挙は改行して1行ずつ読めるように */
   return field(label,val?String(val).replace(/；/g,"\n"):"");}
+/* 出典リンク：URL文字列ではなく「ページタイトル（ドメイン）」で表示する。
+   タイトルは assets/source-titles.js（2026-12-16に各出典ページから取得）に
+   収録し、取得できなかったものはドメイン＋パスで示す（URL全文は出さない）。
+   リンク先は従来のURLのまま。 */
+var SOURCE_TITLES=window.CTSOURCE_TITLES||{};
+var GENERIC_TITLES={"facebook":1,"instagram":1,"x":1,"twitter":1,"youtube":1,
+  "404 not found":1,"not found":1,"just a moment...":1,"attention required!":1,
+  "ログイン":1,"login":1,"sign in":1,"エラー":1,"error":1};
+function sourceTitleOf(url){
+  var t=SOURCE_TITLES[url];
+  if(!t&&url.slice(-1)==="/")t=SOURCE_TITLES[url.slice(0,-1)];
+  if(!t&&url.slice(-1)!=="/")t=SOURCE_TITLES[url+"/"];
+  if(!t)return "";
+  t=String(t).replace(/\s+/g," ").trim();
+  if(!t||GENERIC_TITLES[t.toLowerCase()]||/^https?:\/\//.test(t))return "";
+  if(t.length>90)t=t.slice(0,89)+"…";
+  return t;
+}
+function sourceHostPath(url){
+  var m=String(url).match(/^https?:\/\/([^\/?#]+)([^?#]*)/);
+  if(!m)return{host:String(url),path:""};
+  var path=m[2]||"";
+  try{path=decodeURIComponent(path);}catch(e){}
+  if(path==="/")path="";
+  return{host:m[1].replace(/^www\./,""),path:path};
+}
+function sourceLinkHTML(url){
+  var hp=sourceHostPath(url),title=sourceTitleOf(url),label;
+  if(title)label=esc(title)+'<span class="src-domain">（'+esc(hp.host)+'）</span>';
+  else{
+    var p=hp.path;
+    if(p.length>48)p=p.slice(0,47)+"…";
+    label=esc(hp.host+p);
+  }
+  return '<a class="src-link" href="'+esc(url)+'" target="_blank" rel="noopener">'+
+    label+'</a>';
+}
+/* 文中のURLを出典表示（タイトル＋ドメイン）に置き換える */
+function sourceLinkify(text){
+  var parts=String(text==null?"":text).split(/(https?:\/\/[^\s；;、，（）「」【】〈〉《》、。：]+)/g);
+  return parts.map(function(part){
+    if(!/^https?:\/\//.test(part))return esc(part);
+    var trail="";
+    while(part.length>8){
+      var last=part.charAt(part.length-1);
+      if("。．.,:：".indexOf(last)>=0||"）】」』]".indexOf(last)>=0||
+         (last===")"&&part.indexOf("(")<0)){
+        trail=last+trail;part=part.slice(0,-1);
+      }else break;
+    }
+    return sourceLinkHTML(part)+esc(trail);
+  }).join("");
+}
+function sourcesField(label,val){
+  if(!val)return "";
+  var lines=String(val).split("\n").filter(function(x){return x.trim();});
+  if(!lines.length)return "";
+  return '<dt>'+esc(label)+'</dt><dd>'+lines.map(function(line){
+    return sourceLinkify(line.trim());}).join("\n")+'</dd>';
+}
 /* 団体レポート本文は10団体ごとの分割ファイルに置き、開いたときにだけ読み込む。
    分割ファイルの中身は {団体id:{report:本文}} のみで、文字数・出典数・短めフラグは
    reports-meta.js（REPORT_META[id]=[文字数,出典数,短め])側にある。 */
@@ -2673,15 +2896,16 @@ var SECTION_IDS={"概要":"overview","成り立ち・沿革":"history",
 "地域における位置づけ・他団体との関係":"position",
 "現状と課題・今後の見通し":"outlook","出典":"sources"};
 function renderMarkdown(md){
-  var html="",para=[],list=null;
+  var html="",para=[],list=null,inSources=false;
   function flushPara(){if(para.length){html+="<p>"+inlineMd(para.join(""))+"</p>";para=[];}}
   function flushList(){if(list){html+="<ul>"+list.map(function(i){
-    return "<li>"+inlineMd(i)+"</li>";}).join("")+"</ul>";list=null;}}
+    return "<li>"+(inSources?sourceLinkify(i):inlineMd(i))+"</li>";}).join("")+"</ul>";list=null;}}
   String(md||"").split(/\r?\n/).forEach(function(line){
     var m;
     if(/^#\s+/.test(line)){flushPara();flushList();} /* 団体名の見出しはタイトルと重複するので出さない */
     else if((m=line.match(/^###\s+(.*)/))){flushPara();flushList();html+="<h4>"+inlineMd(m[1])+"</h4>";}
     else if((m=line.match(/^##\s+(.*)/))){flushPara();flushList();
+      inSources=(m[1].trim()==="出典");
       var sid=SECTION_IDS[m[1].trim()];
       html+="<h3"+(sid?' id="sec-'+sid+'"':"")+">"+inlineMd(m[1])+"</h3>";}
     else if((m=line.match(/^\s*[-*]\s+(.*)/))){flushPara();(list=list||[]).push(m[1]);}
@@ -2699,20 +2923,16 @@ function renderMarkdown(md){
    同じ出典URL18、同じイベント20〜30、種別の近さ上限10。
    「意外なつながり」1件（橙）は逆にテーマ類似が低い団体から、一本だけ
    強い橋（希少キーワード、活動開始年の同期、同じイベント、課題の接点、
-   出典系統、概要のモチーフ語）があるものを選ぶ。意外さ＝テーマ距離＋
-   橋の強さ＋地理距離＋規模・種別の対比で、類似度
+   出典系統、概要のモチーフ語）があるものを選ぶ。意外さ＝テーマの違い＋
+   橋の強さ＋規模・種別の対比で、類似度
    （テーマ点＋語彙点）が次に読む2件の平均より明確に低いものだけを出し、
    橋の理由が作れないときは出さない。
-   近隣でループしないよう、地域の近さは加点ではなく減点にし、遠い地域ほど
-   ボーナスにする。距離ボーナスは都道府県中心間の距離で約-18（同県）〜
-   +30（約1,000km超）に加え、同市区町村-18／同都道府県-12／同地方-8。
-   地域だけが理由の候補は出さない。さらにセッション内の訪問履歴で、
-   既読・訪問済みと直近3件と同じ都道府県を候補・ランダム・意外な
-   つながりから除外し（枯渇したら古い履歴から緩める）、直近の地方には
-   減点、候補同士でも都道府県・地方の重複に大きな減点を入れて分散させる
-   （MMR的な再ランキング）。候補は原則として同じ地方・300km未満を外し
-   （近隣は同じ地域チップで見る）、足りないときだけ緩める。
-   ランダムは未読プールからの非復元抽出で、距離が遠いほど当たりやすくする。
+   地理的な距離はスコア・除外・理由表示のいずれにも使わない。
+   ループ防止はセッション内の訪問履歴だけで行い、既読・訪問済みと
+   直近3件と同じ都道府県を候補・ランダム・意外なつながりから除外する
+   （枯渇したら古い履歴から緩める）。候補同士はテーマと共通タグの
+   重なりに減点を入れて分散させる（MMR的な再ランキング）。
+   ランダムは未読プールからの非復元抽出（等確率）。
    既読・履歴はこの画面を開いている間だけ保持する。
    テーマ判定と橋に使うキーワードは、レポート本文に複数回出るか、
    団体の主題を示す欄（名称・別名・種別・主な活動内容・紹介文・
@@ -2728,16 +2948,6 @@ try{var _savedRead=JSON.parse(localStorage.getItem("ctjm-read")||"{}");
   readReports=_savedRead.readReports||{};seenGroups=_savedRead.seenGroups||{};}catch(e){}
 function saveReadState(){try{localStorage.setItem("ctjm-read",
   JSON.stringify({readReports:readReports,seenGroups:seenGroups}));}catch(e){}}
-var REC_REGIONS={"北海道":"北海道","青森県":"東北","岩手県":"東北","宮城県":"東北",
-"秋田県":"東北","山形県":"東北","福島県":"東北","茨城県":"関東","栃木県":"関東",
-"群馬県":"関東","埼玉県":"関東","千葉県":"関東","東京都":"関東","神奈川県":"関東",
-"新潟県":"中部","富山県":"中部","石川県":"中部","福井県":"中部","山梨県":"中部",
-"長野県":"中部","岐阜県":"中部","静岡県":"中部","愛知県":"中部","三重県":"近畿",
-"滋賀県":"近畿","京都府":"近畿","大阪府":"近畿","兵庫県":"近畿","奈良県":"近畿",
-"和歌山県":"近畿","鳥取県":"中国","島根県":"中国","岡山県":"中国","広島県":"中国",
-"山口県":"中国","徳島県":"四国","香川県":"四国","愛媛県":"四国","高知県":"四国",
-"福岡県":"九州・沖縄","佐賀県":"九州・沖縄","長崎県":"九州・沖縄","熊本県":"九州・沖縄",
-"大分県":"九州・沖縄","宮崎県":"九州・沖縄","鹿児島県":"九州・沖縄","沖縄県":"九州・沖縄"};
 var REC_THEMES=[
  {label:"オープンデータ",re:/オープンデータ|open data|linked open data|\bLOD\b/i,
   kw:["オープンデータ","Linked Open Data"]},
@@ -2748,43 +2958,43 @@ var REC_THEMES=[
  {label:"CoderDojo・プログラミング教育",re:/coderdojo|プログラミング教育|scratch|micro:bit/i,
   kw:["CoderDojo","Scratch","micro:bit","プログラミング"]},
  {label:"子育て・子ども",re:/子育て|子ども|児童|保育|学校/i,
-  kw:["子育て","子ども","学校"]},
+  kw:["子育て","子ども","学校","保育","子育て支援","子ども食堂","幼稚園"]},
  {label:"教育・学び",re:/教育|学習|講座|学校|大学|学生/i,
   kw:["教育","学習","講座","学生","大学"]},
  {label:"防災・災害",re:/防災|災害|避難|復興|ハザード/i,
-  kw:["防災","災害","避難","避難所","ハザードマップ","復興"]},
+  kw:["防災","災害","避難","避難所","ハザードマップ","復興","震災","被災","防災マップ","地震","津波","豪雨"]},
  {label:"コロナ・感染症",re:/コロナ|covid|感染症/i,
   kw:["コロナ","COVID-19","感染症"]},
  {label:"高齢者・シニア",re:/高齢|シニア|介護|認知症/i,
-  kw:["高齢者","シニア","介護","認知症"]},
+  kw:["高齢者","シニア","介護","認知症","見守り"]},
  {label:"福祉・障害・健康",re:/福祉|障害|医療|健康|孤立|貧困/i,
-  kw:["福祉","障害","医療","健康","孤立","貧困"]},
+  kw:["福祉","障害","医療","健康","孤立","貧困","障害者","バリアフリー","点字","病院"]},
  {label:"交通・モビリティ",re:/交通|バス|鉄道|駅|モビリティ|GTFS/i,
-  kw:["公共交通","バス","鉄道","駅","モビリティ","GTFS"]},
+  kw:["公共交通","バス","鉄道","駅","モビリティ","GTFS","フェリー","デマンド交通","MaaS","自転車","シェアサイクル"]},
  {label:"観光・地域経済",re:/観光|商店街|起業|スタートアップ|地域経済/i,
-  kw:["観光","商店街","起業","スタートアップ"]},
+  kw:["観光","商店街","起業","スタートアップ","温泉","祭り","日本酒","酒蔵"]},
  {label:"環境・エネルギー",re:/環境|エネルギー|気象|河川|ごみ|リサイクル/i,
-  kw:["環境","エネルギー","気象","河川","ごみ","リサイクル"]},
+  kw:["環境","エネルギー","気象","河川","ごみ","リサイクル","森林","気候変動"]},
  {label:"農業・食",re:/農業|農家|食育|飲食|フード|漁業|林業/i,
   kw:["農業","食育","飲食","漁業","林業"]},
  {label:"文化・アート・歴史",re:/文化|アート|芸術|歴史|博物館|美術館|音楽|アーカイブ/i,
-  kw:["文化","アート","芸術","歴史","音楽","博物館","美術館","文化財","アーカイブ"]},
+  kw:["文化","アート","芸術","歴史","音楽","博物館","美術館","文化財","アーカイブ","祭り","猫"]},
  {label:"図書館・記録",re:/図書館|アーカイブ|文化財|写真|映像/i,
-  kw:["図書館","アーカイブ","文化財","写真","映像"]},
+  kw:["図書館","アーカイブ","文化財","写真","映像","ポッドキャスト","ラジオ","動画","音声","情報発信"]},
  {label:"行政DX・自治体連携",re:/行政|自治体|DX|デジタル庁|スマートシティ|官民|公民連携/i,
   kw:["行政","自治体","DX","デジタル庁","スマートシティ","官民連携","公民連携"]},
  {label:"AI・データ活用",re:/生成AI|人工知能|ダッシュボード|データ可視化|ビッグデータ/i,
-  kw:["生成AI","人工知能","ダッシュボード","データ可視化","ビッグデータ"]},
+  kw:["生成AI","人工知能","ダッシュボード","データ可視化","ビッグデータ","チャットボット"]},
  {label:"IoT・センサー",re:/IoT|センサー|ラズベリーパイ|raspberry|arduino|micro:bit/i,
-  kw:["IoT","センサー","ラズベリーパイ","micro:bit"]},
+  kw:["IoT","センサー","ラズベリーパイ","micro:bit","ドローン","ロボット","3D","PLATEAU","VR","メタバース"]},
  {label:"ハッカソン・アイデアソン",re:/ハッカソン|アイデアソン|hackathon/i,
   kw:["ハッカソン","アイデアソン"]},
  {label:"ワークショップ・対話の場",re:/ワークショップ|オープンミーティング|勉強会|ミートアップ|対話|居場所|公民館/i,
   kw:["ワークショップ","オープンミーティング","勉強会","ミートアップ","居場所","公民館"]},
  {label:"まちづくり・空き家",re:/まちづくり|空き家|商店街|地域課題/i,
-  kw:["まちづくり","空き家","商店街","地域課題"]},
+  kw:["まちづくり","空き家","商店街","地域課題","中心市街地","移住","過疎","人口減少","離島","公園","トイレ","まち歩き"]},
  {label:"ものづくり",re:/ものづくり|工房|縫製|工作|ファブラボ/i,
-  kw:["ものづくり","工房","縫製","工作","ファブラボ"]},
+  kw:["ものづくり","工房","縫製","工作","ファブラボ","ゲーム","ロボット"]},
  {label:"プロボノ・マッチング",re:/プロボノ|マッチング|ボランティア/i,
   kw:["プロボノ","マッチング","ボランティア"]},
  {label:"選挙・議会・予算",re:/選挙|議会|予算|税金|パブリックコメント/i,
@@ -2792,7 +3002,7 @@ var REC_THEMES=[
  {label:"女性・ジェンダー",re:/女性|ジェンダー/i,kw:["女性","ジェンダー"]},
  {label:"若者・学生",re:/若者|学生|青年|ユース/i,kw:["若者","学生","青年","ユース"]},
  {label:"国際・多文化",re:/国際|多文化|外国人|移民/i,
-  kw:["国際","多文化","外国人","移民"]},
+  kw:["国際","多文化","外国人","移民","多言語","留学生"]},
  {label:"オープンソース・開発",re:/オープンソース|github|アプリ開発|ウェブ開発|システム開発/i,
   kw:["オープンソース","GitHub","アプリ","ウェブサイト"]}
 ];
@@ -2816,7 +3026,11 @@ var REC_LINEAGE_LABELS={cfjWeb:"出典系統が同じ（Code for Japan公式Web�
  udc:"ともにアーバンデータチャレンジに関わる",
  hfj:"ともにHack For Japanに関わる"};
 var REC_GENERIC_KW={"運営":1,"連携":1,"イベント":1,"プロジェクト":1,"支援":1,
- "開発":1,"コミュニティ":1,"協働":1,"市民参加":1,"Code for":1,"Code for Japan":1};
+ "開発":1,"コミュニティ":1,"協働":1,"市民参加":1,"Code for":1,"Code for Japan":1,
+ "オンライン":1,"定例会":1,"セミナー":1,"カンファレンス":1,"サミット":1,
+ "交流会":1,"スマホ":1,"タブレット":1,"動画":1,"音声":1,"補助金":1,
+ "自治会":1,"町内会":1,"商工会議所":1,"社会福祉協議会":1,"コワーキング":1,
+ "オープンガバメント":1,"情報発信":1,"人材育成":1,"投資":1,"伴走":1};
 /* 意外なつながりの橋に使わない語（形式・出典系統・手法の一般語）。
    課題やモチーフを表す希少語だけを橋にする。 */
 var REC_BRIDGE_EXCLUDE_KW={"Code for Japan":1,"Code for":1,"ブリゲード":1,
@@ -2834,7 +3048,17 @@ var REC_BRIDGE_EXCLUDE_KW={"Code for Japan":1,"Code for":1,"ブリゲード":1,
  "IoT":1,"GIS":1,"生成AI":1,"マッチング":1,"ハッカソン":1,"アイデアソン":1,
  "Wikimedia":1,"Wikipedia":1,"OpenStreetMap":1,"CoderDojo":1,
  "Linked Open Data":1,"ノーコード":1,"センサー":1,"ラズベリーパイ":1,
- "micro:bit":1,"Scratch":1};
+ "micro:bit":1,"Scratch":1,"オンライン":1,"定例会":1,"セミナー":1,
+ "カンファレンス":1,"サミット":1,"交流会":1,"もくもく会":1,"マルシェ":1,
+ "スマホ":1,"タブレット":1,"動画":1,"音声":1,"ラジオ":1,"ポッドキャスト":1,
+ "補助金":1,"クラウドファンディング":1,"自治会":1,"町内会":1,
+ "商工会議所":1,"社会福祉協議会":1,"地域おこし協力隊":1,"コワーキング":1,
+ "オープンガバメント":1,"情報発信":1,"人材育成":1,"投資":1,"中間支援":1,
+ "伴走":1,"MaaS":1,"PLATEAU":1,"3D":1,"VR":1,"メタバース":1,
+ "チャットボット":1,"ドローン":1,"ゲーム":1,"ロボット":1,
+ "フィールドワーク":1,"市民科学":1,"シチズンサイエンス":1,"コーディング":1,
+ "マイクロビット":1,"アクセシビリティ":1,"デジタルデバイド":1,
+ "個人情報":1,"セキュリティ":1};
 /* 課題として橋にできるテーマ（形式や手法のテーマは除く） */
 var REC_ISSUE_THEMES={"CoderDojo・プログラミング教育":1,"子育て・子ども":1,
  "防災・災害":1,"コロナ・感染症":1,"高齢者・シニア":1,"福祉・障害・健康":1,
@@ -2846,8 +3070,11 @@ var REC_ISSUE_THEMES={"CoderDojo・プログラミング教育":1,"子育て・�
    接点も拾う。出現団体数が少ないものだけを橋にする。 */
 var REC_MOTIFS=["観光","防災","歴史","図書館","商店街","子育て","保育","若者",
  "外国人","ごみ","障害","写真","アーカイブ","文化財","空き家","認知症","鉄道",
- "バス","自転車","ゲーム","ロボット","ドローン","温泉","日本酒","祭り","神社",
- "選挙","トイレ","雪","猫"];
+ "バス","自転車","シェアサイクル","フェリー","ゲーム","ロボット","ドローン",
+ "温泉","日本酒","酒蔵","祭り","神社","選挙","トイレ","雪","猫","公園",
+ "子ども食堂","離島","移住","過疎","バリアフリー","点字","多言語","見守り",
+ "震災","被災","森林","高校","幼稚園","病院","雇用","中心市街地",
+ "デマンド交通","まち歩き"];
 /* 活動開始年は概要・活動内容などに明記されたものだけを拾う。
    「活動期間・最終確認年」（period）は開始年ではないので使わない。
    サイトやアカウントの開設、利用開始などは除外する。 */
@@ -2886,71 +3113,196 @@ function recUnique(list){
   var seen={},out=[];list.forEach(function(x){if(x&&!seen[x]){seen[x]=1;out.push(x);}});
   return out;}
 /* ---- タグ ----
-   テーマ・活動内容のタグ。付与はリコメンドと同じ判定を流用し、
-   レポート本文に複数回出るキーワード（coreKw）か、主題欄
-   （名称・別名・種別・主な活動内容・紹介文・キャッチ）に出る語
-   だけを根拠にする。固有名詞の中の語や1回だけの出現では付けない。
-   kw=レポートのキーワード名、words=主題欄で探す語（省略時はタグ名）。 */
+   テーマ・活動内容のタグ（大分類＋細分化した具体タグ）。付与は
+   リコメンドと同じ判定を流用し、レポート本文に複数回出る
+   キーワード（coreKw）か、主題欄（名称・別名・種別・主な活動内容・
+   紹介文・キャッチ）に出る語だけを根拠にする。固有名詞の中の語や
+   1回だけの出現では付けない（例：「東京猫医療センター」の「医療」、
+   「交通障害」の「障害」は付けない）。
+   cat=分類（theme テーマ・課題／tech 手法・技術／place 場・対象・担い手／
+   form 活動形式・系統）、kw=レポートのキーワード名、
+   words=主題欄で探す語（省略時はタグ名）。 */
+var TAG_CATS=[
+ {id:"theme",label:"テーマ・課題"},
+ {id:"tech",label:"手法・技術"},
+ {id:"place",label:"場・対象・担い手"},
+ {id:"form",label:"活動形式・系統"}
+];
+function tagDef(cat,name,kw,words){
+  return {cat:cat,name:name,kw:kw||[],words:words};}
 var TAG_DEFS=[
- {name:"オープンデータ",kw:["オープンデータ","Linked Open Data"]},
- {name:"地図・マッピング",kw:["地図","マッピング","OpenStreetMap","GIS","地理","位置情報"],
-  words:["地図","マッピング","OpenStreetMap"]},
- {name:"CoderDojo",kw:["CoderDojo"]},
- {name:"プログラミング教育",kw:["Scratch","micro:bit"],
-  words:["プログラミング教育","プログラミング"]},
- {name:"子育て",kw:["子育て"],words:["子育て","保育"]},
- {name:"子ども",kw:["子ども"],words:["子ども","児童"]},
- {name:"教育",kw:["教育","学習"]},
- {name:"防災",kw:["防災","災害","避難","避難所","ハザードマップ","復興"]},
- {name:"コロナ",kw:["コロナ","COVID-19","感染症"]},
- {name:"高齢者",kw:["高齢者","シニア","介護","認知症"]},
- {name:"福祉",kw:["福祉","孤立","貧困"]},
- {name:"障害",kw:["障害"]},
- {name:"医療",kw:["医療"]},
- {name:"健康",kw:["健康"]},
- {name:"交通",kw:["公共交通","モビリティ","GTFS"],words:["公共交通","交通"]},
- {name:"バス",kw:["バス"]},
- {name:"鉄道",kw:["鉄道"]},
- {name:"観光",kw:["観光"]},
- {name:"商店街",kw:["商店街"]},
- {name:"環境",kw:["環境","エネルギー","気象","河川","ごみ","リサイクル"]},
- {name:"農業・食",kw:["農業","食育","飲食","漁業","林業"],
-  words:["農業","食育","飲食"]},
- {name:"文化",kw:["文化","文化財"]},
- {name:"アート",kw:["アート","芸術","音楽"]},
- {name:"歴史",kw:["歴史"]},
- {name:"図書館",kw:["図書館"]},
- {name:"アーカイブ",kw:["アーカイブ","写真","映像"]},
- {name:"行政DX",kw:["DX","デジタル庁","スマートシティ","官民連携","公民連携"],
-  words:["行政DX","デジタル庁","スマートシティ"]},
- {name:"AI・データ活用",kw:["生成AI","人工知能","ダッシュボード","データ可視化","ビッグデータ"],
-  words:["生成AI","人工知能","データ活用"]},
- {name:"IoT",kw:["IoT","センサー","ラズベリーパイ","micro:bit"],
-  words:["IoT","センサー","Arduino"]},
- {name:"ハッカソン",kw:["ハッカソン","アイデアソン"]},
- {name:"ワークショップ",kw:["ワークショップ","勉強会","ミートアップ","オープンミーティング"]},
- {name:"まちづくり",kw:["まちづくり","地域課題"]},
- {name:"空き家",kw:["空き家"]},
- {name:"ものづくり",kw:["ものづくり","工房","工作","縫製","ファブラボ"]},
- {name:"プロボノ",kw:["プロボノ","ボランティア"]},
- {name:"選挙・議会",kw:["選挙","議会","予算","税金","パブリックコメント"],
-  words:["選挙","議会"]},
- {name:"女性",kw:["女性","ジェンダー"]},
- {name:"若者・学生",kw:["若者","学生","青年","ユース"],words:["若者","学生"]},
- {name:"国際・多文化",kw:["国際","多文化","外国人","移民"],
-  words:["国際","多文化","外国人"]},
- {name:"オープンソース",kw:["オープンソース","GitHub"]},
- {name:"Wikipedia",kw:["Wikipedia","Wikimedia"]},
- {name:"居場所",kw:["居場所","公民館"]},
- {name:"起業",kw:["起業","スタートアップ"]},
- {name:"就労",kw:["就労"]},
- {name:"自転車",words:["自転車"]},
- {name:"ゲーム",words:["ゲーム"]},
- {name:"ロボット",words:["ロボット"]},
- {name:"ドローン",words:["ドローン"]},
- {name:"温泉",words:["温泉"]},
- {name:"祭り",words:["祭り"]},
- {name:"猫",words:["猫"]}
+ tagDef("theme","子育て",["子育て"],["子育て","保育"]),
+ tagDef("theme","保育",["保育"]),
+ tagDef("theme","子育て支援",["子育て支援"]),
+ tagDef("theme","子ども食堂",["子ども食堂"]),
+ tagDef("theme","教育",["教育","学習"]),
+ tagDef("theme","防災",["防災","災害","避難","避難所","ハザードマップ","復興"]),
+ tagDef("theme","震災・復興",["震災","被災","復興"],["震災","復興"]),
+ tagDef("theme","避難所",["避難所"]),
+ tagDef("theme","ハザードマップ",["ハザードマップ"]),
+ tagDef("theme","防災マップ",["防災マップ"]),
+ tagDef("theme","地震・津波・豪雨",["地震","津波","豪雨"],["地震","津波","豪雨"]),
+ tagDef("theme","コロナ",["コロナ","COVID-19"],["コロナ"]),
+ tagDef("theme","感染症",["感染症"]),
+ tagDef("theme","介護",["介護"]),
+ tagDef("theme","認知症",["認知症"]),
+ tagDef("theme","福祉",["福祉","孤立","貧困"]),
+ tagDef("theme","障害",["障害者"],["障害"]),
+ tagDef("theme","バリアフリー",["バリアフリー"]),
+ tagDef("theme","点字",["点字"]),
+ tagDef("theme","医療",["医療"]),
+ tagDef("theme","健康",["健康"]),
+ tagDef("theme","貧困・孤立",["貧困","孤立"],["貧困","孤立"]),
+ tagDef("theme","見守り",["見守り"]),
+ tagDef("theme","ジェンダー",["ジェンダー"],["ジェンダー"]),
+ tagDef("theme","国際・多文化",["国際","多文化","外国人","移民"],["国際","多文化","外国人"]),
+ tagDef("theme","多言語",["多言語"]),
+ tagDef("theme","観光",["観光"]),
+ tagDef("theme","まちづくり",["まちづくり","地域課題"]),
+ tagDef("theme","空き家",["空き家"]),
+ tagDef("theme","中心市街地",["中心市街地"]),
+ tagDef("theme","移住",["移住"]),
+ tagDef("theme","過疎・人口減少",["過疎","人口減少"],["過疎","人口減少"]),
+ tagDef("theme","離島",["離島"]),
+ tagDef("theme","環境",["環境","エネルギー","気象","河川","ごみ","リサイクル"]),
+ tagDef("theme","エネルギー",["エネルギー"]),
+ tagDef("theme","気象",["気象"]),
+ tagDef("theme","ごみ",["ごみ"]),
+ tagDef("theme","森林",["森林","林業"],["森林"]),
+ tagDef("theme","気候変動",["気候変動"]),
+ tagDef("theme","農業・食",["農業","食育","飲食","漁業","林業"],["農業","食育","飲食"]),
+ tagDef("theme","農業",["農業"]),
+ tagDef("theme","飲食",["飲食"]),
+ tagDef("theme","漁業・林業",["漁業","林業"],["漁業","林業"]),
+ tagDef("theme","文化",["文化","文化財"]),
+ tagDef("theme","アート",["アート","芸術","音楽"]),
+ tagDef("theme","音楽",["音楽"]),
+ tagDef("theme","歴史",["歴史"]),
+ tagDef("theme","文化財",["文化財"]),
+ tagDef("theme","アーカイブ",["アーカイブ","写真","映像"]),
+ tagDef("theme","写真",["写真"]),
+ tagDef("theme","映像",["映像"]),
+ tagDef("theme","祭り",["祭り"]),
+ tagDef("theme","温泉",["温泉"]),
+ tagDef("theme","酒・日本酒",["日本酒","酒蔵"],["日本酒","酒蔵","SAKE"]),
+ tagDef("theme","猫",["猫"]),
+ tagDef("theme","雪・除雪",["雪国","除雪"],["雪国","除雪","Snow"]),
+ tagDef("theme","トイレ",["トイレ"]),
+ tagDef("theme","交通",["公共交通","モビリティ","GTFS"],["公共交通","交通"]),
+ tagDef("theme","バス",["バス"]),
+ tagDef("theme","鉄道",["鉄道"]),
+ tagDef("theme","駅",["駅"]),
+ tagDef("theme","フェリー",["フェリー"]),
+ tagDef("theme","デマンド交通",["デマンド交通"]),
+ tagDef("theme","MaaS",["MaaS"]),
+ tagDef("theme","自転車",["自転車"]),
+ tagDef("theme","シェアサイクル",["シェアサイクル"]),
+ tagDef("theme","就労",["就労"]),
+ tagDef("theme","雇用",["雇用"]),
+ tagDef("theme","起業",["起業","スタートアップ"]),
+ tagDef("theme","スタートアップ",["スタートアップ"]),
+ tagDef("theme","選挙・議会",["選挙","議会","予算","税金","パブリックコメント"],["選挙","議会"]),
+ tagDef("theme","選挙",["選挙"]),
+ tagDef("theme","予算",["予算"]),
+ tagDef("theme","まち歩き",["まち歩き"]),
+ tagDef("theme","人材育成",["人材育成"]),
+ tagDef("theme","補助金・クラウドファンディング",["補助金","クラウドファンディング"],["補助金","クラウドファンディング"]),
+ tagDef("tech","オープンデータ",["オープンデータ","Linked Open Data"]),
+ tagDef("tech","LOD",["Linked Open Data"],["Linked Open Data","LOD"]),
+ tagDef("tech","地図・マッピング",["地図","マッピング","OpenStreetMap","GIS","地理","位置情報"],["地図","マッピング","OpenStreetMap"]),
+ tagDef("tech","OpenStreetMap",["OpenStreetMap"]),
+ tagDef("tech","GIS",["GIS"]),
+ tagDef("tech","位置情報",["位置情報"]),
+ tagDef("tech","Wikipedia",["Wikipedia","Wikimedia"]),
+ tagDef("tech","Wikimedia",["Wikimedia"]),
+ tagDef("tech","AI・データ活用",["生成AI","人工知能","ダッシュボード","データ可視化","ビッグデータ"],["生成AI","人工知能","データ活用"]),
+ tagDef("tech","生成AI",["生成AI"]),
+ tagDef("tech","データ可視化",["データ可視化","ダッシュボード"],["データ可視化"]),
+ tagDef("tech","ビッグデータ",["ビッグデータ"]),
+ tagDef("tech","チャットボット",["チャットボット"]),
+ tagDef("tech","IoT",["IoT","センサー","ラズベリーパイ","micro:bit"],["IoT","センサー","Arduino"]),
+ tagDef("tech","センサー",["センサー"]),
+ tagDef("tech","ドローン",["ドローン"]),
+ tagDef("tech","3D・PLATEAU",["3D","PLATEAU"],["3D","PLATEAU"]),
+ tagDef("tech","VR・メタバース",["VR","メタバース"],["VR","メタバース"]),
+ tagDef("tech","ゲーム",["ゲーム"]),
+ tagDef("tech","ロボット",["ロボット"]),
+ tagDef("tech","API",["API"]),
+ tagDef("tech","オープンソース",["オープンソース","GitHub"]),
+ tagDef("tech","GitHub",["GitHub"]),
+ tagDef("tech","プログラミング教育",["Scratch","micro:bit","マイクロビット"],["プログラミング教育","プログラミング"]),
+ tagDef("tech","Scratch",["Scratch"]),
+ tagDef("tech","micro:bit",["micro:bit","マイクロビット"],["micro:bit","マイクロビット"]),
+ tagDef("tech","コーディング",["コーディング"]),
+ tagDef("tech","ノーコード",["ノーコード"]),
+ tagDef("tech","スマホ・タブレット",["スマホ","タブレット"],["スマホ","タブレット"]),
+ tagDef("tech","デジタルデバイド",["デジタルデバイド"]),
+ tagDef("tech","アクセシビリティ",["アクセシビリティ"]),
+ tagDef("tech","個人情報・セキュリティ",["個人情報","セキュリティ"],["個人情報","セキュリティ"]),
+ tagDef("tech","ポッドキャスト",["ポッドキャスト"]),
+ tagDef("tech","動画・音声",["動画","音声"],["動画","音声"]),
+ tagDef("tech","ラジオ",["ラジオ"]),
+ tagDef("tech","フィールドワーク",["フィールドワーク"]),
+ tagDef("tech","情報発信",["情報発信"]),
+ tagDef("tech","市民科学",["市民科学","シチズンサイエンス"],["市民科学","シチズンサイエンス"]),
+ tagDef("place","子ども",["子ども"],["子ども","児童"]),
+ tagDef("place","幼稚園",["幼稚園"]),
+ tagDef("place","学校",["学校"]),
+ tagDef("place","高校",["高校"]),
+ tagDef("place","高齢者",["高齢者","シニア","介護","認知症"]),
+ tagDef("place","障害者",["障害者"]),
+ tagDef("place","女性",["女性"],["女性"]),
+ tagDef("place","若者・学生",["若者","学生","青年","ユース"],["若者","学生"]),
+ tagDef("place","若者",["若者","ユース"],["若者"]),
+ tagDef("place","外国人",["外国人","移民"],["外国人"]),
+ tagDef("place","留学生",["留学生"]),
+ tagDef("place","図書館",["図書館"]),
+ tagDef("place","博物館・美術館",["博物館","美術館"],["博物館","美術館"]),
+ tagDef("place","居場所",["居場所","公民館"]),
+ tagDef("place","商店街",["商店街"]),
+ tagDef("place","公園",["公園"]),
+ tagDef("place","病院",["病院"]),
+ tagDef("place","コワーキング",["コワーキング"]),
+ tagDef("place","行政DX",["DX","デジタル庁","スマートシティ","官民連携","公民連携"],["行政DX","デジタル庁","スマートシティ"]),
+ tagDef("place","デジタル庁",["デジタル庁"]),
+ tagDef("place","スマートシティ",["スマートシティ"]),
+ tagDef("place","オープンガバメント",["オープンガバメント"]),
+ tagDef("place","公民連携・官民連携",["公民連携","官民連携"],["公民連携","官民連携"]),
+ tagDef("place","議会",["議会"]),
+ tagDef("place","NPO",["NPO"]),
+ tagDef("place","商工会議所",["商工会議所"]),
+ tagDef("place","社会福祉協議会",["社会福祉協議会"]),
+ tagDef("place","自治会・町内会",["自治会","町内会"],["自治会","町内会"]),
+ tagDef("place","投資・中間支援",["投資","中間支援","伴走"],["投資","中間支援"]),
+ tagDef("place","地域おこし協力隊",["地域おこし協力隊"]),
+ tagDef("form","CoderDojo",["CoderDojo"]),
+ tagDef("form","Code for",["Code for"]),
+ tagDef("form","ブリゲード",["ブリゲード"]),
+ tagDef("form","ハッカソン",["ハッカソン","アイデアソン"]),
+ tagDef("form","アイデアソン",["アイデアソン"]),
+ tagDef("form","ワークショップ",["ワークショップ","勉強会","ミートアップ","オープンミーティング"]),
+ tagDef("form","講座",["講座"]),
+ tagDef("form","勉強会",["勉強会"]),
+ tagDef("form","ミートアップ",["ミートアップ"]),
+ tagDef("form","フォーラム",["フォーラム","シビックテックフォーラム","CIVIC TECH FORUM"],["フォーラム"]),
+ tagDef("form","シンポジウム",["シンポジウム"]),
+ tagDef("form","コンテスト",["コンテスト"]),
+ tagDef("form","ハンズオン",["ハンズオン"]),
+ tagDef("form","セミナー",["セミナー"]),
+ tagDef("form","カンファレンス",["カンファレンス"]),
+ tagDef("form","サミット",["サミット"]),
+ tagDef("form","もくもく会",["もくもく会"]),
+ tagDef("form","交流会",["交流会"]),
+ tagDef("form","マルシェ",["マルシェ"]),
+ tagDef("form","オープンデータデイ",["オープンデータデイ"]),
+ tagDef("form","アーバンデータチャレンジ",["アーバンデータチャレンジ"]),
+ tagDef("form","CIVIC TECH FORUM",["CIVIC TECH FORUM","シビックテックフォーラム"],["CIVIC TECH FORUM"]),
+ tagDef("form","Hack For Japan",["Hack For Japan"]),
+ tagDef("form","プロボノ",["プロボノ","ボランティア"]),
+ tagDef("form","ボランティア",["ボランティア"]),
+ tagDef("form","マッチング",["マッチング"]),
+ tagDef("form","ものづくり",["ものづくり","工房","工作","縫製","ファブラボ"]),
+ tagDef("form","工房・ファブラボ",["工房","ファブラボ"],["工房","ファブラボ"]),
 ];
 var recTagCounts=null,recTagIndexCache=null;
 function recAssignTags(coreText,coreKwByLabel){
@@ -2969,8 +3321,11 @@ function recTagIndex(){
     p.tags.forEach(function(name){
       (byTag[name]=byTag[name]||[]).push(p.g);});
   });
+  var catByName={};
+  TAG_DEFS.forEach(function(t){catByName[t.name]=t.cat;});
   var list=Object.keys(byTag).map(function(name){
-    return {name:name,groups:byTag[name],count:byTag[name].length};})
+    return {name:name,cat:catByName[name]||"theme",
+      groups:byTag[name],count:byTag[name].length};})
     .sort(function(a,b){
       return b.count-a.count||a.name.localeCompare(b.name,"ja");});
   recTagIndexCache={byTag:byTag,byGroup:byGroup,list:list};
@@ -2980,17 +3335,23 @@ function tagPath(name){return "/tags/"+name+"/";}
 function groupTagsHTML(g){
   var tags=recTagIndex().byGroup[g.id]||[];
   if(!tags.length)return "";
-  return '<div class="group-tags" aria-label="この団体のタグ">'+
-    tags.map(function(name){
-      return '<button data-tag="'+esc(name)+'" aria-label="タグ「'+
-        esc(name)+'」の団体一覧へ">#'+esc(name)+'</button>';}).join("")+
+  /* 珍しい（具体的な）順に並んでいるので、先頭14件を見せて残りは展開式にする */
+  var head=tags.slice(0,14),rest=tags.slice(14);
+  function chip(name){
+    return '<button data-tag="'+esc(name)+'" aria-label="タグ「'+
+      esc(name)+'」の団体一覧へ">#'+esc(name)+'</button>';}
+  return '<div class="group-tags" aria-label="この団体のタグ（'+tags.length+'件）">'+
+    head.map(chip).join("")+
+    (rest.length?'<span class="tag-extra" hidden>'+rest.map(chip).join("")+
+      '</span><button class="tag-more" data-tag-more aria-expanded="false">'+
+      'ほか'+rest.length+'件のタグ</button>':"")+
     '</div>';
 }
 /* 出現数に応じた文字サイズのタグクラウド */
-function tagCloudHTML(){
-  var list=recTagIndex().list;
-  if(!list.length)return "";
-  var max=list[0].count;
+function tagCloudHTML(list){
+  list=list||recTagIndex().list;
+  if(!list.length)return '<p class="empty">該当するタグはありません。</p>';
+  var max=Math.max.apply(null,list.map(function(t){return t.count;}));
   return '<div class="tag-cloud">'+list.map(function(t){
     var size=(12.5+13*Math.sqrt(t.count/max)).toFixed(1);
     return '<button data-tag="'+esc(t.name)+'" style="font-size:'+size+
@@ -2998,8 +3359,28 @@ function tagCloudHTML(){
       esc(t.name)+'<span class="tag-count">'+t.count+'</span></button>';
   }).join("")+'</div>';
 }
+/* トップでは分類ごとに件数の多いタグだけを見せ、全件はタグ一覧へ */
+function tagHomeHTML(){
+  var list=recTagIndex().list;
+  return TAG_CATS.map(function(cat){
+    var inCat=list.filter(function(t){return t.cat===cat.id;});
+    if(!inCat.length)return "";
+    return '<div class="tag-home-cat"><h4>'+esc(cat.label)+
+      '（'+inCat.length+'種類）</h4>'+tagCloudHTML(inCat.slice(0,12))+'</div>';
+  }).join("");
+}
 function bindTags(root){
   if(!root)return;
+  root.querySelectorAll("[data-tag-more]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var extra=b.parentNode.querySelector(".tag-extra");
+      if(!extra)return;
+      var open=extra.hidden;
+      extra.hidden=!open;
+      b.setAttribute("aria-expanded",open?"true":"false");
+      b.textContent=open?"タグを閉じる"
+        :"ほか"+extra.querySelectorAll("[data-tag]").length+"件のタグ";
+    });});
   root.querySelectorAll("[data-tag]").forEach(function(b){
     b.addEventListener("click",function(){
       showTag(b.getAttribute("data-tag"));});});
@@ -3084,7 +3465,6 @@ function recBuildProfiles(){
     return {g:g,prefs:prefs,munis:g.munis||[],
       founding:recFoundingYear(g),kind:recKind(g),
       motifs:REC_MOTIFS.filter(function(m){return motifText.indexOf(m)>=0;}),
-      regions:recUnique(prefs.map(function(p){return REC_REGIONS[p];})),
       national:g.pref==="全国"||String(g.pref||"").indexOf("広域")===0,
       themes:themes,typeTags:typeTags,lineage:lineage,sources:sources,
       events:events,kw:kw,kwCounts:kwCounts,coreKw:coreKw,
@@ -3117,79 +3497,22 @@ function recBuildProfiles(){
   recProfiles=profiles;
   return profiles;
 }
-var REC_PREF_CENTER=null;
-function recPrefCenter(name){
-  if(!REC_PREF_CENTER){
-    REC_PREF_CENTER={};
-    PREFS.forEach(function(p){
-      REC_PREF_CENTER[p.name]=[(p.view[0]+p.view[2])/2,(p.view[1]+p.view[3])/2];});
-  }
-  return REC_PREF_CENTER[name]||null;
-}
-function recDistanceKm(prefA,prefB){
-  var a=recPrefCenter(prefA),b=recPrefCenter(prefB);
-  if(!a||!b)return null;
-  if(prefA===prefB)return 0;
-  var rad=Math.PI/180,dLat=(b[1]-a[1])*rad,dLon=(b[0]-a[0])*rad;
-  var h=Math.sin(dLat/2)*Math.sin(dLat/2)+
-    Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);
-  return 6371*2*Math.asin(Math.min(1,Math.sqrt(h)));
-}
-/* 2団体の最短の都道府県間距離と、その組み合わせ。全国・広域や地域未確認はnull。 */
-function recGeo(a,b){
-  if(a.national||b.national||!a.prefs.length||!b.prefs.length)
-    return {dist:null,fromPref:a.prefs[0]||null,toPref:b.prefs[0]||null};
-  var best=null;
-  a.prefs.forEach(function(pa){b.prefs.forEach(function(pb){
-    var d=recDistanceKm(pa,pb);
-    if(d!=null&&(!best||d<best.dist))best={dist:d,fromPref:pa,toPref:pb};
-  });});
-  return best||{dist:null,fromPref:a.prefs[0],toPref:b.prefs[0]};
-}
-function recHistoryPrefsRegions(ids){
-  var prefs={},regions={};
+/* 訪問履歴の都道府県集合（直近3件と同じ県を候補から外すループ防止用。
+   距離ではなく履歴による除外）。 */
+function recHistoryPrefs(ids){
+  var prefs={};
   ids.forEach(function(id){
     var g=GROUPS[id];if(!g)return;
     groupPrefs(g).forEach(function(p){
-      if(PREF_BY_NAME[p]){prefs[p]=1;if(REC_REGIONS[p])regions[REC_REGIONS[p]]=1;}});
+      if(PREF_BY_NAME[p])prefs[p]=1;});
   });
-  return {prefs:prefs,regions:regions};
-}
-/* 直近の訪問地域への減点。直近3件と同じ県は候補側で除外するので、ここは
-   同じ地方・少し前の県／地方を避けるための減点。 */
-function recHistoryPenalty(b){
-  if(!visitHistory.length)return 0;
-  var recent3=recHistoryPrefsRegions(visitHistory.slice(-3));
-  var recent6=recHistoryPrefsRegions(visitHistory.slice(-6));
-  var recent10=recHistoryPrefsRegions(visitHistory.slice(-10));
-  var penalty=0;
-  if(b.regions.some(function(r){return recent3.regions[r];}))penalty+=22;
-  else if(b.regions.some(function(r){return recent6.regions[r];}))penalty+=10;
-  if(b.prefs.some(function(p){return recent10.prefs[p]&&!recent3.prefs[p];}))
-    penalty+=12;
-  return penalty;
+  return prefs;
 }
 function recScore(a,b){
   var ga=a.g,gb=b.g,reasons=[],score=0;
   function reason(text,priority,points){
     reasons.push({text:text,priority:priority,points:points||0});}
-  var sameMunis=recIntersect(a.munis,b.munis).filter(function(m){
-    return m.length>=2;});
-  var samePrefs=recIntersect(a.prefs,b.prefs);
-  var sameRegions=recIntersect(a.regions,b.regions);
-  var geo=recGeo(a,b),dist=geo.dist;
-  /* 距離ボーナス: 近いほど減点、遠いほど加点（約300kmで0、1,000km超で約+28）。
-     同市区町村・同県・同地方はさらに減点し、近隣ループを断つ。 */
-  var regionScore=0;
-  if(dist!=null){
-    regionScore=30*Math.tanh((dist-300)/450);
-    if(sameMunis.length)regionScore-=18;
-    else if(samePrefs.length)regionScore-=12;
-    else if(sameRegions.length)regionScore-=8;
-  }else if(b.national){
-    regionScore=-4;
-  }
-  score+=regionScore;
+  /* 地理的な距離・地域の近さはスコアに使わない。 */
   var sharedEvents=Object.keys(a.events).filter(function(id){return b.events[id];});
   var eventScore=sharedEvents.length
     ?Math.min(30,20+5*(sharedEvents.length-1)):0;
@@ -3261,39 +3584,14 @@ function recScore(a,b){
     score+=3;reason("ともに関連団体として収録",8,3);}
   var unreadBonus=readReports[gb.id]?-24:(seenGroups[gb.id]?2:9);
   score+=unreadBonus;
-  var historyPenalty=recHistoryPenalty(b);
-  score-=historyPenalty;
-  /* 理由の先頭は「距離＋つながり」を1つにまとめる */
+  /* 理由の先頭は一番強い「つながり」を1つ示す（距離は出さない） */
   var linkLabel=sharedThemes.length?sharedThemes[0].label+"つながり":
+    sharedTags.length?"共通タグ "+sharedTags.slice(0,2).map(function(name){
+      return "#"+name;}).join("・"):
     sharedKw.length?"レポートの共通語が近い":
     lineageScore>0?"出典系統が同じ":
     sharedEvents.length?"同じイベントに紐付け":"テーマが近い";
-  var fromRegion=geo.fromPref?REC_REGIONS[geo.fromPref]:null;
-  var toRegion=geo.toPref?REC_REGIONS[geo.toPref]:null;
-  var distReason=null;
-  if(dist!=null&&dist>=600)
-    distReason=(fromRegion?fromRegion+"とは離れた":"")+(toRegion||geo.toPref)+
-      "（約"+Math.round(dist/10)*10+"km先）で、"+linkLabel;
-  else if(dist!=null&&dist>=300)
-    distReason="約"+Math.round(dist/10)*10+"km先の"+(toRegion||geo.toPref)+
-      "で、"+linkLabel;
-  else if(dist!=null&&dist>=150&&!sameRegions.length)
-    distReason="約"+Math.round(dist/10)*10+"km先の"+(toRegion||geo.toPref)+
-      "で、"+linkLabel;
-  else if(dist!=null&&sameRegions.length&&!samePrefs.length)
-    distReason="同じ"+sameRegions[0]+"だが約"+Math.round(dist/10)*10+
-      "km先で、"+linkLabel+"が強い";
-  else if(dist!=null&&samePrefs.length)
-    distReason="同じ"+samePrefs[0]+"だが、"+linkLabel+"が強い";
-  else if(dist!=null)
-    distReason=(toRegion||geo.toPref)+"で、"+linkLabel;
-  else if(b.national)
-    distReason="全国・広域の団体で、"+linkLabel;
-  else if(a.national)
-    distReason=(toRegion?toRegion+"の団体で、":"")+linkLabel;
-  else
-    distReason="活動地域は未確認だが、"+linkLabel;
-  reason(distReason,1,Math.max(regionScore,0));
+  reason(linkLabel,1,sharedThemes.length?sharedThemes[0].points:0);
   reasons.sort(function(x,y){
     return x.priority-y.priority||y.points-x.points;});
   var seenReason={};
@@ -3301,15 +3599,13 @@ function recScore(a,b){
     if(seenReason[r.text])return false;seenReason[r.text]=1;return true;});
   var relevanceScore=eventScore+lineageScore+sourceScore+themeScore+
     vocabScore+typeScore;
-  return {g:gb,score:score,regionScore:regionScore,eventScore:eventScore,
+  return {g:gb,score:score,eventScore:eventScore,
     lineageScore:lineageScore,sourceScore:sourceScore,themeScore:themeScore,
-    typeScore:typeScore,vocabScore:vocabScore,cosine:cosine,dist:dist,
+    typeScore:typeScore,vocabScore:vocabScore,cosine:cosine,
     relevanceScore:relevanceScore,similarity:themeScore+vocabScore,
-    historyPenalty:historyPenalty,
-    samePrefs:samePrefs,sameRegions:sameRegions,
-    sharedThemes:sharedThemes,sharedKw:sharedKw,reasons:reasons,
-    /* 地域の近さだけでは候補にしない。テーマ・語彙・出典・イベントの
-       つながりが一定以上あるものだけを出す。 */
+    sharedThemes:sharedThemes,sharedKw:sharedKw,sharedTags:sharedTags,
+    reasons:reasons,
+    /* テーマ・語彙・出典・イベントのつながりが一定以上あるものだけを出す。 */
     explainable:relevanceScore>=14&&
       (themeScore>=6||vocabScore>=5||lineageScore>0||eventScore>0||
        sourceScore>0)};
@@ -3341,17 +3637,14 @@ function recSelectNext(cands,shuffle,excludeIds){
     pool.forEach(function(c){
       var prof=profiles[c.g.id];
       var theme=c.sharedThemes.length?c.sharedThemes[0].label:"";
-      var samePref=selected.filter(function(sel){
-        return recIntersect(profiles[sel.g.id].prefs,prof.prefs).length;}).length;
-      var sameRegion=selected.filter(function(sel){
-        var sp=profiles[sel.g.id];
-        return recIntersect(sp.regions,prof.regions).length||
-          (sp.national&&prof.national)||
-          (!sp.prefs.length&&!prof.prefs.length);}).length;
       var sameTheme=theme?selected.filter(function(sel){
         return sel.sharedThemes.length&&sel.sharedThemes[0].label===theme;}).length:0;
-      /* 候補同士でも地域を分散させる（同じ地方-26／同じ県はさらに-20） */
-      var adjusted=c.score-sameRegion*50-samePref*26-sameTheme*8+
+      /* 候補同士はテーマとタグの重なりで分散させる（地域では分散させない）。
+         選んだ候補と共通タグが多いほど減点し、2件が似通わないようにする。 */
+      var tagOverlap=0;
+      selected.forEach(function(sel){
+        tagOverlap+=recIntersect(profiles[sel.g.id].tags,prof.tags).length;});
+      var adjusted=c.score-sameTheme*14-Math.min(24,tagOverlap*5)+
         (shuffle?Math.random()*18:0);
       if(adjusted>bestAdjusted){bestAdjusted=adjusted;best=c;}
     });
@@ -3395,7 +3688,7 @@ function recHistoryFiltered(cands,g,minKeep){
   visitHistory.forEach(function(id){visited[id]=1;});
   Object.keys(readReports).forEach(function(id){visited[id]=1;});
   Object.keys(seenGroups).forEach(function(id){visited[id]=1;});
-  var recent3Prefs=recHistoryPrefsRegions(visitHistory.slice(-3)).prefs;
+  var recent3Prefs=recHistoryPrefs(visitHistory.slice(-3));
   var profiles=recBuildProfiles();
   function notRecentPref(c){
     return !profiles[c.g.id].prefs.some(function(p){return recent3Prefs[p];});
@@ -3538,7 +3831,7 @@ function recContrast(a,b){
 }
 /* 意外なつながり1件。類似度が次に読む2件の平均より明確に低く、
    橋＋対比が一定以上ある団体だけを対象に、意外さ＝橋＋対比＋
-   テーマ距離＋地理距離で選ぶ。理由は橋を具体的に示す。 */
+   テーマの違いで選ぶ（地理的な距離は使わない）。理由は橋を具体的に示す。 */
 function recSurprise(g,pool,next,shuffle,prevSurprise){
   if(!next.length)return null;
   var profiles=recBuildProfiles(),a=profiles[g.id];
@@ -3549,22 +3842,15 @@ function recSurprise(g,pool,next,shuffle,prevSurprise){
     .map(function(c){
       var b=profiles[c.g.id];
       var br=recBridge(a,b,c),ct=recContrast(a,b);
-      var distPts=c.dist==null?2
-        :Math.min(c.dist,1000)/1000*18-(c.dist<600?6:0);
       /* 起点ごとに決まる小さな揺らぎで、同じ団体ばかりが選ばれるのを避ける */
       var jitter=(((g.id*367+c.g.id)*2654435761)>>>0)%1000/1000*10-5;
-      var score=br.pts+ct.pts+distPts+jitter+
-        Math.max(0,20-c.similarity)*0.9-c.similarity*0.35-
-        c.historyPenalty+(shuffle?Math.random()*16:0);
+      var score=br.pts+ct.pts+jitter+
+        Math.max(0,20-c.similarity)*0.9-c.similarity*0.35+
+        (shuffle?Math.random()*16:0);
       return {c:c,br:br,ct:ct,score:score};
     })
     .filter(function(x){
       return x.br.pts>=5&&(x.br.pts+x.ct.pts)>=12&&x.br.bridges.length;});
-  var farTiers=[
-    function(c){return !c.sameRegions.length&&(c.dist==null||c.dist>=300);},
-    function(c){return !c.samePrefs.length&&(c.dist==null||c.dist>=150);},
-    function(c){return !c.samePrefs.length;}
-  ];
   /* 類似度の条件は2段階。次に読む候補自体の類似度が低い団体では、
      絶対値で低いもの（10以下かつ平均未満）まで緩める。 */
   var simTiers=[
@@ -3572,18 +3858,15 @@ function recSurprise(g,pool,next,shuffle,prevSurprise){
     function(c){return c.similarity<=10&&c.similarity<nextAvg;}
   ];
   var picked=null;
-  for(var fi=0;fi<farTiers.length&&!picked;fi++){
-    for(var si=0;si<simTiers.length&&!picked;si++){
-      var kept=scored.filter(function(x){
-        return x.c.g.id!==prevSurprise&&farTiers[fi](x.c)&&simTiers[si](x.c);});
-      if(!kept.length&&prevSurprise!=null)
-        kept=scored.filter(function(x){
-          return farTiers[fi](x.c)&&simTiers[si](x.c);});
-      if(kept.length){
-        kept.sort(function(x,y){
-          return y.score-x.score||x.c.g.name.localeCompare(y.c.g.name,"ja");});
-        picked=kept[0];
-      }
+  for(var si=0;si<simTiers.length&&!picked;si++){
+    var kept=scored.filter(function(x){
+      return x.c.g.id!==prevSurprise&&simTiers[si](x.c);});
+    if(!kept.length&&prevSurprise!=null)
+      kept=scored.filter(function(x){return simTiers[si](x.c);});
+    if(kept.length){
+      kept.sort(function(x,y){
+        return y.score-x.score||x.c.g.name.localeCompare(y.c.g.name,"ja");});
+      picked=kept[0];
     }
   }
   if(!picked)return null;
@@ -3601,17 +3884,6 @@ function recDiscoveryData(g,tab,shuffle){
   var all=recAllScores(g);
   var cands=recCandidates(all);
   var fresh=recHistoryFiltered(cands,g,14);
-  /* 次候補・意外なつながりは遠方を原則とし、同じ地方や300km未満は
-     候補が足りないときだけ緩める。近隣探索は同じ地域チップが担う。 */
-  var farTiers=[
-    function(c){return !c.sameRegions.length&&(c.dist==null||c.dist>=300);},
-    function(c){return !c.samePrefs.length&&(c.dist==null||c.dist>=150);},
-    function(c){return true;}
-  ];
-  for(var fi=0;fi<farTiers.length;fi++){
-    var farKept=fresh.filter(farTiers[fi]);
-    if(farKept.length>=12||fi===farTiers.length-1){fresh=farKept;break;}
-  }
   var key=g.id+"|"+tab;
   var next=recSelectNext(fresh,shuffle,shuffle?recLastNext[key]:null);
   recLastNext[key]=next.map(function(c){return c.g.id;});
@@ -3668,8 +3940,8 @@ function recFooterHTML(g,tab,shuffle){
     '・地図も連動します</span>'+
     '<button class="rec-shuffle" data-rec-shuffle>候補をシャッフル</button></div>'+
     '<div class="rec-progress-box">'+recProgressHTML()+'</div>'+
-    '<p class="rec-note">遠い地域の団体を優先し、読んだ団体と直近の地域は'+
-    '避けて選びました。近くの団体は下の「同じ地域」からどうぞ。</p>'+
+    '<p class="rec-note">テーマや共通語の近さで選び、読んだ団体は'+
+    '避けました。同じ地域の団体は下の「同じ地域」からもどうぞ。</p>'+
     '<p class="rec-legend"><span><i class="lg-rec" aria-hidden="true"></i>'+
     '似ているから読みやすい候補</span>'+
     '<span><i class="lg-sur" aria-hidden="true"></i>'+
@@ -3702,16 +3974,11 @@ function recFooterHTML(g,tab,shuffle){
   return html;
 }
 function showGroupFromDiscovery(id,tab){
+  /* showGroup側でペイン先頭へ即座に移動する（長いスムーズスクロールはしない） */
   showGroup(id,tab);
-  panel.scrollTop=0;
-  if(window.innerWidth<=900){
-    var go=function(){panel.scrollIntoView({behavior:"auto",block:"start"});};
-    setTimeout(go,60);
-    setTimeout(go,420);
-  }
 }
 function recRandom(g,tab,btn){
-  var profiles=recBuildProfiles(),origin=profiles[g.id];
+  var profiles=recBuildProfiles();
   var inScope=GROUPS.filter(function(other){
     return other.id!==g.id&&REPORT_META[other.id]&&
       (randomScope!=="active"||other.status==="活動中");});
@@ -3719,8 +3986,7 @@ function recRandom(g,tab,btn){
   visitHistory.forEach(function(id){visited[id]=1;});
   Object.keys(readReports).forEach(function(id){visited[id]=1;});
   Object.keys(seenGroups).forEach(function(id){visited[id]=1;});
-  var recent3Prefs=recHistoryPrefsRegions(visitHistory.slice(-3)).prefs;
-  var recent3Regions=recHistoryPrefsRegions(visitHistory.slice(-3)).regions;
+  var recent3Prefs=recHistoryPrefs(visitHistory.slice(-3));
   function notRecentPref(other){
     return !profiles[other.id].prefs.some(function(p){return recent3Prefs[p];});
   }
@@ -3743,19 +4009,8 @@ function recRandom(g,tab,btn){
     if(pool.length)break;
   }
   if(!pool.length)return;
-  /* 遠い地域ほど当たりやすく、直近の地方は当たりにくくする */
-  var weights=pool.map(function(other){
-    var prof=profiles[other.id],geo=recGeo(origin,prof);
-    var w=geo.dist==null?1.2:0.05+Math.pow(Math.min(geo.dist,1600)/400,2);
-    if(prof.regions.some(function(r){return recent3Regions[r];}))w*=0.25;
-    return w;
-  });
-  var totalW=weights.reduce(function(sum,w){return sum+w;},0);
-  var roll=Math.random()*totalW,target=pool[pool.length-1];
-  for(var j=0;j<pool.length;j++){
-    roll-=weights[j];
-    if(roll<=0){target=pool[j];break;}
-  }
+  /* 等確率で1件引く（距離による重み付けはしない） */
+  var target=pool[Math.floor(Math.random()*pool.length)];
   var reduced=window.matchMedia&&
     matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced){showGroupFromDiscovery(target.id,tab);return;}
@@ -3853,7 +4108,7 @@ function renderGroupTab(g){
       linesField("連絡先",g.contact)+
       linesField("SNS状況",g.sns)+
       linesField("公式URL・SNS",g.url)+
-      field("出典URL",srcs)+
+      sourcesField("出典",srcs)+
       field("備考",g.note)+
       field("収録区分",g.cat)+
       '</dl>'+recFooterHTML(g,"overview",false);
@@ -3862,7 +4117,7 @@ function renderGroupTab(g){
   }
   if(!REPORT_META[g.id]){
     box.innerHTML='<p class="empty">この団体の団体レポートはまだ作成していません。'+
-      '概要タブに活動状況の判定根拠と出典URLを示しています。</p>'+
+      '概要タブに活動状況の判定根拠と出典を示しています。</p>'+
       recFooterHTML(g,"report",false);
     bindDiscovery(box,g,"report");
     return;
@@ -3895,9 +4150,11 @@ function renderGroupTab(g){
       bindDiscovery(box,g,"report");
       if(pendingSection){
         var secEl=document.getElementById("sec-"+pendingSection);
-        if(secEl)setTimeout(function(){
-          secEl.scrollIntoView({block:"start"});},60);
-        pendingSection=null;}
+        deferredScrollRestore=null;topScrollGuard=null;
+        if(secEl)secEl.scrollIntoView({behavior:"auto",block:"start"});
+        pendingSection=null;
+      }else{reapplyDeferredScroll();settleTopScroll();
+        setTimeout(settleTopScroll,60);}
     }catch(e){fail();}
   });
 }
@@ -3937,6 +4194,7 @@ function showGroup(id,tab){
   bindSearchBack();
   bindTags(panel);
   document.getElementById("backBtn").addEventListener("click",function(){
+    armScrollRestore();
     var prev=state.back||{mode:"home"};
     state.group=null;
     if(prev.mode==="search"&&currentContext){
@@ -3965,23 +4223,31 @@ function showGroup(id,tab){
           state.groupTab==="events"?" イベント":""),{keepContext:true});
       var gs=document.getElementById("groupShare");
       if(gs)gs.innerHTML=shareRowHTML(groupPath(g,state.groupTab),{},g.name);
-      renderGroupTab(g);panel.scrollTop=0;});});
+      renderGroupTab(g);scrollPanelToTop();});});
   renderGroupTab(g);
-  panel.scrollTop=0;
-  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+  scrollPanelToTop();
 }
-/* 団体レポート一覧：検索・都道府県・活動状況で絞り込んで読む導線 */
+/* 団体レポート一覧：ランダム閲覧・並び順・既読の表示切替つき。
+   デフォルトは既読を隠し、未読をランダム順に並べる（開くたび順序が変わる。
+   記事から戻ったときは順序を保ち、スクロール位置も復元する）。
+   既読はこの画面を開いている間だけ保持する。 */
+var reportRandomOrder=null;
+function shuffleReportOrder(){
+  reportRandomOrder={};
+  GROUPS.forEach(function(g){reportRandomOrder[g.id]=Math.random();});
+}
 function reportCard(g){
   var m=REPORT_META[g.id]||[0,0,0];
   return '<button class="gcard" data-report-group="'+g.id+'"><span class="t">'+esc(g.name)+
-    '<span class="badge '+STATUS_CLASS[g.status]+'">'+esc(g.status)+'</span></span>'+
+    '<span class="badge '+STATUS_CLASS[g.status]+'">'+esc(g.status)+'</span>'+
+    (readReports[g.id]?'<span class="badge read">読了</span>':"")+'</span>'+
     '<div class="m">'+esc(prefLabel(g))+esc(areaLabel(g))+'</div>'+
     '<div class="m">レポート約'+m[0].toLocaleString()+'字／出典'+m[1]+'件'+
     (m[2]?'（公開情報が限られるため短め）':'')+'</div></button>';
 }
-function renderReportCards(){
-  var f=state.reportFilters,q=f.q.trim().toLowerCase();
-  var list=GROUPS.filter(function(g){
+function reportFilteredGroups(f){
+  var q=f.q.trim().toLowerCase();
+  return GROUPS.filter(function(g){
     if(!REPORT_META[g.id])return false;
     if(f.status!=="all"&&g.status!==f.status)return false;
     if(f.pref==="全国・広域"){if(!(g.pref==="全国"||g.pref.indexOf("広域")===0))return false;}
@@ -3989,33 +4255,101 @@ function renderReportCards(){
     if(q&&(g.name+" "+(g.alias||"")+" "+g.pref+" "+(g.area||"")).toLowerCase().indexOf(q)<0)return false;
     return true;
   });
+}
+function sortReportGroups(list,f){
+  if(!reportRandomOrder)shuffleReportOrder();
+  function byName(a,b){return a.name.localeCompare(b.name,"ja");}
+  function prefOrder(g){
+    var prefs=groupPrefs(g).filter(function(x){return PREF_BY_NAME[x];});
+    if(prefs.length)return parseInt(PREF_BY_NAME[prefs[0]].code,10);
+    if(g.pref==="全国"||String(g.pref||"").indexOf("広域")===0)return 48;
+    return 49;}
+  var sorted=list.slice();
+  if(f.sort==="name")sorted.sort(byName);
+  else if(f.sort==="region")sorted.sort(function(a,b){
+    return prefOrder(a)-prefOrder(b)||
+      String(a.area||"").localeCompare(String(b.area||""),"ja")||byName(a,b);});
+  else if(f.sort==="length-desc")sorted.sort(function(a,b){
+    return (REPORT_META[b.id][0]-REPORT_META[a.id][0])||byName(a,b);});
+  else if(f.sort==="length-asc")sorted.sort(function(a,b){
+    return (REPORT_META[a.id][0]-REPORT_META[b.id][0])||byName(a,b);});
+  else sorted.sort(function(a,b){
+    var ar=readReports[a.id]?1:0,br=readReports[b.id]?1:0;
+    return ar-br||reportRandomOrder[a.id]-reportRandomOrder[b.id]||byName(a,b);});
+  return sorted;
+}
+function renderReportCards(){
+  var f=state.reportFilters;
+  var base=reportFilteredGroups(f);
+  var unread=base.filter(function(g){return !readReports[g.id];});
+  var list=sortReportGroups(f.showRead?base:unread,f);
   var count=document.getElementById("rfCount"),box=document.getElementById("rfList");
   if(!box)return;
   var rq2={};if(f.q)rq2.q=f.q;
   if(f.pref&&f.pref!=="all"&&PREF_BY_NAME[f.pref])rq2.pref=PREF_BY_NAME[f.pref].code;
   if(f.status&&f.status!=="all")rq2.status=STATUS_EN[f.status];
-  replaceRouteQuery({q:rq2.q||null,pref:rq2.pref||null,status:rq2.status||null});
-  count.textContent=Object.keys(REPORT_META).length+"件中 "+list.length+"件を表示";
-  box.innerHTML=list.length?list.map(reportCard).join(""):
-    '<p class="empty">条件に当てはまる団体はありません。絞り込みを変えてみてください。</p>';
+  replaceRouteQuery({q:rq2.q||null,pref:rq2.pref||null,status:rq2.status||null,
+    sort:f.sort&&f.sort!=="unread"?f.sort:null,read:f.showRead?"1":null});
+  var total=Object.keys(REPORT_META).length;
+  var readN=Object.keys(readReports).length;
+  var prog=document.getElementById("rfProgress");
+  if(prog)prog.innerHTML=recProgressHTML();
+  var randomBtn=document.getElementById("rfRandom");
+  if(randomBtn){
+    randomBtn.disabled=!base.length;
+    randomBtn.innerHTML='<span class="rec-dice" aria-hidden="true">⚄</span> '+
+      (unread.length?"ランダム閲覧（未読"+unread.length+"件から）"
+        :base.length?"ランダム閲覧（既読から）":"ランダム閲覧");
+  }
+  count.textContent="読んだレポート "+readN+"/"+total+"件（未読"+
+    (total-readN)+"件）／この条件では未読"+unread.length+"件・既読"+
+    (base.length-unread.length)+"件、"+list.length+"件を表示";
+  if(list.length)box.innerHTML=list.map(reportCard).join("");
+  else if(base.length&&!f.showRead)
+    box.innerHTML='<p class="empty">この条件の未読レポートはすべて読みました。'+
+      '「既読も表示」を押すと既読'+base.length+'件が見られます。</p>';
+  else
+    box.innerHTML='<p class="empty">条件に当てはまる団体はありません。絞り込みを変えてみてください。</p>';
   box.querySelectorAll("[data-report-group]").forEach(function(b){
     b.addEventListener("click",function(){showGroup(+b.getAttribute("data-report-group"),"report");});});
 }
-function showReportList(){
+function showReportList(opts){
+  opts=opts||{};
+  if(opts.reshuffle||!reportRandomOrder)shuffleReportOrder();
   state.mode="reports";state.panelKind="reports";state.cityEvent=null;
   state.group=null;crumb("団体レポート一覧");
   var f=state.reportFilters;
+  if(!f.sort)f.sort="unread";
   var rq={};if(f.q)rq.q=f.q;
   if(f.pref&&f.pref!=="all"&&PREF_BY_NAME[f.pref])rq.pref=PREF_BY_NAME[f.pref].code;
   if(f.status&&f.status!=="all")rq.status=STATUS_EN[f.status];
+  if(f.sort!=="unread")rq.sort=f.sort;
+  if(f.showRead)rq.read="1";
   syncRoute("/reports/",rq,"団体レポート一覧");
   var prefOpts='<option value="all">都道府県：すべて</option>'+
     '<option value="全国・広域">全国・広域</option>'+
     PREFS.map(function(p){return '<option value="'+esc(p.name)+'">'+esc(p.name)+'</option>';}).join("");
   panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
     '<h2>団体レポート一覧</h2>'+
-    '<p class="sub">全'+GROUPS.length+'件すべてに団体レポートがあります（平均約2,730字。v5収録の280件は平均約3,100字で公開情報が限られる36件は短め、v7追加の87件は平均約1,649字）。</p>'+
+    '<p class="sub">全'+GROUPS.length+'件すべてに団体レポートがあります（平均約2,730字）。'+
+    'デフォルトでは既読を隠し、未読をランダム順に並べています。</p>'+
     shareRowHTML("/reports/",{},"団体レポート一覧")+
+    '<div class="report-tools">'+
+    '<div class="rec-progress-box" id="rfProgress"></div>'+
+    '<div class="report-tools-row">'+
+    '<button class="rec-random" id="rfRandom">'+
+    '<span class="rec-dice" aria-hidden="true">⚄</span> ランダム閲覧</button>'+
+    '<select id="rfSort" aria-label="レポートの並び順">'+
+    '<option value="unread">未読優先（ランダム順）</option>'+
+    '<option value="name">団体名順</option>'+
+    '<option value="region">地域順</option>'+
+    '<option value="length-desc">文字数の多い順</option>'+
+    '<option value="length-asc">文字数の少ない順</option></select>'+
+    '<button class="chip" id="rfShowRead" aria-pressed="'+(!!f.showRead)+'">既読も表示</button>'+
+    '</div>'+
+    '<p class="sub">ランダム閲覧は、下の絞り込み条件の中で未読から1件開きます'+
+    '（全部読んだら既読から選びます）。既読の記録はこのブラウザに保存されます。</p>'+
+    '</div>'+
     '<div class="filters">'+
     '<input id="rfQ" type="search" placeholder="団体名・地域で絞り込み" aria-label="レポートを絞り込む検索" value="'+esc(f.q)+'">'+
     '<div class="row"><select id="rfPref" aria-label="都道府県で絞り込み">'+prefOpts+'</select>'+
@@ -4024,14 +4358,31 @@ function showReportList(){
     '<option value="不明">不明</option><option value="終了">終了</option></select></div></div>'+
     '<p class="sub" id="rfCount"></p><div id="rfList"></div>';
   document.getElementById("backHome").addEventListener("click",goHome);
-  var qEl=document.getElementById("rfQ"),pEl=document.getElementById("rfPref"),sEl=document.getElementById("rfStatus");
-  pEl.value=f.pref;sEl.value=f.status;
+  var qEl=document.getElementById("rfQ"),pEl=document.getElementById("rfPref"),
+      sEl=document.getElementById("rfStatus"),sortEl=document.getElementById("rfSort"),
+      showReadEl=document.getElementById("rfShowRead");
+  pEl.value=f.pref;sEl.value=f.status;sortEl.value=f.sort;
   qEl.addEventListener("input",function(){f.q=qEl.value;renderReportCards();});
   pEl.addEventListener("change",function(){f.pref=pEl.value;renderReportCards();});
   sEl.addEventListener("change",function(){f.status=sEl.value;renderReportCards();});
+  sortEl.addEventListener("change",function(){f.sort=sortEl.value;renderReportCards();});
+  showReadEl.addEventListener("click",function(){
+    f.showRead=!f.showRead;
+    showReadEl.setAttribute("aria-pressed",f.showRead?"true":"false");
+    renderReportCards();});
+  document.getElementById("rfRandom").addEventListener("click",function(){
+    var base=reportFilteredGroups(f);
+    var unread=base.filter(function(g){return !readReports[g.id];});
+    var pool=unread.length?unread:base;
+    if(!pool.length){
+      showToast("この条件では開けるレポートがありません。絞り込みを変えてみてください。");
+      return;}
+    var target=pool[Math.floor(Math.random()*pool.length)];
+    if(!unread.length)
+      showToast("この条件の未読はすべて読んだので、既読から選びました。");
+    showGroup(target.id,"report");});
   renderReportCards();
-  panel.scrollTop=0;
-  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+  scrollPanelToTop();
 }
 
 /* ---- イベントカレンダー（月表示） ----
@@ -4303,8 +4654,9 @@ function showEventList(opts){
     '<button class="chip" id="evReset">絞り込みをリセット</button></div></div>'+
     '<p class="sub" id="evCount"></p><div id="evList"></div>';
   document.getElementById("evBack").addEventListener("click",function(){
+    armScrollRestore();
     if(state.eventBack&&state.eventBack.mode==="pref")selectPref(state.eventBack.pref);
-    else goHome();});
+    else renderHome();});
   var qEl=document.getElementById("evQ"),sEl=document.getElementById("evStatus"),
       pEl=document.getElementById("evPref"),oEl=document.getElementById("evOnline");
   sEl.value=f.status;pEl.value=f.pref;oEl.value=f.online;
@@ -4319,11 +4671,12 @@ function showEventList(opts){
   document.getElementById("evViewCal").addEventListener("click",function(){
     if(state.eventView!=="calendar")showEventList({view:"calendar"});});
   renderEventCards();
-  panel.scrollTop=0;
-  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+  scrollPanelToTop();
 }
 /* controls */
 function refreshAfterFilter(){
+  /* 絞り込みチップの操作では画面位置を動かさない */
+  scrollKeepOnce=true;
   drawMap();
   if(state.group!=null||state.mode==="search"||state.mode==="topic"||
      state.mode==="groups"||state.mode==="event"){
@@ -4338,6 +4691,7 @@ function refreshAfterFilter(){
   else if(state.mode==="pref")renderPref();
   else if(state.mode==="national")showNational(true);
   else renderHome(true); /* 絞り込みでは地図の位置・倍率を変えない */
+  scrollKeepOnce=false;
 }
 document.getElementById("statusChips").addEventListener("click",function(e){
   var b=e.target.closest("[data-status]");if(!b)return;
@@ -4357,7 +4711,8 @@ document.getElementById("searchPageBtn").addEventListener("click",function(){
   showSearch({q:document.getElementById("search").value.trim()});});
 document.getElementById("groupsBtn").addEventListener("click",function(){
   showGroupList({});});
-document.getElementById("reportsBtn").addEventListener("click",showReportList);
+document.getElementById("reportsBtn").addEventListener("click",function(){
+  showReportList({reshuffle:true});});
 document.getElementById("eventsBtn").addEventListener("click",function(){
   showEventList({view:"list",returnTo:null});});
 document.getElementById("calendarBtn").addEventListener("click",function(){
