@@ -1,0 +1,4951 @@
+{
+ "generated_at": "2026-12-15",
+ "source_list": "civic-tech-groups-japan_20261215_v5.csv",
+ "count": 184,
+ "events": [
+  {
+   "event_id": "ev001",
+   "event_name": "LODチャレンジ2026 作品募集（応募期間）",
+   "start_datetime": "2026-09-01",
+   "end_datetime": "2027-01-05",
+   "prefecture": "未確認",
+   "city": "未確認",
+   "venue": "オンライン応募",
+   "online": true,
+   "organizer": "Linked Open Dataチャレンジ Japan実行委員会",
+   "co_organizers": [],
+   "summary": "つながるオープンデータ（Linked Open Data）の普及・活用を推進するコンテスト。データ作成部門とLODを使ったアプリ・アイデア部門があり、個人・団体とも応募できる。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://ja.wikipedia.org/wiki/LOD%E3%83%81%E3%83%A3%E3%83%AC%E3%83%B3%E3%82%B8",
+    "http://campus-chance.vercel.app/opportunities/lod-challenge-2026"
+   ],
+   "status": "開催予定",
+   "notes": "応募期間2026-09-01〜2027-01-05。審査結果は2027年2月中旬発表と紹介されている。公式応募URLは今回の検索結果では直接確認できず未確認。",
+   "linked_groups": [
+    "Linked Open Dataチャレンジ Japan実行委員会"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev002",
+   "application_url": "未確認",
+   "capacity": "40名",
+   "city": "松江市",
+   "co_organizers": [
+    "松江工業高等専門学校"
+   ],
+   "end_datetime": "2026-09-15T19:00:00+09:00",
+   "event_name": "3D都市モデル「PLATEAU」活用ハッカソン in まつえ",
+   "fee": "無料",
+   "notes": "新規団体候補（松江市・松江工業高等専門学校）。開始日は対象期間（2026-09-15〜）の前日だが、2日目が期間内に当たるため参考収録。",
+   "online": false,
+   "organizer": "松江市",
+   "prefecture": "島根県",
+   "source_urls": [
+    "https://www.city.matsue.lg.jp/material/files/group/5/z090701.pdf",
+    "https://www.mapion.co.jp/news/release/000000763.000075419-all/",
+    "https://www.mlit.go.jp/plateau-next/"
+   ],
+   "start_datetime": "2026-09-14T10:00:00+09:00",
+   "status": "開催済み",
+   "summary": "松江市の3D都市モデル（PLATEAU）を活用し、地域課題解決に向けたアイデアと試作システムを競う2日間のハッカソン。全国の高専生・大学生・社会人約40名が7チームに分かれ、防災・公共交通・景観観光などをテーマに成果を発表した。",
+   "venue": "松江工業高等専門学校（大講義室、プロジェクト演習室）",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev003",
+   "event_name": "東京都オープンデータコミュニティ 利活用相談窓口 オフィスアワー「オープンデータの探し方・使い方相談室」",
+   "start_datetime": "2026-09-15",
+   "end_datetime": "未確認",
+   "prefecture": "東京都",
+   "city": "未確認",
+   "venue": "オンライン",
+   "online": true,
+   "organizer": "東京都オープンデータコミュニティ",
+   "co_organizers": [],
+   "summary": "コミュニティ会員を対象に、オープンデータについて専門家やスタッフにオンラインで相談できるオフィスアワー。9月15日のテーマはオープンデータの探し方・使い方相談室。",
+   "fee": "無料（コミュニティ参加無料）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://shintosei.metro.tokyo.lg.jp/2026_2q_cp1/"
+   ],
+   "status": "開催済み",
+   "notes": "時刻未確認のため日付のみ。8月25日にも同シリーズ開催。",
+   "linked_groups": [
+    "東京都オープンデータコミュニティ"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev004",
+   "event_name": "XRミーティング 2026/09/16",
+   "start_datetime": "2026-09-16T20:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "オンライン",
+   "online": true,
+   "organizer": "大阪駆動開発",
+   "co_organizers": [],
+   "summary": "大阪駆動開発が定期開催するXR／スマートグラスの情報共有ミーティング／体験会。LTや自作アプリ紹介、実機体験などを行う。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://osaka-driven-dev.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻・参加費・定員は未確認（connpassグループページで日程・会場を確認）。オンライン開催の場合も都道府県・市区町村は主催団体の拠点に合わせた。",
+   "linked_groups": [
+    "大阪駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev005",
+   "application_url": "https://webiotmakers.connpass.com/event/397396/",
+   "capacity": "48名",
+   "city": "岡山市",
+   "co_organizers": [],
+   "end_datetime": "2026-09-20T18:30:00+09:00",
+   "event_name": "2026年度 Web×IoT メイカーズチャレンジ PLUS in 岡山（ハッカソン）",
+   "fee": "無料",
+   "notes": "新規団体候補。前半の講習会は2026-08-08〜09開催（対象期間外）のため、ハッカソン部分のみ収録。",
+   "online": false,
+   "organizer": "Web×IoT メイカーズチャレンジ PLUS 岡山運営委員会",
+   "prefecture": "岡山県",
+   "source_urls": [
+    "https://webiotmakers.github.io/static/docs/2026/okayama-flyer.pdf",
+    "https://www.ice.ous.ac.jp/post-4369/",
+    "https://www.ryobi.co.jp/news/2026/20261006"
+   ],
+   "start_datetime": "2026-09-19T10:00:00+09:00",
+   "status": "開催済み",
+   "summary": "「Web×IoTで岡山の課題を解決！」をテーマに、8月のハンズオン講習会で学んだ技術を活かしてIoT作品をチーム制作するハッカソン。学生・社会人混成チームがアイデアと実装を競い、協賛企業賞などが授与された。",
+   "venue": "岡山大学 津島キャンパス",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev006",
+   "event_name": "筑波AIハッカソン",
+   "start_datetime": "2026-09-20",
+   "end_datetime": "2026-09-27",
+   "prefecture": "茨城県",
+   "city": "つくば市",
+   "venue": "未確認",
+   "online": "未確認",
+   "organizer": "筑波大学の学生団体TSC・TDG",
+   "co_organizers": [],
+   "summary": "筑波大学の学生団体が共催するAI活用前提の学生向け実践型ハッカソン。大学公認プログラムT-ACTに認められたイベント。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.jiji.com/jc/article?k=000000044.000117210&g=prt"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。時刻未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev007",
+   "event_name": "NoMaps2026",
+   "start_datetime": "2026-09-23",
+   "end_datetime": "2026-09-27",
+   "prefecture": "北海道",
+   "city": "札幌市",
+   "venue": "札幌市内中心部 複数会場（約80会場）",
+   "online": false,
+   "organizer": "NoMaps実行委員会",
+   "co_organizers": [],
+   "summary": "札幌・北海道を舞台にテクノロジー、エンターテインメント、クリエイティブ、社会課題を横断するまちなか複合フェスティバル。2026年はテーマ「GALAPAGOS」で15カテゴリーのトーク、展示、ミートアップ等を展開した。",
+   "fee": "パスポート・チケット制（学生パスポート無料）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.mapion.co.jp/news/release/000000014.000160259-all/",
+    "https://www4.city.sapporo.jp/scg/topics/post-186.html"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。時刻は未確認のため日付のみ。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev008",
+   "event_name": "9月の「ちいさなデジタル相談室」",
+   "start_datetime": "2026-09-24",
+   "end_datetime": "未確認",
+   "prefecture": "埼玉県",
+   "city": "さいたま市",
+   "venue": "未確認",
+   "online": "未確認",
+   "organizer": "シビックテックさいたま",
+   "co_organizers": [],
+   "summary": "月1回のデジタル相談室の9月回。公式サイトに開催日が掲載されている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.civictechsaitama.com/"
+   ],
+   "status": "開催済み",
+   "notes": "時刻・会場は公式サイト一覧では未確認のため推測しない。",
+   "linked_groups": [
+    "シビックテックさいたま"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev009",
+   "event_name": "OSM/Wikimedia Meetup #06",
+   "start_datetime": "2026-09-24T19:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "みんなの図書館さいくる（大阪市淀川区十三東5丁目2-34）",
+   "online": false,
+   "organizer": "諸国・浪漫",
+   "co_organizers": [],
+   "summary": "OpenStreetMap、Wikimedia Commons、Wikipediaに関する紹介と交流のミートアップ。諸国・浪漫が月例で開いている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://countries-romantic.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻は未確認。",
+   "linked_groups": [
+    "諸国・浪漫"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev010",
+   "event_name": "PLATEAU Hack Challenge 2026 in Tokyo",
+   "start_datetime": "2026-09-26T10:00:00+09:00",
+   "end_datetime": "2026-09-27T19:30:00+09:00",
+   "prefecture": "東京都",
+   "city": "品川区",
+   "venue": "TUNNEL TOKYO（住友不動産大崎ガーデンタワー9階）",
+   "online": false,
+   "organizer": "国土交通省",
+   "co_organizers": [],
+   "summary": "PLATEAUの3D都市モデルを活用し、即席チームで商品・サービス・アプリ等のプロトタイプ開発に挑む2日間のハッカソン。東京・大崎で開催された。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://asciistartup.connpass.com/event/407000/",
+   "source_urls": [
+    "https://www.mapion.co.jp/news/release/000000284.000017610-all/",
+    "https://www.mlit.go.jp/plateau-next/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。終了時刻は二次情報のタイムテーブルによるため要確認。 ／ 新規団体候補（主催：国土交通省は団体リスト収録外）。時刻・会場詳細は未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev011",
+   "event_name": "日本酒×ハッカソン #いしかわの日本酒をアプデしまっし（Day2 課題解決編）",
+   "start_datetime": "2026-09-27T13:00:00+09:00",
+   "end_datetime": "2026-09-27T17:10:00+09:00",
+   "prefecture": "石川県",
+   "city": "金沢市",
+   "venue": "石川県地場産業振興センター 新館コンベンションホール",
+   "online": false,
+   "organizer": "石川県",
+   "co_organizers": [
+    "金沢市",
+    "金沢シビックテック推進協議会"
+   ],
+   "summary": "日本酒産業の担い手不足や飲酒人口減少等の課題に対し、データとデジタル技術で新たな価値創出を目指すハッカソンの成果発表。Day1は7月4日に課題発見編として開催された。",
+   "fee": "無料",
+   "capacity": "約100名参加予定",
+   "application_url": "https://note.com/ishikawa_x_tech/n/n598d2ee1d4f3",
+   "source_urls": [
+    "https://note.com/ishikawa_x_tech/n/n598d2ee1d4f3",
+    "https://www-pref-ishikawa-lg-jp.cache.yimg.jp/kisya/r8/documents/0925_15_dejitalsuisinkansitu.pdf"
+   ],
+   "status": "開催済み",
+   "notes": "共催表記は出典により石川県・金沢市・金沢シビックテック推進協議会等。",
+   "linked_groups": [
+    "金沢シビックテック推進協議会"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev012",
+   "event_name": "ハッカツオン2026（気仙沼ハッカツオン2026）",
+   "start_datetime": "2026-09-28",
+   "end_datetime": "2026-10-11",
+   "prefecture": "宮城県",
+   "city": "気仙沼市",
+   "venue": "気仙沼まち・ひと・しごと交流プラザ（スクエアシップ及び軽運動場）",
+   "online": false,
+   "organizer": "ハッカツオン実行委員会",
+   "co_organizers": [
+    "気仙沼市",
+    "特定非営利活動法人ウィメンズアイ",
+    "Centrum"
+   ],
+   "summary": "国内外の開発者が気仙沼に滞在し、地域住民・事業者・行政との対話やフィールドワークから地域課題に向き合う滞在型ハッカソン。ハッカソンは10月2日〜8日、成果発表会は10月10日に行われた。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.sankei.com/pressrelease/prtimes/FBINOYHWKVLEZGECNCLKFYNZXI/",
+    "https://www.iwate-np.co.jp/pr/prtimes/30649"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。事前ワークショップでシビックテック・オープンソースを扱い、市のオープンデータ活用事例も生まれた。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev013",
+   "event_name": "テーマ：郷土AI（愛）～生成AIとオープンデータで地元の魅力を再発見するワークショップ&ハッカソン～",
+   "start_datetime": "2026-10-03T00:00:00+09:00",
+   "end_datetime": "2026-10-03T23:59:00+09:00",
+   "prefecture": "岐阜県",
+   "city": "大垣市",
+   "venue": "ソフトピアジャパン ドリームコア",
+   "online": false,
+   "organizer": "CODE for GIFU",
+   "co_organizers": [],
+   "summary": "生成AIとオープンデータで地元の魅力を再発見するワークショップとハッカソン。午前はUDC2026紹介と魅力発見ワークショップ、午後は3チームでプロトタイプ作成を行い8名が参加した。",
+   "fee": "未確認",
+   "capacity": "参加者8名",
+   "application_url": "https://www.code4japan.org/news/civic-tech-fun-fun-report-2026-10",
+   "source_urls": [
+    "https://www.code4japan.org/news/civic-tech-fun-fun-report-2026-10"
+   ],
+   "status": "開催済み",
+   "notes": "開始・終了時刻は未確認。",
+   "linked_groups": [
+    "CODE for GIFU"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev014",
+   "event_name": "Code for Japan Summit 2026",
+   "start_datetime": "2026-10-03T10:30:00+09:00",
+   "end_datetime": "2026-10-03T17:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "千代田区",
+   "venue": "ベルサール九段",
+   "online": false,
+   "organizer": "Code for Japan",
+   "co_organizers": [],
+   "summary": "テーマ「公共とAI」で開催された日本最大規模のシビックテックイベント。行政・市民・エンジニア・研究者が集まり、約300名が参加したと報告されている。",
+   "fee": "2,000円（前売1,000円との情報あり）",
+   "capacity": "約300名",
+   "application_url": "https://summit.code4japan.org",
+   "source_urls": [
+    "https://summit.code4japan.org",
+    "https://www.code4japan.org/activity/summit",
+    "https://www.code4japan.org/news/civic-tech-fun-fun-report-2026-10",
+    "https://prtimes.jp/main/html/rd/p/000000081.000039198.html"
+   ],
+   "status": "開催済み",
+   "notes": "v5でCode for Japanに統合（旧・一般社団法人コード・フォー・ジャパン名義の主催）。 ／ 懇親会は17:20〜18:50と告知。",
+   "linked_groups": [
+    "Code for Japan"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev015",
+   "event_name": "2026ちばオープンデータアイデアソン・ハッカソン CODIHA コンベンションDAY",
+   "start_datetime": "2026-10-04",
+   "end_datetime": "未確認",
+   "prefecture": "千葉県",
+   "city": "未確認",
+   "venue": "未確認",
+   "online": "未確認",
+   "organizer": "千葉県",
+   "co_organizers": [],
+   "summary": "千葉県主催の学生向けオープンデータアイデアソン・ハッカソンの表彰・公開プレゼンテーションと交流の場。アイデアソンは8月、ハッカソンは8〜9月に県内大学等で開催された。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.pref.chiba.lg.jp/dejisen/opendata/2026-hackathon-kekka.html",
+    "https://www.pref.chiba.lg.jp/dejisen/opendata/2026-ideathon-kekka.html",
+    "https://www.wantedly.com/companies/dimage/post_articles/1100322",
+    "https://note.com/uracimanote/n/na5d11b267cae"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（主催は自治体）。シビックテック・ウラシマは明海大学アイデアソンで審査員・アドバイザーとして参加。時刻・会場未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev016",
+   "event_name": "令和8年度 横浜市「地域共生ハッカソン」キックオフイベント",
+   "start_datetime": "2026-10-06",
+   "end_datetime": "未確認",
+   "prefecture": "神奈川県",
+   "city": "横浜市",
+   "venue": "学校法人岩崎学園情報科学専門学校",
+   "online": false,
+   "organizer": "横浜市",
+   "co_organizers": [
+    "一般社団法人ifLinkオープンコミュニティ"
+   ],
+   "summary": "学生が4テーマに取り組む地域共生ハッカソンのキックオフ。約40名の学生が参加し、混成チーム編成とアイデアソンが行われた。活動期間は2026年10月から2027年2月まで。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.city.yokohama.lg.jp/business/kyoso/kyosofront/hackathon.html"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（横浜市）。時刻未確認のため日付のみ。富士ソフトも支援参加。",
+   "linked_groups": [
+    "一般社団法人ifLinkオープンコミュニティ"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev017",
+   "event_name": "京都スマートシティエキスポ2026",
+   "start_datetime": "2026-10-08T10:00:00+09:00",
+   "end_datetime": "2026-10-09T17:00:00+09:00",
+   "prefecture": "京都府",
+   "city": "精華町",
+   "venue": "けいはんなプラザ",
+   "online": true,
+   "organizer": "京都スマートシティエキスポ運営協議会",
+   "co_organizers": [],
+   "summary": "スマートシティ技術・サービスの展示、セミナー、シンポジウム、ビジネス交流を行う2日間のエキスポ。各日10:00〜17:00、ハイブリッド開催との情報がある。",
+   "fee": "無料（来場登録必要）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.pref.kyoto.jp/bunkaga/smartcity/ksce.html",
+    "https://www.soumu.go.jp/soutsu/kinki/topics/01sotsu07_01002519.html",
+    "https://www.jiji.com/jc/article?k=000000199.000060050&g=prt"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。主催名は団体リストの「一般社団法人京都スマートシティ推進協議会」と名称が異なるため同一視していない。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev018",
+   "event_name": "KYOTO PLATEAU HACK 2026 京都の未来を描こう。",
+   "start_datetime": "2026-10-10T10:00:00+09:00",
+   "end_datetime": "2026-10-11T19:00:00+09:00",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "venue": "キャンパスプラザ京都（京都市下京区東塩小路町939）",
+   "online": false,
+   "organizer": "京都産業大学",
+   "co_organizers": [],
+   "summary": "国土交通省の3D都市モデル「PLATEAU」を素材に、京都のまちのデータで2日間ものづくりをするハッカソン。対象は中学生〜大学院生・社会人で学生がメイン、初心者歓迎・ソロ参加可。申込締切は2026年10月5日23:59。",
+   "fee": "無料",
+   "capacity": "50人",
+   "application_url": "https://www.craftstadium.com/hackathon/kyoto-plateau-hack-2026",
+   "source_urls": [
+    "https://craftstadium.connpass.com/event/407348/",
+    "https://www.mlit.go.jp/plateau-next/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。connpass登録だけでは申込完了せず、CraftStadium掲載ページで受け付けていた。 ／ 新規団体候補（地域主催：京都市は団体リスト収録外）。時刻・会場は未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev019",
+   "event_name": "第15回 e-ZUKAスマートアプリコンテスト2026 最終審査会",
+   "start_datetime": "2026-10-10T11:00:00+09:00",
+   "end_datetime": "2026-10-10T17:30:00+09:00",
+   "prefecture": "福岡県",
+   "city": "飯塚市",
+   "venue": "九州工業大学 情報工学部 飯塚キャンパス ラーニングアゴラ棟",
+   "online": false,
+   "organizer": "e-ZUKAスマートアプリコンテスト（主催：飯塚市、共催：九州工業大学・飯塚市教育委員会）",
+   "co_organizers": [
+    "九州工業大学",
+    "飯塚市教育委員会"
+   ],
+   "summary": "地域課題解決をテーマに、オープンデータ等を活用したアプリを競うコンテストの最終審査会。一般の部グランプリは「飯塚市の重心」。",
+   "fee": "無料（入場）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.kyutech.ac.jp/whats-new/topics/entry-12433.html",
+    "http://k-tai.impress.co.jp/docs/news/2147387.html"
+   ],
+   "status": "開催済み",
+   "notes": "",
+   "linked_groups": [
+    "e-ZUKAスマートアプリコンテスト（主催：飯塚市、共催：九州工業大学・飯塚市教育委員会）"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev020",
+   "application_url": "未確認",
+   "capacity": "未確認",
+   "city": "神山町",
+   "co_organizers": [],
+   "end_datetime": "2026-10-10T15:00:00+09:00",
+   "event_name": "UDC徳島2026 キックオフ／作戦会議 in 神山",
+   "fee": "無料",
+   "notes": "会場名は告知ポスター記載（神山コンプレックス）。11月1日本会の会場は神山町農村環境改善センターと報告されており、会場変更の有無は未確認。",
+   "online": false,
+   "organizer": "一般社団法人スマートトクシマ",
+   "prefecture": "徳島県",
+   "source_urls": [
+    "https://www.instagram.com/p/DeNWhDKSzs0/",
+    "https://note.com/codefortokushima/n/n18ebafaa5363"
+   ],
+   "start_datetime": "2026-10-10T13:00:00+09:00",
+   "status": "開催済み",
+   "summary": "アーバンデータチャレンジ徳島拠点の2026年度キックオフとして、11月1日のアイデアソン・ハッカソンに向けたアイデア持ち寄りと作戦会議を行った。参加無料で開催された。",
+   "venue": "神山コンプレックス",
+   "linked_groups": [
+    "一般社団法人スマートトクシマ"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev021",
+   "application_url": "https://izumo-driven-development.connpass.com/event/407233/",
+   "capacity": "15名",
+   "city": "出雲市",
+   "co_organizers": [
+    "HappyLifeCreators株式会社"
+   ],
+   "end_datetime": "2026-10-13T20:30:00+09:00",
+   "event_name": "出雲駆動開発Vol.8 - モノ × AI ゆるLT会",
+   "fee": "無料",
+   "notes": "connpass上は主催HappyLifeCreators株式会社。団体リストの「出雲駆動開発」として紐付け。",
+   "online": false,
+   "organizer": "出雲駆動開発",
+   "prefecture": "島根県",
+   "source_urls": [
+    "https://izumo-driven-development.connpass.com/event/407233/",
+    "https://izumo-driven-development.connpass.com/"
+   ],
+   "start_datetime": "2026-10-13T18:30:00+09:00",
+   "status": "開催済み",
+   "summary": "AIとモノの組み合わせをテーマにした、島根・出雲のIT勉強会コミュニティの第8回LT会。エンジニアや学生などが気軽に発表・交流する場として開催された。",
+   "venue": "ありがとうぷらざ扇町",
+   "linked_groups": [
+    "出雲駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev022",
+   "event_name": "AIミーティング 2026/10/14",
+   "start_datetime": "2026-10-14T20:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "オンライン",
+   "online": true,
+   "organizer": "大阪駆動開発",
+   "co_organizers": [],
+   "summary": "大阪駆動開発が定期開催するAIの情報共有ミーティング／体験会。LTや自作アプリ紹介、実機体験などを行う。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://osaka-driven-dev.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻・参加費・定員は未確認（connpassグループページで日程・会場を確認）。オンライン開催の場合も都道府県・市区町村は主催団体の拠点に合わせた。",
+   "linked_groups": [
+    "大阪駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev023",
+   "event_name": "OSM/Wikimedia Meetup #07",
+   "start_datetime": "2026-10-15T19:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "みんなの図書館さいくる（大阪市淀川区十三東5丁目2-34）",
+   "online": false,
+   "organizer": "諸国・浪漫",
+   "co_organizers": [],
+   "summary": "OpenStreetMap、Wikimedia Commons、Wikipediaに関する紹介と交流のミートアップ。諸国・浪漫が月例で開いている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://countries-romantic.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻は未確認。",
+   "linked_groups": [
+    "諸国・浪漫"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev024",
+   "event_name": "生成AIで自分のまわりがどう変わる？～オープンデータとシビックテックが生成AIで加速度的に変わる未来の姿～",
+   "start_datetime": "2026-10-16T14:30:00+09:00",
+   "end_datetime": "2026-10-16T17:00:00+09:00",
+   "prefecture": "福岡県",
+   "city": "福岡市",
+   "venue": "エンジニアカフェ",
+   "online": true,
+   "organizer": "公益財団法人九州先端科学技術研究所（ISIT） BODIK",
+   "co_organizers": [
+    "Code for Kumamoto",
+    "Code for Fukuoka",
+    "シビックテック九州",
+    "アーバンデータチャレンジ"
+   ],
+   "summary": "UDC2026中間シンポジウム前日に福岡で開かれた、生成AI×オープンデータ×シビックテックのイベント。基調講演と全国12名のLTが行われた。",
+   "fee": "無料",
+   "capacity": "現地25名",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.bodik.jp/blog/19866/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（BODIK）。共催表記の「アーバンデータチャレンジ2026実行委員会」はリスト団体名に合わせた。 ／ 主催表記は公益財団法人九州先端科学技術研究所（ISIT）BODIK。シビックテック九州・アーバンデータチャレンジ2026実行委員会は共催表記のまま。時刻・会場は未確認。",
+   "linked_groups": [
+    "Code for Kumamoto",
+    "Code for Fukuoka",
+    "アーバンデータチャレンジ"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev025",
+   "event_name": "データで見る、千葉県の“しあわせ” ── 地域幸福度指標ではじめる市民共創",
+   "start_datetime": "2026-10-16T18:30:00+09:00",
+   "end_datetime": "2026-10-16T20:30:00+09:00",
+   "prefecture": "千葉県",
+   "city": "未確認",
+   "venue": "オンライン（Zoom）",
+   "online": true,
+   "organizer": "千葉県DX推進協議会",
+   "co_organizers": [
+    "Civic Tech Zen Chiba"
+   ],
+   "summary": "地域幸福度指標のデータを読み解き、市民・企業・行政が一緒にできることを考えるオンラインワークショップ。主催は千葉県DX推進協議会市民共創推進部会、運営はCivic Tech Zen Chiba。",
+   "fee": "無料",
+   "capacity": "100名",
+   "application_url": "https://peatix.com/us/event/5211142",
+   "source_urls": [
+    "https://peatix.com/us/event/5211142",
+    "https://www.youtube.com/watch?v=qZNKiNA5q7M"
+   ],
+   "status": "開催済み",
+   "notes": "",
+   "linked_groups": [
+    "千葉県DX推進協議会",
+    "Civic Tech Zen Chiba"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev026",
+   "event_name": "アーバンデータチャレンジ2026 中間シンポジウム「長崎から考える、地域データとオープンデータの未来 ～UDC2026＠長崎～」",
+   "start_datetime": "2026-10-17T13:00:00+09:00",
+   "end_datetime": "2026-10-17T17:30:00+09:00",
+   "prefecture": "長崎県",
+   "city": "長崎市",
+   "venue": "長崎スタジアムシティNorth",
+   "online": true,
+   "organizer": "アーバンデータチャレンジ",
+   "co_organizers": [
+    "長大データバンク",
+    "一般社団法人社会基盤情報流通推進協議会",
+    "東京大学生産技術研究所",
+    "東京大学空間情報科学研究センター",
+    "東京大学デジタル空間社会連携研究機構"
+   ],
+   "summary": "地域拠点ポスターセッション・交流会と、長崎の歴史、生成AI時代の地域データ基盤、長大データバンクに関する講演が行われた。オンライン配信は14:30から実施。",
+   "fee": "無料（懇親会有料）",
+   "capacity": "未確認",
+   "application_url": "https://peatix.com/us/event/5180217",
+   "source_urls": [
+    "https://peatix.com/us/event/5180217",
+    "https://urbandata-challenge.jp/"
+   ],
+   "status": "開催済み",
+   "notes": "主催は一般社団法人社会基盤情報流通推進協議会、東京大学生産技術研究所ほか。翌10/18に拠点ネットワーク会議も開催。 ／ Peatixで確認。オンライン配信は14:30からYouTube Live、13:00〜14:30は現地のみ。",
+   "linked_groups": [
+    "アーバンデータチャレンジ",
+    "一般社団法人社会基盤情報流通推進協議会"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev027",
+   "event_name": "都知事杯オープンデータ・ハッカソン2026 Final Stage",
+   "start_datetime": "2026-10-17T13:00:00+09:00",
+   "end_datetime": "2026-10-17T18:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "千代田区",
+   "venue": "Tokyo Innovation Base（東京都千代田区）＋オンライン配信（YouTube）",
+   "online": true,
+   "organizer": "東京都",
+   "co_organizers": [],
+   "summary": "東京都オープンデータカタログサイトのデータ等を活用したデジタルサービス提案の最終審査。一次審査を通過した24件がプレゼンテーションを行い、都知事杯を含む8つの賞が決定された。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://peatix.com/us/event/5174621",
+   "source_urls": [
+    "https://shintosei.metro.tokyo.lg.jp/post_upcp７_260914/",
+    "https://peatix.com/us/event/5174621",
+    "https://www.my.metro.tokyo.lg.jp/w/110-20261020-272899010",
+    "https://odhackathon.metro.tokyo.lg.jp/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（主催：東京都は団体リスト収録外）。視聴・投票はPeatix登録制だった。 ／ 新規団体候補（東京都）。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev028",
+   "event_name": "アーバンデータチャレンジ2026 拠点ネットワーク会議",
+   "start_datetime": "2026-10-18T10:00:00+09:00",
+   "end_datetime": "2026-10-18T12:30:00+09:00",
+   "prefecture": "長崎県",
+   "city": "長崎市",
+   "venue": "長崎県庁 3階 317会議室・318会議室（長崎県長崎市尾上町3-1）",
+   "online": "未確認",
+   "organizer": "アーバンデータチャレンジ",
+   "co_organizers": [
+    "一般社団法人社会基盤情報流通推進協議会"
+   ],
+   "summary": "UDC2026中間シンポジウム翌日に開かれた地域拠点のネットワーク会議。全国の地域拠点関係者が集まる場である。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://peatix.com/us/event/5180217",
+   "source_urls": [
+    "https://urbandata-challenge.jp/",
+    "https://peatix.com/us/event/5180217"
+   ],
+   "status": "開催済み",
+   "notes": "Peatixでは会場は長崎県庁会議室（未定）と記載されていた。",
+   "linked_groups": [
+    "アーバンデータチャレンジ",
+    "一般社団法人社会基盤情報流通推進協議会"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev029",
+   "event_name": "XRミーティング 2026/10/21",
+   "start_datetime": "2026-10-21T20:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "大阪市北区芝田2丁目5-1",
+   "online": false,
+   "organizer": "大阪駆動開発",
+   "co_organizers": [],
+   "summary": "大阪駆動開発が定期開催するXR／スマートグラスの情報共有ミーティング／体験会。LTや自作アプリ紹介、実機体験などを行う。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://osaka-driven-dev.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻・参加費・定員は未確認（connpassグループページで日程・会場を確認）。",
+   "linked_groups": [
+    "大阪駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev030",
+   "event_name": "10月の「ちいさなデジタル相談室」",
+   "start_datetime": "2026-10-22",
+   "end_datetime": "未確認",
+   "prefecture": "埼玉県",
+   "city": "さいたま市",
+   "venue": "未確認",
+   "online": "未確認",
+   "organizer": "シビックテックさいたま",
+   "co_organizers": [],
+   "summary": "月1回のデジタル相談室の10月回。公式サイトに開催日が掲載されている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.civictechsaitama.com/"
+   ],
+   "status": "開催済み",
+   "notes": "時刻・会場未確認。",
+   "linked_groups": [
+    "シビックテックさいたま"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev031",
+   "event_name": "第5回「地域の新しい移動のしくみ 豊岡ミーティング」",
+   "start_datetime": "2026-10-22",
+   "end_datetime": "未確認",
+   "prefecture": "兵庫県",
+   "city": "豊岡市",
+   "venue": "豊岡劇場大ホール",
+   "online": false,
+   "organizer": "豊岡スマートコミュニティ推進機構",
+   "co_organizers": [],
+   "summary": "地域の移動に関わる「人とつながり」をテーマにしたミーティング。豊岡スマートコミュニティ推進機構が主催した。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.toyooka-smart-community.org/blog"
+   ],
+   "status": "開催済み",
+   "notes": "開催時刻は未確認のため日付のみ記載。",
+   "linked_groups": [
+    "豊岡スマートコミュニティ推進機構"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev032",
+   "application_url": "https://hikariba.connpass.com/event/410102/",
+   "capacity": "30名",
+   "city": "光市",
+   "co_organizers": [
+    "光市",
+    "コワーキングスペース HiKARiBA"
+   ],
+   "end_datetime": "2026-10-22T18:00:00+09:00",
+   "event_name": "ひとりで抱えないDX 地域でつながる課題解決ミーティング",
+   "fee": "無料",
+   "notes": "山口県・光市の共催事業として告知。",
+   "online": false,
+   "organizer": "デジテック for YAMAGUCHI",
+   "prefecture": "山口県",
+   "source_urls": [
+    "https://www.pref.yamaguchi.lg.jp/press/366347.html",
+    "https://hikariba.connpass.com/event/410102/",
+    "https://www.city.hikari.lg.jp/soshiki/7/syoukou/keiei/16755.html"
+   ],
+   "start_datetime": "2026-10-22T16:00:00+09:00",
+   "status": "開催済み",
+   "summary": "人手不足時代に企業・行政・地域で課題を考える対話型ワークショップ。地元企業の事例紹介や「ムダ・属人化発見ワーク」を通じ、DXや業務改善の次の一手を検討した。",
+   "venue": "コワーキングスペース HiKARiBA（ヒカリバ）",
+   "linked_groups": [
+    "デジテック for YAMAGUCHI"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev033",
+   "event_name": "もくもく会＆第48回Code for SUITA定例会",
+   "start_datetime": "2026-10-22T18:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "吹田市",
+   "venue": "ラコルタ（吹田市津雲台1-2-1 千里ニュータウンプラザ6階）",
+   "online": false,
+   "organizer": "Code for SUITA",
+   "co_organizers": [],
+   "summary": "もくもく会と定例会を合わせた月例会。各自の作業と、シビックテック／オープンデータ等に関する意見交換を行う。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://c4suita.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻・参加費は未確認。",
+   "linked_groups": [
+    "Code for SUITA"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev034",
+   "event_name": "UDC2026に向けたオンライン準備会＋もくもく会",
+   "start_datetime": "2026-10-23T20:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "富山県",
+   "city": "富山市",
+   "venue": "オンライン（富山市民IT開発部Discordボイスチャンネル）",
+   "online": true,
+   "organizer": "コード・フォー・トヤマシティ",
+   "co_organizers": [],
+   "summary": "アーバンデータチャレンジ2026に向けたオンライン準備会ともくもく会。UDCに興味がある人の飛び入り参加や見学も歓迎された。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://www.facebook.com/codefortoyama/posts/pfbid02gaac9PLkRFX2rCmWweSvoUruYTBiNqVtXBnSDH9gmMWqUUNTgRigKz4MgedBj1cml",
+   "source_urls": [
+    "https://www.facebook.com/codefortoyama/posts/pfbid02gaac9PLkRFX2rCmWweSvoUruYTBiNqVtXBnSDH9gmMWqUUNTgRigKz4MgedBj1cml"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻未確認。",
+   "linked_groups": [
+    "コード・フォー・トヤマシティ"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev035",
+   "event_name": "AI × 3D都市モデル PLATEAU ハッカソン2026（八王子市）",
+   "start_datetime": "2026-10-24",
+   "end_datetime": "2026-10-25",
+   "prefecture": "東京都",
+   "city": "八王子市",
+   "venue": "東京都立大学（参加者投稿による）",
+   "online": false,
+   "organizer": "八王子市",
+   "co_organizers": [],
+   "summary": "PLATEAU NEXTの地域主催イベントとして八王子市で開催された、AIと3D都市モデルを活用するハッカソン。参加者投稿では花火シミュレータ等のプロトタイプ開発が報告されている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://www.mlit.go.jp/plateau-next/",
+   "source_urls": [
+    "https://www.mlit.go.jp/plateau-next/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。時刻・正式会場は公式詳細未確認のため日付のみ。 ／ 新規団体候補（地域主催：八王子市は団体リスト収録外。Code for Hachiojiとは別表記）。時刻・会場は未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev036",
+   "event_name": "Social Hack Day #78",
+   "start_datetime": "2026-10-24T11:00:00+09:00",
+   "end_datetime": "2026-10-24T18:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "中野区",
+   "venue": "東京会場（中野区）＋オンライン（Zoom）",
+   "online": true,
+   "organizer": "Code for Japan",
+   "co_organizers": [],
+   "summary": "プロジェクト持ち込み型の継続型1dayハッカソン。社会課題をテーマにしたアイデアや進行中プロジェクトを持ち寄り、仲間と手を動かしてサービスを作る。",
+   "fee": "110円（General Admission）",
+   "capacity": "未確認",
+   "application_url": "https://luma.com/shd78",
+   "source_urls": [
+    "https://luma.com/shd78"
+   ],
+   "status": "開催済み",
+   "notes": "ハイブリッド開催。",
+   "linked_groups": [
+    "Code for Japan"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev037",
+   "event_name": "データ利活用やってみよう！ハッカソン2026",
+   "start_datetime": "2026-10-24T15:00:00+09:00",
+   "end_datetime": "2026-12-05T17:00:00+09:00",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "QUINTBRIDGE（大阪市都島区東野田町4丁目15番82号）",
+   "online": true,
+   "organizer": "大阪公立大学",
+   "co_organizers": [
+    "一般社団法人CDX協議会",
+    "NTT西日本株式会社",
+    "大阪スマートシティパートナーズフォーラム（OSPF）",
+    "QUINTBRIDGE",
+    "GDG Osaka"
+   ],
+   "summary": "全4回のデータ利活用ハッカソン。10月24日15:00〜17:00キックオフ、10月31日14:00〜17:00ハンズオン・アイデアソン・チームビルディング、11月14日14:00〜17:00中間発表会、12月5日14:30〜17:00成果発表会。一部オンライン参加枠があった。",
+   "fee": "無料",
+   "capacity": "回により異なる（10/31現地30人、12/05参加者21人・見学10人等の枠表示）",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://resemom.jp/article/2026/09/04/87419.html",
+    "https://enjoy-pda.connpass.com/event/402437/",
+    "https://gdgosaka.connpass.com/event/406101/",
+    "https://enjoy-pda.connpass.com/event/402443/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。全4回を1件に統合し、開始は第1回、終了は成果発表会の時刻とした。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev038",
+   "event_name": "PLATEAU LT 11",
+   "start_datetime": "2026-10-28",
+   "end_datetime": "未確認",
+   "prefecture": "未確認",
+   "city": "未確認",
+   "venue": "オンライン",
+   "online": true,
+   "organizer": "国土交通省",
+   "co_organizers": [],
+   "summary": "PLATEAUの3D都市モデルを活用する個人・企業・自治体向けのライトニングトークイベント。プロダクトをシェアし技術ナレッジの交換やブレインストーミングを行う。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://www.mlit.go.jp/plateau-next/",
+   "source_urls": [
+    "https://www.mlit.go.jp/plateau-next/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（主催：国土交通省は団体リスト収録外）。時刻は未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev039",
+   "event_name": "岩手国際イノベーションコンベンション（IIC）",
+   "start_datetime": "2026-10-29",
+   "end_datetime": "2026-10-30",
+   "prefecture": "岩手県",
+   "city": "盛岡市",
+   "venue": "盛岡グランドホテル",
+   "online": false,
+   "organizer": "岩手県",
+   "co_organizers": [
+    "岩手国際イノベーションコンベンション実行委員会",
+    "Insignia Ventures Partners"
+   ],
+   "summary": "世界のスタートアップ・エコシステムと地域企業、行政、大学、投資家を結び付ける国際的な交流・共創の場。海外登壇者や出展企業によるプログラムが行われた。",
+   "fee": "100,000円/人",
+   "capacity": "約200名",
+   "application_url": "https://iwateiic.jp/",
+   "source_urls": [
+    "https://prtimes.jp/main/html/rd/p/000000003.000188628.html",
+    "https://morioka.keizai.biz/release/649961/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。開始時刻は「29日PM」とのみ確認できたため日付のみ。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev040",
+   "event_name": "THINKナゴヤ OPEN MEETING Vol.2 名古屋城フィールドワーク 歩いて知る「過去・現在・未来」",
+   "start_datetime": "2026-10-31",
+   "end_datetime": "未確認",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "venue": "名古屋城周辺（未確認）",
+   "online": false,
+   "organizer": "Code for AICHI",
+   "co_organizers": [],
+   "summary": "名古屋城を歩きながら歴史と文化財としての価値、今後の名城エリアを考えるフィールドワーク。Code for AICHIが開発する街歩きアプリ「まちの探索記録」を活用する。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://peatix.com/us/event/5195909",
+   "source_urls": [
+    "https://peatix.com/us/event/5195909"
+   ],
+   "status": "開催済み",
+   "notes": "Peatixで検索・確認。主催表記の詳細・時刻は未確認のため、アプリ開発団体として紹介されるCode for AICHIをorganizerとした。要統合時確認。",
+   "linked_groups": [
+    "Code for AICHI"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev041",
+   "event_name": "車椅子で街歩き体験会&バリア情報マッピングパーティ in 門司港",
+   "start_datetime": "2026-10-31T13:00:00+09:00",
+   "end_datetime": "2026-10-31T17:00:00+09:00",
+   "prefecture": "福岡県",
+   "city": "北九州市",
+   "venue": "門司生涯学習センター 第1・2会議室",
+   "online": false,
+   "organizer": "Code for Kitakyushu",
+   "co_organizers": [
+    "Divers Project"
+   ],
+   "summary": "参加者が門司港を車椅子で巡りながら、街のバリア情報をスマートフォンでOpenStreetMapに登録するマッピングパーティ。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.jiji.com/jc/article?k=000000200.000111100&g=prt",
+    "https://www.nishinippon.co.jp/item/1551413/"
+   ],
+   "status": "開催済み",
+   "notes": "主催表記は「Divers Project / Code for Kitakyushu」。",
+   "linked_groups": [
+    "Code for Kitakyushu"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev042",
+   "event_name": "まちの記憶アーカイブハンズオン（アーバンデータチャレンジ奈良×ことテク2026）",
+   "start_datetime": "2026-10-31T13:30:00+09:00",
+   "end_datetime": "2026-10-31T18:00:00+09:00",
+   "prefecture": "奈良県",
+   "city": "奈良市",
+   "venue": "BONCHI 1階（奈良市橋本町3-1）",
+   "online": false,
+   "organizer": "ことならテックプロジェクト",
+   "co_organizers": [
+    "LINE Developer Community",
+    "アーバンデータチャレンジ奈良ブロック",
+    "奈良市産業政策課企業誘致係"
+   ],
+   "summary": "石仏・道標・古い町家等、まちの記憶を記録するLINE Bot×地図アプリのハンズオン。アーバンデータチャレンジ2026作品の種づくりを兼ねる。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://kotonara.connpass.com/event/407453/",
+   "source_urls": [
+    "https://peatix.com/us/event/5221645",
+    "https://kotonara.connpass.com/event/407453/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（ことならテックプロジェクト）。",
+   "linked_groups": [
+    "アーバンデータチャレンジ奈良ブロック"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev043",
+   "application_url": "未確認",
+   "capacity": "未確認",
+   "city": "神山町",
+   "co_organizers": [],
+   "end_datetime": "2026-11-01T17:00:00+09:00",
+   "event_name": "UDC徳島2026 アイデアソン＆ハッカソン in 神山",
+   "fee": "無料",
+   "notes": "告知ポスターでは会場は神山コンプレックス、開催報告では神山町農村環境改善センター。両論併記。",
+   "online": false,
+   "organizer": "一般社団法人スマートトクシマ",
+   "prefecture": "徳島県",
+   "source_urls": [
+    "https://note.com/codefortokushima/n/n18ebafaa5363",
+    "https://www.instagram.com/p/DgOb-lzzQ2W/",
+    "https://www.facebook.com/codefortokushima/posts/pfbid02BBFwZSCYBBpJYesKc6oGm8pZxQ63v3BcRTYGdm9FmxvW9Th8zX5zXcT28g7N6Nnhl"
+   ],
+   "start_datetime": "2026-11-01T10:00:00+09:00",
+   "status": "開催済み",
+   "summary": "「これ、もっとおもろくできるんじゃ？」をテーマに、16名・5チームが防災、選挙・教育、お遍路、農業、地域情報などのプロトタイプづくりからアーバンデータチャレンジへの作品概要エントリーまでを一気に行った。最終提出（12月27日）に向けてSlackで開発を継続する。",
+   "venue": "神山町農村環境改善センター",
+   "linked_groups": [
+    "一般社団法人スマートトクシマ"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev044",
+   "event_name": "にいがた官民デジタル革新フォーラム in 三条",
+   "start_datetime": "2026-11-06T14:30:00+09:00",
+   "end_datetime": "2026-11-06T18:40:00+09:00",
+   "prefecture": "新潟県",
+   "city": "三条市",
+   "venue": "燕三条地場産業振興センター メッセピア",
+   "online": true,
+   "organizer": "新潟県",
+   "co_organizers": [
+    "新潟県ICT推進協議会"
+   ],
+   "summary": "AIやデータ利活用、DXをテーマとする官民フォーラムで、県のオープンデータの取組も紹介された。参加者は84名。",
+   "fee": "第1・2部無料、第3部交流会2,000円",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.pref.niigata.lg.jp/sec/ict/kakushin-r8-sanjyo-kekka.html",
+    "https://www.facebook.com/itatnico/posts/pfbid027xPhBM3Gn9ud1T9UnGVaGaBy3gCaKaZgXpX8JyJmtnfbSRoibS8dkzgNwgTAZPkl"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（主催は自治体・協議会）。ハイブリッド開催のためonline=true。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev045",
+   "event_name": "PLATEAU Hands-on 26",
+   "start_datetime": "2026-11-06T16:30:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "東京都",
+   "city": "千代田区",
+   "venue": "角川アスキー総合研究所五番町オフィス（前回会場情報による、要確認）",
+   "online": true,
+   "organizer": "国土交通省",
+   "co_organizers": [],
+   "summary": "3D都市モデルの基本を学び、メンターに相談しながら作業を進めるハンズオン＋もくもく会形式のワークショップ。2026年のHands-on最終回。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://asciistartup.connpass.com/event/409111/",
+   "source_urls": [
+    "https://asciistartup.connpass.com/event/409111/",
+    "https://www.mlit.go.jp/plateau-next/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。開始時刻はHands-on25ページの今後スケジュール表記（16:30〜）と17時開始の二次情報に差異あり。 ／ 新規団体候補（主催：国土交通省は団体リスト収録外）。時刻・会場は未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev046",
+   "event_name": "Progateハッカソン powered by Project LINKS",
+   "start_datetime": "2026-11-07T11:00:00+09:00",
+   "end_datetime": "2026-11-08T18:00:00+09:00",
+   "prefecture": "神奈川県",
+   "city": "川崎市",
+   "venue": "Uvance Innovation Studio（JR川崎タワー26階）",
+   "online": false,
+   "organizer": "Progate",
+   "co_organizers": [],
+   "summary": "国土交通省Project LINKSのオープンデータを活用してプロダクトを開発する、25歳以下対象の2日間ハッカソン。事前開発期間と川崎での本番で構成された。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://app.path.progate.com/events/BxFki4NPd9Trb-srUwChJ",
+   "source_urls": [
+    "https://app.path.progate.com/events/BxFki4NPd9Trb-srUwChJ"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。キックオフは10/30オンライン。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev047",
+   "event_name": "2026年度 Web×IoTメイカーズチャレンジ PLUS in 秋田（講習会＆ハッカソン）",
+   "start_datetime": "2026-11-07T13:00:00+09:00",
+   "end_datetime": "2026-12-20T17:00:00+09:00",
+   "prefecture": "秋田県",
+   "city": "秋田市",
+   "venue": "講習会：株式会社秋田ケーブルテレビ本社／ハッカソン：株式会社渡敬秋田支店（Live Office 秋田）",
+   "online": false,
+   "organizer": "Web×IoTメイカーズチャレンジ PLUS 秋田運営委員会",
+   "co_organizers": [
+    "一般社団法人秋田県情報産業協会"
+   ],
+   "summary": "Web標準技術とオープンソースを活用したIoTシステム開発を学ぶ体験型イベント。11月7日・8日のハンズオン講習会とアイデアソンに続き、12月19日・20日にハッカソン本番が行われる。",
+   "fee": "無料",
+   "capacity": "20名",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://digital.pref.akita.lg.jp/news/p20261006084401",
+    "https://webiotmakers.github.io/",
+    "https://webiotmakers.github.io/static/docs/2026/akita-flyer.pdf"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。講習会は開催済みでハッカソン本番が2026-12-15以降のため開催予定とした。申込URLは秋田県ページ（event/327543）とチラシ（event/405234）で食い違うためapplication_urlは未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev048",
+   "event_name": "co.shiga.fes! 2026",
+   "start_datetime": "2026-11-07T13:00:00+09:00",
+   "end_datetime": "2026-11-07T16:30:00+09:00",
+   "prefecture": "滋賀県",
+   "city": "守山市",
+   "venue": "立命館守山中学校・高等学校（守山市三宅町250）",
+   "online": false,
+   "organizer": "一般社団法人co.shiga",
+   "co_organizers": [],
+   "summary": "滋賀県内の高校生の探究発表と、企業・市民との対話、共創展示を行うイベント。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.oricon.co.jp/pressrelease/3052713/",
+    "https://www.jiji.com/jc/article?k=000000178.000046109&g=prt",
+    "https://co-shiga.jp/archives/924"
+   ],
+   "status": "開催済み",
+   "notes": "",
+   "linked_groups": [
+    "一般社団法人co.shiga"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev049",
+   "event_name": "第1回もくもく会／UDC2026富山 市民IT開発部",
+   "start_datetime": "2026-11-07T13:40:00+09:00",
+   "end_datetime": "2026-11-07T16:00:00+09:00",
+   "prefecture": "富山県",
+   "city": "未確認",
+   "venue": "オンライン",
+   "online": true,
+   "organizer": "コード・フォー・トヤマシティ",
+   "co_organizers": [],
+   "summary": "UDC2026富山県ブロックに向けて作品づくりを各自のペースで進めるオンラインもくもく会。とやま市民IT開発部（Code for Toyama × UDC2026富山県ブロック）の活動である。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://codefortoyama.connpass.com/event/412109/",
+   "source_urls": [
+    "https://codefortoyama.connpass.com/event/412109/"
+   ],
+   "status": "開催済み",
+   "notes": "connpassで検索・確認。",
+   "linked_groups": [
+    "コード・フォー・トヤマシティ"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev050",
+   "event_name": "CoderDojo仙台若林#75",
+   "start_datetime": "2026-11-08T09:15:00+09:00",
+   "end_datetime": "2026-11-08T12:00:00+09:00",
+   "prefecture": "宮城県",
+   "city": "仙台市",
+   "venue": "若林区中央市民センター（別棟）",
+   "online": false,
+   "organizer": "CoderDojo仙台若林",
+   "co_organizers": [],
+   "summary": "子ども向け非営利プログラミングコミュニティの定期開催。ScratchやMinecraft、電子工作などを通じて子どもが自由にプログラミングに取り組む。",
+   "fee": "無料",
+   "capacity": "ニンジャ6人ほか（枠別）",
+   "application_url": "https://coderdojo-sendai-wakabayashi.connpass.com/event/411755/",
+   "source_urls": [
+    "https://coderdojo-sendai-wakabayashi.connpass.com/event/411755/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev051",
+   "application_url": "未確認",
+   "capacity": "未確認",
+   "city": "高松市",
+   "co_organizers": [],
+   "end_datetime": "未確認",
+   "event_name": "かがわDX Lab バリアフリー情報可視化・改善推進WG 第3回",
+   "fee": "未確認",
+   "notes": "会員・関係者向けWG。時刻は未確認のため日付のみ記載。",
+   "online": true,
+   "organizer": "かがわDX Lab",
+   "prefecture": "香川県",
+   "source_urls": [
+    "https://kagawadxlab.pref.kagawa.lg.jp/activities/%e3%83%a9%e3%83%9c%e6%97%a5%e8%a8%98%e3%80%8c%e3%83%90%e3%83%aa%e3%82%a2%e3%83%95%e3%83%aa%e3%83%bc%e6%83%85%e5%a0%b1%e5%8f%af%e8%a6%96%e5%8c%96%e3%83%bb-%e6%94%b9%e5%96%84%e6%8e%a8%e9%80%b2wg-3/",
+    "https://kagawadxlab.pref.kagawa.lg.jp/activities/"
+   ],
+   "start_datetime": "2026-11-10",
+   "status": "開催済み",
+   "summary": "県・市町・民間事業者など約30名が参加し、年内実証実験の計画共有と振り返りを行ったワーキンググループ。12月1日には班に分かれて街なかを歩き、店舗入口まわりのバリアフリー情報をアプリに入力する実証も実施された。",
+   "venue": "かがわDX Lab及びオンライン",
+   "linked_groups": [
+    "かがわDX Lab"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev052",
+   "event_name": "AIミーティング 2026/11/11",
+   "start_datetime": "2026-11-11T20:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "オンライン",
+   "online": true,
+   "organizer": "大阪駆動開発",
+   "co_organizers": [],
+   "summary": "大阪駆動開発が定期開催するAIの情報共有ミーティング／体験会。LTや自作アプリ紹介、実機体験などを行う。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://osaka-driven-dev.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻・参加費・定員は未確認（connpassグループページで日程・会場を確認）。オンライン開催の場合も都道府県・市区町村は主催団体の拠点に合わせた。",
+   "linked_groups": [
+    "大阪駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev053",
+   "event_name": "餃子を焼くより簡単！？〜生成AI×浜松のデータで、アプリをつくる2Days〜",
+   "start_datetime": "2026-11-12T13:30:00+09:00",
+   "end_datetime": "2026-11-19T17:30:00+09:00",
+   "prefecture": "静岡県",
+   "city": "浜松市",
+   "venue": "Co-startup Space & Community FUSE",
+   "online": false,
+   "organizer": "浜松市",
+   "co_organizers": [
+    "浜松市デジタル・スマートシティ官民連携プラットフォーム"
+   ],
+   "summary": "浜松市データ連携基盤やオープンデータの利活用促進イベント。生成AIにチャットで話しかけてアプリをつくる方法を半日×2回で体験する連続プログラム。",
+   "fee": "無料",
+   "capacity": "20名程度",
+   "application_url": "https://www.city.hamamatsu.shizuoka.jp/dsc/data_event2026.html",
+   "source_urls": [
+    "https://www.city.hamamatsu.shizuoka.jp/dsc/data_event2026.html",
+    "https://www.city.hamamatsu.shizuoka.jp/shise/koho/koho/hodohappyo/2026/10/0203.html"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。企画運営は一般社団法人コード・フォー・ジャパン。Day1 11/12、Day2 11/19。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev054",
+   "event_name": "MADE in BLUE HACKATHON 2026",
+   "start_datetime": "2026-11-13",
+   "end_datetime": "2026-11-28T12:00:00+09:00",
+   "prefecture": "北海道",
+   "city": "函館市",
+   "venue": "Gスクエア（シエスタハコダテ4階、DEMO DAY会場）",
+   "online": false,
+   "organizer": "株式会社Finch",
+   "co_organizers": [],
+   "summary": "函館の学生5チーム・19名が「道南におけるブルーエコノミーの構築」をテーマに約2週間で事業アイデアを形にした学生向けハッカソン。11月28日にDEMO DAYで成果発表が行われた。",
+   "fee": "未確認",
+   "capacity": "5チーム・19名（応募8チーム）",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://prtimes.jp/main/html/rd/p/000000009.000178630.html"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。ハッカソン期間は11月13日〜27日、DEMO DAYは11月28日10:35〜12:00。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev055",
+   "event_name": "UDC2026富山でのアイディア投稿イベント（対面+オンライン）",
+   "start_datetime": "2026-11-13T18:30:00+09:00",
+   "end_datetime": "2026-11-13T19:30:00+09:00",
+   "prefecture": "富山県",
+   "city": "富山市",
+   "venue": "富山県民会館＋オンライン",
+   "online": true,
+   "organizer": "コード・フォー・トヤマシティ",
+   "co_organizers": [],
+   "summary": "UDC2026概要エントリー締切（11月15日）直前に、みんなでアイデアを形にして投稿まで進める会。応募方法とアイデアのまとめ方の説明が行われた。",
+   "fee": "未確認",
+   "capacity": "20人（connpass表示5/20）",
+   "application_url": "https://codefortoyama.connpass.com/event/412110/",
+   "source_urls": [
+    "https://codefortoyama.connpass.com/event/412110/"
+   ],
+   "status": "開催済み",
+   "notes": "connpassで検索・確認。ハイブリッド開催。",
+   "linked_groups": [
+    "コード・フォー・トヤマシティ"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_name": "NASA Space Apps Challenge 2026 - Kushimoto",
+   "start_datetime": "2026-11-14T09:00:00+09:00",
+   "end_datetime": "2026-11-15T20:00:00+09:00",
+   "prefecture": "和歌山県",
+   "city": "串本町",
+   "venue": "オンライン（Discord「NASA SpaceApps串本」）",
+   "online": true,
+   "organizer": "NASA Space Apps Challenge KUSHIMOTO 実行委員会",
+   "co_organizers": [
+    "和歌山県宇宙教育研究会"
+   ],
+   "summary": "NASAの宇宙・地球オープンデータを活用する国際ハッカソンの串本会場。オンライン（Discord）で開催された。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://space-apps-kushimoto.github.io/guidelines/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。オンライン開催だが串本を拠点とするため和歌山県串本町とした。",
+   "linked_groups": [],
+   "is_new_group_candidate": true,
+   "event_id": "ev056"
+  },
+  {
+   "event_name": "NASA Space Apps Challenge Sapporo 2026",
+   "start_datetime": "2026-11-14T10:00:00+09:00",
+   "end_datetime": "2026-11-15T18:00:00+09:00",
+   "prefecture": "北海道",
+   "city": "札幌市",
+   "venue": "アクセンチュア・イノベーションセンター北海道（4丁目プレイス11階）",
+   "online": false,
+   "organizer": "NASA Space Apps Challenge Sapporo 2026実行委員会",
+   "co_organizers": [],
+   "summary": "NASAが公開する地球・宇宙のオープンデータを使い、2日間で課題解決のアイデアとプロトタイプを作るハッカソンの札幌開催。優秀チームはNASAへ推薦される。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://prtimes.jp/main/html/rd/p/000000008.000190614.html",
+    "https://sapporo.keizai.biz/release/680552/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true,
+   "event_id": "ev057"
+  },
+  {
+   "event_id": "ev058",
+   "event_name": "シビックテックミーティング カナザワ2026",
+   "start_datetime": "2026-11-14T10:00:00+09:00",
+   "end_datetime": "2026-11-14T15:30:00+09:00",
+   "prefecture": "石川県",
+   "city": "金沢市",
+   "venue": "金沢未来のまち創造館（石川県金沢市野町3丁目11-1）",
+   "online": false,
+   "organizer": "金沢市市民協働推進課",
+   "co_organizers": [
+    "Code for Kanazawa"
+   ],
+   "summary": "テーマ「やりなおせ！シビックテック」の普及啓発イベント。Code for Kanazawaの歴史やコードを書かないシビックテックの講演、AI時代のアイデアソン等が行われた。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://civictechsummit.jp/",
+   "source_urls": [
+    "https://kaname-kanazawa.com/event202611-1/",
+    "https://note.com/tomoki_banno/n/n5088593f1a41",
+    "https://note.com/codefortokushima/n/nd45715fba258"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（主催：金沢市市民協働推進課は団体リスト収録外。協力は一般社団法人コード・フォー・カナザワ＝Code for Kanazawa）。application_urlは告知で案内された公式サイト。 ／ Code for Kanazawaは協力表記。",
+   "linked_groups": [
+    "Code for Kanazawa"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev059",
+   "event_name": "OSM/Wikimedia Meetup in KOF2026",
+   "start_datetime": "2026-11-14T11:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "大阪市住之江区南港北2丁目1-10",
+   "online": false,
+   "organizer": "諸国・浪漫",
+   "co_organizers": [],
+   "summary": "OpenStreetMap、Wikimedia Commons、Wikipediaに関する紹介と交流のミートアップ。諸国・浪漫が月例で開いている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://countries-romantic.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻は未確認。関西オープンフォーラム（KOF2026）会場での開催。",
+   "linked_groups": [
+    "諸国・浪漫"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev060",
+   "event_name": "【東京都主催】東京都オープンデータコミュニティ第1回イベント：はじめての生成AIアプリづくり ― オープンデータ活用ハンズオン",
+   "start_datetime": "2026-11-14T13:30:00+09:00",
+   "end_datetime": "2026-11-14T16:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "港区",
+   "venue": "ベルサール芝公園",
+   "online": false,
+   "organizer": "東京都オープンデータコミュニティ",
+   "co_organizers": [],
+   "summary": "令和8年度の第1回コミュニティイベントとして、生成AIを使ったアプリづくりとオープンデータ活用のハンズオンを実施。参加にはコミュニティ（Slack）への登録が必要と案内された。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://peatix.com/us/event/5242400",
+   "source_urls": [
+    "https://peatix.com/us/event/5242400"
+   ],
+   "status": "開催済み",
+   "notes": "Peatix掲載。主催表記は東京都だが、コミュニティ名でリストと紐付け。",
+   "linked_groups": [
+    "東京都オープンデータコミュニティ"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev061",
+   "event_name": "東北Tech道場 第23期 11月 石巻道場",
+   "start_datetime": "2026-11-14T13:30:00+09:00",
+   "end_datetime": "2026-11-14T17:00:00+09:00",
+   "prefecture": "宮城県",
+   "city": "石巻市",
+   "venue": "一般社団法人イトナブ石巻",
+   "online": false,
+   "organizer": "GDG Ishinomaki",
+   "co_organizers": [],
+   "summary": "東北の発展のために活動する人々をテクノロジーで支援するアプリ開発講座の石巻道場。期の最後の発表会に向け、講師のサポートで各自アプリを制作する。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://gdgishinomaki.connpass.com/event/412001/",
+   "source_urls": [
+    "https://gdgishinomaki.connpass.com/event/412001/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev062",
+   "event_name": "アーバンデータチャレンジ2026 作品エントリー相談会＆AI活用相談会",
+   "start_datetime": "2026-11-14T14:00:00+09:00",
+   "end_datetime": "2026-11-14T19:00:00+09:00",
+   "prefecture": "奈良県",
+   "city": "大和郡山市",
+   "venue": "ワタマチテラス",
+   "online": false,
+   "organizer": "アーバンデータチャレンジ奈良ブロック",
+   "co_organizers": [
+    "CODE for YAMATOKORIYAMA"
+   ],
+   "summary": "アーバンデータチャレンジ2026への作品エントリーとAI活用に関する相談会。申込不要・出入り自由。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.instagram.com/p/DfeCLEWhUki/"
+   ],
+   "status": "開催済み",
+   "notes": "Instagram投稿者はCODE for YAMATOKORIYAMA。主催・共催の切り分けと会場の市区町村は出典で明示確認できておらず、活動拠点から大和郡山市とした。",
+   "linked_groups": [
+    "アーバンデータチャレンジ奈良ブロック",
+    "CODE for YAMATOKORIYAMA"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev063",
+   "event_name": "SAGA Smart Innovation Day～1day完結型ハッカソン体験～",
+   "start_datetime": "2026-11-15T10:00:00+09:00",
+   "end_datetime": "2026-11-15T18:00:00+09:00",
+   "prefecture": "佐賀県",
+   "city": "佐賀市",
+   "venue": "ものづくりカフェこねくり家",
+   "online": false,
+   "organizer": "佐賀県産業スマート化センター",
+   "co_organizers": [],
+   "summary": "課題解決プロダクトのプロトタイプを1日で作るハッカソン体験イベント。多様な参加者がチームを組み、地域課題や新しいアイデアを形にした。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://prtimes.jp/main/html/rd/p/000000087.000165015.html",
+    "https://blog.midnight480.com/posts/saga-smart-innovation-day-20261115/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。事前キックオフは11/13オンライン。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev064",
+   "event_name": "Code for Kanazawa Civic Hack Night Vol.99",
+   "start_datetime": "2026-11-17T18:00:00+09:00",
+   "end_datetime": "2026-11-17T21:00:00+09:00",
+   "prefecture": "石川県",
+   "city": "金沢市",
+   "venue": "ITビジネスプラザ武蔵 4F CRIT",
+   "online": false,
+   "organizer": "Code for Kanazawa",
+   "co_organizers": [
+    "金沢シビックテック推進協議会"
+   ],
+   "summary": "原則毎月第2木曜開催の無料イベントで、エンジニア・デザイナー・行政職員・学生・市民が地域課題やシビックテックについて議論やものづくりを行う場。Vol.99は11月17日に開催された。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://cfk.connpass.com/event/410883/",
+   "source_urls": [
+    "https://cfk.connpass.com/event/410883/",
+    "https://cfk.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "主催表記は一般社団法人コード・フォー・カナザワ。",
+   "linked_groups": [
+    "Code for Kanazawa",
+    "金沢シビックテック推進協議会"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev065",
+   "event_name": "XRミーティング 2026/11/18",
+   "start_datetime": "2026-11-18T20:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "大阪市北区芝田2丁目5-1",
+   "online": false,
+   "organizer": "大阪駆動開発",
+   "co_organizers": [],
+   "summary": "大阪駆動開発が定期開催するXR／スマートグラスの情報共有ミーティング／体験会。LTや自作アプリ紹介、実機体験などを行う。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://osaka-driven-dev.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻・参加費・定員は未確認（connpassグループページで日程・会場を確認）。",
+   "linked_groups": [
+    "大阪駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev066",
+   "event_name": "もくもく会＆第49回Code for SUITA定例会",
+   "start_datetime": "2026-11-19T18:00:00+09:00",
+   "end_datetime": "2026-11-19T21:00:00+09:00",
+   "prefecture": "大阪府",
+   "city": "吹田市",
+   "venue": "ラコルタ（吹田市津雲台1-2-1 千里ニュータウンプラザ6階）",
+   "online": false,
+   "organizer": "Code for SUITA",
+   "co_organizers": [],
+   "summary": "もくもく会と定例会を合わせた月例会。各自の作業と、シビックテック／オープンデータ等に関する意見交換を行う。申込不要。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://c4suita.connpass.com/event/411557/",
+   "source_urls": [
+    "https://c4suita.connpass.com/event/411557/"
+   ],
+   "status": "開催済み",
+   "notes": "",
+   "linked_groups": [
+    "Code for SUITA"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev067",
+   "event_name": "出来たての森を記録！うめきたデータソン",
+   "start_datetime": "2026-11-21T13:00:00+09:00",
+   "end_datetime": "2026-11-21T17:30:00+09:00",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "集合：うめきた広場（大阪市北区大深町4-1）／現地調査：うめきたの森／編集：みんなの図書館さいくる",
+   "online": false,
+   "organizer": "諸国・浪漫",
+   "co_organizers": [],
+   "summary": "うめきたの森の園路・施設・写真を現地調査し、OpenStreetMapとWikimedia Commonsへ記録するマッピングパーティ／データソン。",
+   "fee": "無料",
+   "capacity": "11人",
+   "application_url": "https://countries-romantic.connpass.com/event/411622/",
+   "source_urls": [
+    "https://countries-romantic.connpass.com/event/411622/"
+   ],
+   "status": "開催済み",
+   "notes": "",
+   "linked_groups": [
+    "諸国・浪漫"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev068",
+   "event_name": "XR、スマートグラス体験会 in うめしばクロス ～Autumn Market～",
+   "start_datetime": "2026-11-21T15:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "大阪市北区芝田2丁目5-1",
+   "online": false,
+   "organizer": "大阪駆動開発",
+   "co_organizers": [],
+   "summary": "大阪駆動開発が定期開催するXR／スマートグラスの情報共有ミーティング／体験会。LTや自作アプリ紹介、実機体験などを行う。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://osaka-driven-dev.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻・参加費・定員は未確認（connpassグループページで日程・会場を確認）。",
+   "linked_groups": [
+    "大阪駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev069",
+   "event_name": "テック無尽2026",
+   "start_datetime": "2026-11-22T10:00:00+09:00",
+   "end_datetime": "2026-11-22T17:00:00+09:00",
+   "prefecture": "山梨県",
+   "city": "甲府市",
+   "venue": "山梨大学 甲府キャンパス 共創環境棟 治ホール（甲府市武田4-4-37）",
+   "online": false,
+   "organizer": "テック無尽",
+   "co_organizers": [
+    "山梨大学"
+   ],
+   "summary": "山梨県内で活動する13のITコミュニティが集まる合同イベント。山梨県の点群オープンデータや農業IoTなど地域に関わる発表も行われ、94名が来場した。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://techmujin.connpass.com/event/406980/",
+   "source_urls": [
+    "https://techmujin.jp/2026",
+    "https://techmujin.connpass.com/event/406980/",
+    "https://note.com/techmujin/n/n79c7cabe5f91",
+    "http://kofu.keizai.biz/column/20/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。山梨大学は協力。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev070",
+   "event_name": "ヒーローズ・リーグ2026 CIVICTECH賞 決勝審査会",
+   "start_datetime": "2026-11-22T13:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "東京都",
+   "city": "未確認",
+   "venue": "オンライン",
+   "online": true,
+   "organizer": "一般社団法人シビックテックジャパン",
+   "co_organizers": [],
+   "summary": "ヒーローズ・リーグ2026におけるCIVICTECH賞の決勝審査会。オンラインで公開され、決勝発表者によるプレゼンテーションが行われた。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://ctjp.connpass.com/event/",
+   "source_urls": [
+    "https://ctjp.connpass.com/event/",
+    "https://ctjp.connpass.com/",
+    "https://heroes-league.net/",
+    "https://note.com/sgiur/n/nea25559f0038"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻未確認。 ／ connpassで検索・確認。終了時刻は未確認。",
+   "linked_groups": [
+    "一般社団法人シビックテックジャパン"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev071",
+   "event_name": "Hack × Hokkaido Build Week 2026",
+   "start_datetime": "2026-11-23",
+   "end_datetime": "2026-11-27",
+   "prefecture": "北海道",
+   "city": "札幌市",
+   "venue": "未確認",
+   "online": false,
+   "organizer": "未確認",
+   "co_organizers": [],
+   "summary": "海外エンジニアと北海道の参加者がオープンデータを使い、北海道の課題に対する試作品を作るAIビルドウィーク。参加者は海外22人と日本人11人と報告されている。",
+   "fee": "未確認",
+   "capacity": "33名（報告ベース）",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://consilegy.com/news/",
+    "https://note.com/seiko_consilegy/n/ne8c6b931ba5b"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。主催者名は出典で確認できず未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev072",
+   "event_name": "Code for Okayama Meetup #1 StepByで集める街の点字ブロック情報",
+   "start_datetime": "2026-11-23T10:00:00+09:00",
+   "end_datetime": "2026-11-23T17:00:00+09:00",
+   "prefecture": "岡山県",
+   "city": "岡山市",
+   "venue": "岡山国際交流センター 5階 会議室1",
+   "online": false,
+   "organizer": "Code for Okayama",
+   "co_organizers": [
+    "岡山大学 コンヴィヴィアルコンピューティング研究室"
+   ],
+   "summary": "岡山で活動ややってみたいことを持ち寄るCode for OkayamaのMeetup第1回。街の点字ブロック情報を集めるStepByをテーマに開催された。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://code4okayama.github.io/",
+   "source_urls": [
+    "https://code4okayama.github.io/",
+    "https://peatix.com/us/event/5208883",
+    "https://news.yahoo.co.jp/articles/ddd94aeddd7b38c64e2704b16af7dc48ecb4bf42"
+   ],
+   "status": "開催済み",
+   "notes": "公式サイトのイベント欄で確認。 ／ 主催表記は「Code for Okayama 準備室」。協力にOI-Start、OLIVE、諸国・浪漫、OpenStreetMap Japan。",
+   "linked_groups": [
+    "Code for Okayama"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev073",
+   "event_name": "とちぎスタートアップキャラバン 第4回",
+   "start_datetime": "2026-11-25T18:00:00+09:00",
+   "end_datetime": "2026-11-25T20:30:00+09:00",
+   "prefecture": "栃木県",
+   "city": "宇都宮市",
+   "venue": "ライトキューブ宇都宮 中ホール（宇都宮市宮みらい1-20）",
+   "online": false,
+   "organizer": "栃木県",
+   "co_organizers": [],
+   "summary": "スタートアップ企業・起業希望者・支援者の交流会で、第4回は宇都宮大学等とコラボした大学発ベンチャーピッチ回。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://r8tosuca04university.peatix.com",
+   "source_urls": [
+    "https://www.pref.tochigi.lg.jp/f03/startup/startupcaravan2026.html"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（主催は自治体）。シビックテック専業ではないため参考収録。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev074",
+   "event_name": "OSM/Wikimedia Meetup #08",
+   "start_datetime": "2026-11-26T19:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "みんなの図書館さいくる（大阪市淀川区十三東5丁目2-34）",
+   "online": false,
+   "organizer": "諸国・浪漫",
+   "co_organizers": [],
+   "summary": "OpenStreetMap、Wikimedia Commons、Wikipediaに関する紹介と交流のミートアップ。諸国・浪漫が月例で開いている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://countries-romantic.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻は未確認。",
+   "linked_groups": [
+    "諸国・浪漫"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev075",
+   "event_name": "FOSS4G Hokkaido 2026",
+   "start_datetime": "2026-11-28T10:00:00+09:00",
+   "end_datetime": "2026-11-29",
+   "prefecture": "北海道",
+   "city": "北広島市",
+   "venue": "トナリエ北広島2階ライブアリーナ（コアデイ）／HRS株式会社本社・小樽市（ハンズオンデイ）",
+   "online": true,
+   "organizer": "FOSS4G Hokkaido実行委員会",
+   "co_organizers": [
+    "一般社団法人OSGeo日本支部"
+   ],
+   "summary": "フリー＆オープンソースGISの祭典の北海道版。コアデイではOpenStreetMapやQGIS等の発表、翌日はハンズオンが行われ、配信アーカイブも公開された。",
+   "fee": "無料（懇親会は別途）",
+   "capacity": "未確認",
+   "application_url": "https://peatix.com/us/event/5185895",
+   "source_urls": [
+    "https://peatix.com/us/event/5185895",
+    "https://qgis.mierune.co.jp/posts/blog_foss4g_hokkaido_2026"
+   ],
+   "status": "開催済み",
+   "notes": "主催実行委員会は新規団体候補。共催の一般社団法人OSGeo日本支部は収録団体。終了時刻は未確認のため日付のみ。",
+   "linked_groups": [
+    "一般社団法人OSGeo日本支部"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev076",
+   "event_name": "LINKS:POWER of DATA x DATA 2026 ハッカソン",
+   "start_datetime": "2026-11-28T10:00:00+09:00",
+   "end_datetime": "2026-11-29T18:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "港区",
+   "venue": "麻布台ヒルズ 森JPタワー36階",
+   "online": false,
+   "organizer": "国土交通省",
+   "co_organizers": [],
+   "summary": "国土交通分野のオープンデータを活用し、新しいサービスやエクスペリエンスを作る開発イベント。メンターがアイデアと試作品作りを支援した。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.mlit.go.jp/links/",
+    "https://connpass.com/event/413599/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。 ／ 新規団体候補（主催：国土交通省は団体リスト収録外）。時刻・会場は未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev077",
+   "event_name": "ウィキペディアタウンin田原・大草",
+   "start_datetime": "2026-11-28T10:00:00+09:00",
+   "end_datetime": "2026-11-28T16:30:00+09:00",
+   "prefecture": "愛知県",
+   "city": "田原市",
+   "venue": "大草市民館（集合：三河田原駅）",
+   "online": false,
+   "organizer": "田原市中央図書館",
+   "co_organizers": [
+    "大草の歴史と文化を学ぶ会",
+    "Code for MIKAWA"
+   ],
+   "summary": "田原市大草地区を里歩きし、文献などからウィキペディアに執筆して地域情報を発信するイベント。新規記事2件と既存記事の大幅加筆1件が成果として報告された。",
+   "fee": "無料（昼食代実費）",
+   "capacity": "15名",
+   "application_url": "https://library.city.tahara.aichi.jp/contents/?p=5325",
+   "source_urls": [
+    "https://library.city.tahara.aichi.jp/contents/?p=5325",
+    "https://note.com/racco_wp/n/n19d06f465256"
+   ],
+   "status": "開催済み",
+   "notes": "Code for MIKAWAは協力表記。参加者23人との報告あり。",
+   "linked_groups": [
+    "Code for MIKAWA"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev078",
+   "event_name": "東北TECH道場 山形 道場 11月",
+   "start_datetime": "2026-11-28T13:30:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "山形県",
+   "city": "東根市",
+   "venue": "さくらんぼタント館2階（東根市さくらんぼ駅前一丁目1-1）",
+   "online": false,
+   "organizer": "GDG東北TECH道場 山形",
+   "co_organizers": [],
+   "summary": "開発に興味がある人が集まる教え合いのコミュニティ「東北TECH道場」山形道場の月例開催。9月・10月にも同会場で開催されている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://kahoku.connpass.com/event/?page=1"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻は出典一覧で確認できず未確認。",
+   "linked_groups": [
+    "GDG東北TECH道場 山形"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev079",
+   "event_name": "第2回もくもく会／UDC2026富山 市民IT開発部",
+   "start_datetime": "2026-11-28T13:30:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "富山県",
+   "city": "未確認",
+   "venue": "未確認",
+   "online": "未確認",
+   "organizer": "コード・フォー・トヤマシティ",
+   "co_organizers": [],
+   "summary": "UDC2026富山県ブロックに向けた市民IT開発部のもくもく会第2回。作品づくりを進める集まりである。",
+   "fee": "未確認",
+   "capacity": "20人（connpass表示3/20）",
+   "application_url": "https://codefortoyama.connpass.com/",
+   "source_urls": [
+    "https://codefortoyama.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "connpassグループページの一覧で確認。終了時刻・会場は未確認。",
+   "linked_groups": [
+    "コード・フォー・トヤマシティ"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev080",
+   "event_name": "プログラミング教室（発達障がい児子育て親の会「ペチュニア」）",
+   "start_datetime": "2026-11-28T14:00:00+09:00",
+   "end_datetime": "2026-11-28T16:00:00+09:00",
+   "prefecture": "北海道",
+   "city": "室蘭市",
+   "venue": "FKホールディングス生涯学習センターきらん",
+   "online": false,
+   "organizer": "発達障がい児子育て親の会「ペチュニア」",
+   "co_organizers": [
+    "Code for Muroran"
+   ],
+   "summary": "小学3年生から中学生を対象とした無料のプログラミング教室。Code for Muroranが協力団体として掲載されている。",
+   "fee": "無料",
+   "capacity": "8組",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.kujiran.net/katsudo/kawaraban/2026/11.pdf"
+   ],
+   "status": "開催済み",
+   "notes": "収録団体Code for Muroranは「協力」表記。定員は紙面レイアウトからの読み取り。",
+   "linked_groups": [
+    "Code for Muroran"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev081",
+   "event_name": "サバイバル・ハッカソン - 第1回 Code for OYAMA ハッカソン",
+   "start_datetime": "2026-11-29T09:30:00+09:00",
+   "end_datetime": "2026-11-29T17:30:00+09:00",
+   "prefecture": "栃木県",
+   "city": "小山市",
+   "venue": "小山市市民活動センター おやま〜る（小山市城山町3-7-5）",
+   "online": false,
+   "organizer": "Code for OYAMA",
+   "co_organizers": [],
+   "summary": "災害・猛暑・物価高・人手不足などをテーマに、生き抜くための道具を1日でつくるもくもく会スタイルのハッカソン。Code for OYAMA初開催。",
+   "fee": "無料",
+   "capacity": "12名",
+   "application_url": "https://code4oyama.connpass.com/event/408729/",
+   "source_urls": [
+    "https://code4oyama.connpass.com/event/408729/",
+    "https://code4oyama.org/",
+    "https://note.com/bishi_eava/n/nd7be79c58362"
+   ],
+   "status": "開催済み",
+   "notes": "開会9:45、受付9:30。",
+   "linked_groups": [
+    "Code for OYAMA"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev082",
+   "event_name": "11月の「ちいさなデジタル相談室」",
+   "start_datetime": "2026-11-30",
+   "end_datetime": "未確認",
+   "prefecture": "埼玉県",
+   "city": "さいたま市",
+   "venue": "未確認",
+   "online": "未確認",
+   "organizer": "シビックテックさいたま",
+   "co_organizers": [],
+   "summary": "月1回のデジタル相談室の11月回。公式サイトに開催日が掲載されている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.civictechsaitama.com/"
+   ],
+   "status": "開催済み",
+   "notes": "時刻・会場未確認。",
+   "linked_groups": [
+    "シビックテックさいたま"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev083",
+   "event_name": "第11回みんな×エール",
+   "start_datetime": "2026-12-01T18:30:00+09:00",
+   "end_datetime": "2026-12-01T20:45:00+09:00",
+   "prefecture": "兵庫県",
+   "city": "豊岡市",
+   "venue": "豊岡稽古堂3階",
+   "online": false,
+   "organizer": "豊岡スマートコミュニティ推進機構",
+   "co_organizers": [],
+   "summary": "地域の「やりたい」発表、アイデア出し、交流の場。子育て・福祉・交通・防災・空き家等の地域課題を扱い、実施報告では45名が参加した。",
+   "fee": "無料",
+   "capacity": "約40人",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.toyooka-smart-community.org/post/minna-yell-11-report",
+    "https://www.instagram.com/p/DgHJYbzkStZ/"
+   ],
+   "status": "開催済み",
+   "notes": "次回は2027年春予定だが具体的日時は未確認のため収録していない。",
+   "linked_groups": [
+    "豊岡スマートコミュニティ推進機構"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev084",
+   "event_name": "Okinawa Open Days 2026（OOD2026）",
+   "start_datetime": "2026-12-02",
+   "end_datetime": "2026-12-04",
+   "prefecture": "沖縄県",
+   "city": "那覇市",
+   "venue": "沖縄県市町村自治会館",
+   "online": false,
+   "organizer": "Okinawa Open Days 2026実行委員会",
+   "co_organizers": [
+    "一般社団法人沖縄オープンラボラトリ"
+   ],
+   "summary": "沖縄を拠点に国内外のICT関係者が集う技術交流イベントで、14回目の開催。12/2は併催イベント、12/3〜4が本編で、配信なしの現地開催。",
+   "fee": "無料（事前登録制、懇親会6,600円）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://ascii.jp/elem/000/004/447/4447052/",
+    "https://micetimes.jp/okinawa_open_days2026/"
+   ],
+   "status": "開催済み",
+   "notes": "開始・終了時刻はチラシの本編時間等からのため要確認。一般社団法人沖縄オープンラボラトリは運営。",
+   "linked_groups": [
+    "一般社団法人沖縄オープンラボラトリ"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev085",
+   "event_name": "沖縄オープンデータ利活用フォーラム2026「AIとデータが紡ぐ島の未来 ～みんなで創る沖縄のイノベーション～」",
+   "start_datetime": "2026-12-02",
+   "end_datetime": "未確認",
+   "prefecture": "沖縄県",
+   "city": "那覇市",
+   "venue": "沖縄県市町村自治会館",
+   "online": false,
+   "organizer": "Okinawa Open Days 2026実行委員会",
+   "co_organizers": [
+    "一般社団法人沖縄オープンラボラトリ",
+    "沖縄オープンデータ活用推進コンソーシアム"
+   ],
+   "summary": "Okinawa Open Days 2026の併催イベント。AI時代に信頼性の高いオープンデータを沖縄でどう整え活用するかを考えるフォーラム。",
+   "fee": "無料（事前登録制）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://ascii.jp/elem/000/004/447/4447052/",
+    "https://micetimes.jp/okinawa_open_days2026/"
+   ],
+   "status": "開催済み",
+   "notes": "開始・終了時刻および共催の内訳は未確認（時刻は日付のみ確認のため仮置き、要再確認）。",
+   "linked_groups": [
+    "一般社団法人沖縄オープンラボラトリ",
+    "沖縄オープンデータ活用推進コンソーシアム"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev086",
+   "event_name": "和歌山データサイエンスハッカソン2026",
+   "start_datetime": "2026-12-04T18:00:00+09:00",
+   "end_datetime": "2026-12-06T16:00:00+09:00",
+   "prefecture": "和歌山県",
+   "city": "白浜町",
+   "venue": "INNOVATION SPRINGS（西牟婁郡白浜町中1701-3）",
+   "online": false,
+   "organizer": "和歌山大学",
+   "co_organizers": [],
+   "summary": "オークワ提供のPOSデータを用いた学生チーム対抗のデータ分析ハッカソン。2泊3日の合宿形式で、宿泊費と期間中の食事は主催側が提供した。",
+   "fee": "未確認",
+   "capacity": "大学生・高専生21名程度（3人×7チーム）",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.wakayama-u.ac.jp/dtier/news/2026092500103/",
+    "https://www.wakayama-u.ac.jp/dtier/news/2026120700031/",
+    "https://www.wakayama-u.ac.jp/dtier/hackathon.html"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev087",
+   "application_url": "未確認",
+   "capacity": "最大20名",
+   "city": "米子市",
+   "co_organizers": [],
+   "end_datetime": "2026-12-06",
+   "event_name": "メディカル・ハッカソン「第3回 Medi Go! とりだい」",
+   "fee": "無料",
+   "notes": "新規団体候補。令和8年度とっとりメディカルバレー推進事業の取組として鳥取県公式サイトで告知。主催者名の明記は確認できず未確認。時刻未確認のため日付のみ。",
+   "online": false,
+   "organizer": "未確認",
+   "prefecture": "鳥取県",
+   "source_urls": [
+    "https://www.pref.tottori.lg.jp/item/1441650.htm",
+    "https://www.pref.tottori.lg.jp/330860.htm"
+   ],
+   "start_datetime": "2026-12-05",
+   "status": "開催済み",
+   "summary": "医療の困りごとを生成AIとチームでアプリにする2日間のメディカル・ハッカソン。医療従事者、学生、研究者、企業、エンジニア、デザイナーなどがチームを組み、実際に動くアプリを作って最終日に発表した。",
+   "venue": "鳥取大学医学部附属病院 第二中央診療棟 2階 会議室5",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev088",
+   "event_name": "Open Source Conference 2026 Okinawa",
+   "start_datetime": "2026-12-05T10:00:00+09:00",
+   "end_datetime": "2026-12-05T17:00:00+09:00",
+   "prefecture": "沖縄県",
+   "city": "那覇市",
+   "venue": "沖縄県市町村自治会館 4F",
+   "online": "未確認",
+   "organizer": "オープンソースカンファレンス実行委員会",
+   "co_organizers": [],
+   "summary": "オープンソースおよび地域コミュニティの文化祭として、セミナーとブース展示が行われた。オンライン配信は検討中と案内されていた。",
+   "fee": "無料（懇親会一般5,000円・学生1,000円予定）",
+   "capacity": "未確認",
+   "application_url": "https://ospn.connpass.com/event/406506/",
+   "source_urls": [
+    "https://ospn.connpass.com/event/406506/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev089",
+   "event_name": "ヒーローズ・リーグ2026 決勝・BINGO大会・パブリックビューイング",
+   "start_datetime": "2026-12-05T10:00:00+09:00",
+   "end_datetime": "2026-12-05T19:30:00+09:00",
+   "prefecture": "東京都",
+   "city": "港区",
+   "venue": "オンライン／docomo R&D OPEN LAB ODAIBA（パブリックビューイング）",
+   "online": true,
+   "organizer": "一般社団法人MA",
+   "co_organizers": [
+    "OpenStreetMap Foundation Japan（OSMFJ）"
+   ],
+   "summary": "開発コンテストの決勝審査と結果発表。OpenStreetMap Foundation Japanが設けたOpenStreetMap賞は視覚障害者の歩行支援アプリ「StepBy」が受賞した。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://mashupawards.connpass.com/event/401939/",
+   "source_urls": [
+    "https://mashupawards.connpass.com/event/401939/",
+    "https://openstreetmap.jp/notices/",
+    "https://heroes-league.net/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（主催）。OSMFJはテクニカルサポーターとして賞を提供。 ／ 新規団体候補（主催：一般社団法人MAは団体リスト収録外）。connpassで検索・確認。CIVICTECH賞は一般社団法人シビックテックジャパンが担当。",
+   "linked_groups": [
+    "OpenStreetMap Foundation Japan（OSMFJ）"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev090",
+   "event_name": "長崎AIスポーツチャレンジ2026 〜長崎はAIでどう面白くなるのか〜",
+   "start_datetime": "2026-12-05T10:00:00+09:00",
+   "end_datetime": "2026-12-05T14:30:00+09:00",
+   "prefecture": "長崎県",
+   "city": "長崎市",
+   "venue": "WORK@NAGASAKI コワーキング（長崎スタジアムシティ ノース棟10F）",
+   "online": false,
+   "organizer": "長崎市",
+   "co_organizers": [
+    "Claude Community Ambassador 西信好真"
+   ],
+   "summary": "スポーツや長崎が好きな人が集まり、AI（Claude）を使ってアイデアをアプリやWebサイトの形にするワークショップ。プログラミング経験は不要と案内された。",
+   "fee": "無料（事前申込制）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://chooseto.ai/ai-events/nagasaki-claude-code-workshop-chang-qi-aisupotsuchiyarenzi2026-chang-qi-haaidedoumian-bai--05-dec-2026"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev091",
+   "event_name": "Ogaki Mini Maker Faire 2026",
+   "start_datetime": "2026-12-05T12:00:00+09:00",
+   "end_datetime": "2026-12-06T16:00:00+09:00",
+   "prefecture": "岐阜県",
+   "city": "大垣市",
+   "venue": "ソフトピアジャパン・センタービル",
+   "online": false,
+   "organizer": "Ogaki Mini Maker Faire 2026実行委員会",
+   "co_organizers": [
+    "株式会社インプレス"
+   ],
+   "summary": "電子工作、ロボット、クラフト等のつくり手が集まるメイカームーブメントの祭典。CODE for GIFU手芸部も出展した。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://www.iamas.ac.jp/ommf2026/file/guidelines2026.pdf?20260902",
+   "source_urls": [
+    "https://www.iamas.ac.jp/ommf2026/file/guidelines2026.pdf?20260902",
+    "https://www.pref.gifu.lg.jp/site/pressrelease/527993.html",
+    "https://peatix.com/us/event/5239244"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。収録団体CODE for GIFU手芸部が出展。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev092",
+   "event_name": "Aomori | Claude Code Meetup",
+   "start_datetime": "2026-12-05T14:00:00+09:00",
+   "end_datetime": "2026-12-05T16:30:00+09:00",
+   "prefecture": "青森県",
+   "city": "青森市",
+   "venue": "AOMORI STARTUP CENTER（青森商工会議所会館1階）",
+   "online": false,
+   "organizer": "Claude Community Aomori",
+   "co_organizers": [],
+   "summary": "青森で初開催されたClaude利用者のミートアップ。エンジニア以外も対象に、約5本のライトニングトークと交流が行われた。",
+   "fee": "無料",
+   "capacity": "30名",
+   "application_url": "https://luma.com/claude-yzwa",
+   "source_urls": [
+    "https://japantech.info/events/luma-claude-yzwa/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。18歳以上対象。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev093",
+   "event_name": "DevFest Yamagata 2026／DevFest AOMORI 2026",
+   "start_datetime": "2026-12-05T14:00:00+09:00",
+   "end_datetime": "2026-12-05T18:30:00+09:00",
+   "prefecture": "山形県",
+   "city": "東根市",
+   "venue": "琥珀の湯 欅の宿 コンベンションホール（東根温泉）／青森大学むつキャンパス（サテライト）",
+   "online": true,
+   "organizer": "GDG東北TECH道場 山形",
+   "co_organizers": [
+    "GDG東北TECH道場 むつ・下北・青森"
+   ],
+   "summary": "山形県初開催のDevFestで、山形・秋田・青森の3道場をオンライン接続したハイブリッド開催。AI時代のソフトウェア開発セッション、地域コミュニティと地域課題のセッション、Antigravityハンズオンが行われた。",
+   "fee": "無料（宿泊は有料）",
+   "capacity": "50人（connpass枠）",
+   "application_url": "https://kahoku.connpass.com/event/405468/",
+   "source_urls": [
+    "https://gdg.community.dev/events/details/google-gdg-tohoku-tech-dojo-yamagata-presents-gdg-devfest-yamagata-shan-xing-2026-tohoku-tech-dojo/",
+    "https://www.aomori-u.ac.jp/%e3%80%90%e3%82%bd%e3%83%95%e3%83%88%e3%82%a6%e3%82%a7%e3%82%a2%e6%83%85%e5%a0%b1%e5%ad%a6%e9%83%a8%e3%80%8cdevfest-aomori-2026%e3%80%8d%e3%82%92%e9%96%8b%e5%82%ac%e3%80%9c%e6%9d%b1%e5%8c%973/"
+   ],
+   "status": "開催済み",
+   "notes": "同一プログラムの山形メイン会場とむつサテライト会場を1件に統合。深夜開発は18:30〜23:59に別会場で実施。",
+   "linked_groups": [
+    "GDG東北TECH道場 山形",
+    "GDG東北TECH道場 むつ・下北・青森"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev094",
+   "event_name": "いばらきオープンテクノフォーラム2026",
+   "start_datetime": "2026-12-05T14:00:00+09:00",
+   "end_datetime": "2026-12-05T17:00:00+09:00",
+   "prefecture": "茨城県",
+   "city": "ひたちなか市",
+   "venue": "ワークプラザ勝田 大会議室（ひたちなか市東石川1279）",
+   "online": false,
+   "organizer": "公益社団法人日本技術士会 茨城県支部",
+   "co_organizers": [],
+   "summary": "フィジカルAIや生成AIなどを通じ、地域課題解決や中小企業支援への活用可能性を探るフォーラム。茨城県DX推進ラボが後援。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://local-iot-lab.ipa.go.jp/lab/ibaraki-pref-iot/article/2026102701346.html"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev095",
+   "event_name": "宜野湾市シビックテックによる市民協働まちづくり講座2026 第7回「ハッカソン／プレゼン手法」",
+   "start_datetime": "2026-12-05T14:00:00+09:00",
+   "end_datetime": "2026-12-05T18:00:00+09:00",
+   "prefecture": "沖縄県",
+   "city": "宜野湾市",
+   "venue": "宜野湾ベイサイド情報センター（Gwave）",
+   "online": false,
+   "organizer": "宜野湾市シビックテックによる市民協働まちづくり講座",
+   "co_organizers": [],
+   "summary": "全9回講座の第7回で、対面でハッカソンとプレゼン手法を扱った。この回のみ終了が18:00と遅い。",
+   "fee": "無料",
+   "capacity": "30名",
+   "application_url": "https://ginowan-civictech-2026.ipublishing.jp/",
+   "source_urls": [
+    "https://www.city.ginowan.lg.jp/material/files/group/13/2026sibikkutekkuniyorusiminnkyoudoumatidukurikouzatirasi.pdf"
+   ],
+   "status": "開催済み",
+   "notes": "",
+   "linked_groups": [
+    "宜野湾市シビックテックによる市民協働まちづくり講座"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev096",
+   "event_name": "浦安や千葉県のマップづくりアイデア座談会",
+   "start_datetime": "2026-12-06T13:30:00+09:00",
+   "end_datetime": "2026-12-06T15:00:00+09:00",
+   "prefecture": "千葉県",
+   "city": "浦安市",
+   "venue": "オンライン（Zoom）",
+   "online": true,
+   "organizer": "シビックテック・ウラシマ",
+   "co_organizers": [],
+   "summary": "あったらうれしい地図、便利な地図について、デジタル知識を問わず気軽に話し合うオンライン座談会。申込はメールでZoom URLを受け取る形式。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.instagram.com/p/Dglfs6XEo6U/"
+   ],
+   "status": "開催済み",
+   "notes": "",
+   "linked_groups": [
+    "シビックテック・ウラシマ"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev097",
+   "event_name": "観光客に訴求する！Googleマップを活用した集客＆売上アップセミナー in 七尾",
+   "start_datetime": "2026-12-08T14:00:00+09:00",
+   "end_datetime": "2026-12-08T16:30:00+09:00",
+   "prefecture": "石川県",
+   "city": "七尾市",
+   "venue": "和倉温泉お祭り会館 大会議室",
+   "online": false,
+   "organizer": "公益社団法人石川県観光連盟",
+   "co_organizers": [],
+   "summary": "県内観光関連事業者向けに、オープンデータから読み解く能登観光の現状とGoogleビジネスプロフィール活用を学ぶ実践セミナー。Code for Noto代表の羽生田文登氏が講師を務めた。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://www.nihon-kankou.or.jp/dmo/news/news177.php",
+   "source_urls": [
+    "https://www.nihon-kankou.or.jp/dmo/news/news177.php",
+    "https://www.hot-ishikawa.jp/lsc/upfile/info/0000/0338/338_1_file.pdf"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。Code for Notoは講師所属として関与。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev098",
+   "event_name": "AIミーティング 2026/12/09",
+   "start_datetime": "2026-12-09T20:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "オンライン",
+   "online": true,
+   "organizer": "大阪駆動開発",
+   "co_organizers": [],
+   "summary": "大阪駆動開発が定期開催するAIの情報共有ミーティング／体験会。LTや自作アプリ紹介、実機体験などを行う。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://osaka-driven-dev.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻・参加費・定員は未確認（connpassグループページで日程・会場を確認）。オンライン開催の場合も都道府県・市区町村は主催団体の拠点に合わせた。",
+   "linked_groups": [
+    "大阪駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev099",
+   "event_name": "地域課題解決DXセミナー2026",
+   "start_datetime": "2026-12-10T13:30:00+09:00",
+   "end_datetime": "2026-12-10T16:45:00+09:00",
+   "prefecture": "北海道",
+   "city": "札幌市",
+   "venue": "ホテルモントレーエーデルホフ札幌13階ベルヴェデーレ／オンライン（YouTube Live）",
+   "online": true,
+   "organizer": "総務省北海道総合通信局",
+   "co_organizers": [
+    "北海道テレコム懇談会"
+   ],
+   "summary": "人口減少・少子高齢化・担い手不足などの地域課題解決に向け、自治体DXの基調講演や北海道の地域DX、生成AI・先進ICTの動向を紹介するセミナー。会場とオンラインのハイブリッドで開催された。",
+   "fee": "無料",
+   "capacity": "会場60名",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.soumu.go.jp/soutsu/hokkaido/2026/1110.html"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev100",
+   "event_name": "Code for Kanazawa Civic Hack Night Vol.100",
+   "start_datetime": "2026-12-10T19:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "石川県",
+   "city": "金沢市",
+   "venue": "金沢市武蔵町14番31号（ITビジネスプラザ武蔵）",
+   "online": false,
+   "organizer": "Code for Kanazawa",
+   "co_organizers": [
+    "金沢シビックテック推進協議会"
+   ],
+   "summary": "Code for Kanazawaの月例シビックハックナイト第100回。地域課題について話し合い、ものづくりをする誰でも参加可能な会。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://cfk.connpass.com/",
+   "source_urls": [
+    "https://cfk.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "終了時刻はconnpass一覧で未確認（同シリーズは通常21時までだが推測しない）。",
+   "linked_groups": [
+    "Code for Kanazawa",
+    "金沢シビックテック推進協議会"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev101",
+   "event_name": "MachGL ハンズオン（アーバンデータチャレンジ2026 愛知拠点）",
+   "start_datetime": "2026-12-10T19:30:00+09:00",
+   "end_datetime": "2026-12-10T20:30:00+09:00",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "venue": "椙山女学園大学 星が丘キャンパス 大学会館3F スピリット",
+   "online": false,
+   "organizer": "アーバンデータチャレンジ2026実行委員会",
+   "co_organizers": [
+    "Code for Nagoya"
+   ],
+   "summary": "3D都市モデルPLATEAUをWeb地図ライブラリMachGLでブラウザ上に立体表示するハンズオン。講師はGeoloniaの樋口紗月氏でオンライン登壇し、参加者は対面参加した。",
+   "fee": "未確認",
+   "capacity": "20名",
+   "application_url": "https://sites.google.com/g.sugiyama-u.ac.jp/machgl/",
+   "source_urls": [
+    "https://sites.google.com/g.sugiyama-u.ac.jp/machgl/",
+    "https://blog.geolonia.com/2026/12/11/machgl-handson-udc-aichi.html",
+    "https://bsky.app/profile/tairasakakibara.bsky.social/post/3n4ev6pzvtc2m"
+   ],
+   "status": "開催済み",
+   "notes": "公式ページ主催はUDC2026実行委員会、参加者SNSではCode for Nagoya主催と表記。",
+   "linked_groups": [
+    "Code for Nagoya"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev102",
+   "event_name": "第3回TDPFコミュニティイベント",
+   "start_datetime": "2026-12-11T15:00:00+09:00",
+   "end_datetime": "2026-12-11T17:15:00+09:00",
+   "prefecture": "東京都",
+   "city": "新宿区",
+   "venue": "ベルサール西新宿 1F Hall",
+   "online": false,
+   "organizer": "東京データプラットフォーム（TDPF）",
+   "co_organizers": [],
+   "summary": "レジリエンス、インクルーシブ、データ/AIに関する社会課題解決の取組や事例を紹介する会員向けコミュニティイベント。現地では交流会、展示ブース、ワークショップ、ミニピッチも実施された。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.tdpf-hp.metro.tokyo.lg.jp/news/20261117-784/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。対象はTDPF会員およびデータ利活用に関心のある法人。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev103",
+   "application_url": "https://techplay.jp/event/1003328",
+   "capacity": "未確認",
+   "city": "山口市",
+   "co_organizers": [
+    "やまぐちDX推進拠点 Y-BASE"
+   ],
+   "end_datetime": "2026-12-11T20:00:00+09:00",
+   "event_name": "デジテックフライデー 生成AI利活用発表会 〜仕事も趣味も、生成AI活用法をシェアしようSP〜",
+   "fee": "未確認",
+   "notes": "オンライン参加無料との告知あり。現地参加費は未確認。",
+   "online": true,
+   "organizer": "デジテック for YAMAGUCHI",
+   "prefecture": "山口県",
+   "source_urls": [
+    "https://techplay.jp/event/1003328",
+    "https://www.instagram.com/p/DgrrMv1jFZN/",
+    "https://www.facebook.com/imadashinichiro/posts/pfbid022QhZnH9iSraMCasGSCTwcc1byFx1WMLsueX2iRXwyFHsssfAVC9s4reD3YHVVLZCl"
+   ],
+   "start_datetime": "2026-12-11T18:30:00+09:00",
+   "status": "開催済み",
+   "summary": "2026年最後のデジテックフライデーとして、会員が仕事・日常・趣味での生成AI利活用事例を1人5分程度でデモを交えて紹介した。周防大島町議会公開動画の文字起こし検証など、地域課題に近い事例も含まれた。",
+   "venue": "やまぐちDX推進拠点 Y-BASE（オンライン併用）",
+   "linked_groups": [
+    "デジテック for YAMAGUCHI"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev104",
+   "event_name": "東北TECH道場 石巻道場 発表会（開発アプリ展示・発表会）",
+   "start_datetime": "2026-12-12",
+   "end_datetime": "未確認",
+   "prefecture": "宮城県",
+   "city": "石巻市",
+   "venue": "イトナブ本社",
+   "online": false,
+   "organizer": "一般社団法人イトナブ石巻",
+   "co_organizers": [],
+   "summary": "東北TECH道場石巻道場で開発したアプリの展示・発表会。見学無料で一般公開された。",
+   "fee": "見学無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.facebook.com/itnavishinomaki/posts/pfbid0vVZJf9Nq7WUAPFDUfJU49RfspEkVBdQ8QXmy9UyrQk2QV9qF3ApTcM1pjo1vKUAhl"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。時刻は出典で確認できず日付のみ。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev105",
+   "event_name": "おやま未来創造ハッカソン2026Vol.2",
+   "start_datetime": "2026-12-12T09:00:00+09:00",
+   "end_datetime": "2026-12-13T17:00:00+09:00",
+   "prefecture": "栃木県",
+   "city": "小山市",
+   "venue": "小山市役所本庁舎6階大会議室",
+   "online": false,
+   "organizer": "小山市",
+   "co_organizers": [],
+   "summary": "市民の力で小山の未来をデザインする2日間のハッカソン。事前講座（11/18オンライン、11/28対面）も実施された。",
+   "fee": "無料",
+   "capacity": "30名",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.city.oyama.tochigi.jp/kankou-bunka/event/page011887.html",
+    "https://www.city.oyama.tochigi.jp/shisei/online-service/page009455.html"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（主催は自治体）。Code for OYAMA賞の存在が確認できるが主催ではない。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev106",
+   "event_name": "Open Source Conference 2026 Fukuoka",
+   "start_datetime": "2026-12-12T10:00:00+09:00",
+   "end_datetime": "2026-12-12T18:00:00+09:00",
+   "prefecture": "福岡県",
+   "city": "福岡市",
+   "venue": "福岡大学 A棟 7F",
+   "online": false,
+   "organizer": "オープンソースカンファレンス実行委員会",
+   "co_organizers": [
+    "福岡大学"
+   ],
+   "summary": "オープンソースの祭典としてセミナーと展示が行われ、OpenStreetMap JapanもIoTとOSMを活用したバリアフリー情報共創をテーマに出展・登壇した。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://ospn.connpass.com/event/407897/",
+   "source_urls": [
+    "https://event.ospn.jp/osc2026-fukuoka/",
+    "https://openstreetmap.jp/events/1053/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。申込URLはOSPN Press掲載のconnpass URL。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev107",
+   "application_url": "https://webiotmakers.connpass.com/event/410382/",
+   "capacity": "45名",
+   "city": "米子市・鳥取市",
+   "co_organizers": [
+    "鳥取県"
+   ],
+   "end_datetime": "2027-01-10T17:00:00+09:00",
+   "event_name": "2026年度 Web×IoT メイカーズチャレンジ PLUS in 鳥取（講習会＆ハッカソン）",
+   "fee": "無料",
+   "notes": "新規団体候補。講習会部分は開催済み、ハッカソン部分（2027-01-09〜10）が未開催のため開催予定として収録。申込は終了。",
+   "online": false,
+   "organizer": "Web×IoT メイカーズチャレンジ PLUS 鳥取運営委員会",
+   "prefecture": "鳥取県",
+   "source_urls": [
+    "https://webiotmakers.connpass.com/event/410382/"
+   ],
+   "start_datetime": "2026-12-12T13:00:00+09:00",
+   "status": "開催予定",
+   "summary": "「Web×IoTで鳥取の課題を解決！―AI・ロボティクスも活用してみよう！」をテーマに、12月12〜13日のハンズオン講習会（米子市）を経て、2027年1月9〜10日に鳥取市でハッカソンを行う。最優秀チームは2027年3月14日の全国グランプリ決定戦（オンライン）へ進む。",
+   "venue": "日本海情報ビジネス専門学校（講習会、米子市）／鳥取大学 鳥取キャンパス（ハッカソン、鳥取市）",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev108",
+   "event_name": "SAPPOROデータアイデアソン データで考える札幌の未来 ～in 北星学園大学",
+   "start_datetime": "2026-12-12T13:00:00+09:00",
+   "end_datetime": "2026-12-13T17:30:00+09:00",
+   "prefecture": "北海道",
+   "city": "札幌市",
+   "venue": "北星学園大学 センター棟1階 国際ラウンジ（札幌市厚別区大谷地西2丁目3番1号）",
+   "online": false,
+   "organizer": "札幌市",
+   "co_organizers": [
+    "一般財団法人さっぽろ産業振興財団"
+   ],
+   "summary": "学生を対象としたデータ活用プログラム。プロスポーツ成績データや地域・事業所データを活用し、データに基づいた課題分析や新たな価値創出を考える2日間通しのプログラムである。",
+   "fee": "未確認",
+   "capacity": "30名（北星学園大学の学生）",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.okinawatimes.co.jp/articles/-/1985618"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（主催：札幌市／一般財団法人さっぽろ産業振興財団は団体リスト収録外）。各日13:00〜17:30。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev109",
+   "event_name": "【地域ハッカソン】XR×レゴ®ブロックでつくろう！みらいのまちワークショップ",
+   "start_datetime": "2026-12-12T13:00:00+09:00",
+   "end_datetime": "2026-12-12T17:00:00+09:00",
+   "prefecture": "神奈川県",
+   "city": "藤沢市",
+   "venue": "ロボテラス（アイクロス湘南3階）",
+   "online": false,
+   "organizer": "藤沢市",
+   "co_organizers": [],
+   "summary": "PLATEAUの3D都市モデル活用の一環として、小学生対象にXRとレゴブロックで未来のまちを考えるワークショップ。定員25名で無料開催された。",
+   "fee": "無料",
+   "capacity": "25名（小学生、保護者同伴可）",
+   "application_url": "https://www.mlit.go.jp/plateau-next/",
+   "source_urls": [
+    "https://www.city.fujisawa.kanagawa.jp/tosikei/machizukuri/toshi/hakkason.html",
+    "https://www.mlit.go.jp/plateau-next/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。 ／ 新規団体候補（地域主催：藤沢市は団体リスト収録外）。時刻・会場は未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev110",
+   "event_name": "eフェスNEXT（ハッカソンワークショップ・成果発表会）",
+   "start_datetime": "2026-12-12T13:30:00+09:00",
+   "end_datetime": "2027-01-11T18:00:00+09:00",
+   "prefecture": "愛知県",
+   "city": "安城市",
+   "venue": "へきしんギャラクシープラザ／三井ショッピングパーク ららぽーと安城1階 SAISONスタジアム",
+   "online": false,
+   "organizer": "安城市",
+   "co_organizers": [
+    "株式会社東芝"
+   ],
+   "summary": "安城市内の中高生約30名がデザイン思考とプロトタイピングで地域課題の解決策を形にするハッカソンワークショップ。ワークショップは12月12日・13日・19日、成果発表会は2027年1月11日に開催される。",
+   "fee": "無料",
+   "capacity": "30名",
+   "application_url": "https://www.city.anjo.aichi.jp/shisei/digital-human.html",
+   "source_urls": [
+    "https://www.city.anjo.aichi.jp/shisei/digital-human.html",
+    "https://www.global.toshiba/jp/news/digitalsolution/2026/09/news-20260902-01.html"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。2026-12-15時点で12/19ワークショップと1/11成果発表が残る。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev111",
+   "event_name": "シビックテックスクール2026「AIとつくる地域課題解決アプリ」",
+   "start_datetime": "2026-12-12T13:30:00+09:00",
+   "end_datetime": "2026-12-19T16:30:00+09:00",
+   "prefecture": "石川県",
+   "city": "金沢市",
+   "venue": "石川県地場産業振興センター（公式ページ表記は「石川県地場産業」まで）",
+   "online": false,
+   "organizer": "金沢シビックテック推進協議会",
+   "co_organizers": [
+    "Code for Kanazawa"
+   ],
+   "summary": "身近な困りごとや地域課題を題材に、生成AIとGoogle Apps Scriptで簡単なアプリづくりに挑戦する2日間講座。DAY1は12月12日、DAY2は12月19日に開催され、講師はCode for Kanazawaの雄谷峰志氏・佐々木修吾氏。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://www4.city.kanazawa.lg.jp/event/25620.html",
+   "source_urls": [
+    "https://www4.city.kanazawa.lg.jp/event/25620.html"
+   ],
+   "status": "開催予定",
+   "notes": "2026-12-15時点でDAY1済み・DAY2（12/19）開催予定。主催表記は公式サイトで要再確認。",
+   "linked_groups": [
+    "金沢シビックテック推進協議会",
+    "Code for Kanazawa"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev112",
+   "event_name": "DevFest Aizu Sake 2026 前夜祭",
+   "start_datetime": "2026-12-12T17:30:00+09:00",
+   "end_datetime": "2026-12-12T19:30:00+09:00",
+   "prefecture": "福島県",
+   "city": "会津若松市",
+   "venue": "デジタル田園酒場『かんます』（ホテル大阪屋1階）",
+   "online": false,
+   "organizer": "Google Developer Groups on Campus University of Aizu",
+   "co_organizers": [],
+   "summary": "会津の地酒文化とテクノロジーを交えた交流イベントで、本編前日の前夜祭として開催。学生枠・一般枠が設けられた。",
+   "fee": "500円（学生枠）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.meet-it.net/events/c-412287"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev113",
+   "event_name": "Mappy Hour Japan（2026年12月12日回）",
+   "start_datetime": "2026-12-12T21:00:00+09:00",
+   "end_datetime": "2026-12-13T00:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "未確認",
+   "venue": "オンライン（OpenStreetMap Japan Discord）",
+   "online": true,
+   "organizer": "OpenStreetMap Japan",
+   "co_organizers": [],
+   "summary": "毎週土曜夜のオンライン・マッピング会の直近回。本編には9人が集まり、福岡のOSCブース写真共有や各地のマッピングが進められた。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://openstreetmap.jp/node/mappy-hour-20261206/"
+   ],
+   "status": "開催済み",
+   "notes": "定期イベントの開催済み回として記録。",
+   "linked_groups": [
+    "OpenStreetMap Japan"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev114",
+   "event_name": "CoderDojo仙台若林#76",
+   "start_datetime": "2026-12-13T09:15:00+09:00",
+   "end_datetime": "2026-12-13T12:00:00+09:00",
+   "prefecture": "宮城県",
+   "city": "仙台市",
+   "venue": "若林区中央市民センター（仙台市若林区保春院前丁3番1号）",
+   "online": false,
+   "organizer": "CoderDojo仙台若林",
+   "co_organizers": [],
+   "summary": "子ども向け非営利プログラミングコミュニティの定期開催。小学3年生〜高校3年生を対象に月2回程度活動している。",
+   "fee": "無料（任意寄付あり）",
+   "capacity": "17人（connpass枠）",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://connpass.com/calendar/miyagi/",
+    "https://coderdojo-sendai-wakabayashi.connpass.com/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補。個別イベントURLは未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev115",
+   "event_name": "DevFest Aizu Sake 2026（本編）",
+   "start_datetime": "2026-12-13T10:00:00+09:00",
+   "end_datetime": "2026-12-13T17:30:00+09:00",
+   "prefecture": "福島県",
+   "city": "会津若松市",
+   "venue": "スマートシティAiCT",
+   "online": false,
+   "organizer": "Google Developer Groups on Campus University of Aizu",
+   "co_organizers": [],
+   "summary": "会津大学の学生開発者コミュニティ主催のDevFest本編として12月13日に予定されていた。connpassカレンダーでは「【中止】DevFest Aizu Sake 2026」と表示されている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://connpass.com/calendar/",
+    "https://www.meet-it.net/events/c-412287"
+   ],
+   "status": "中止",
+   "notes": "新規団体候補。開始時刻は前夜祭ページで10:00、connpassカレンダーで9:30と食い違いあり。中止理由は未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev116",
+   "event_name": "AIに「読める」データのつくり方 ― 自治体職員のためのAI-Readyデータ入門",
+   "start_datetime": "2026-12-14T20:00:00+09:00",
+   "end_datetime": "2026-12-14T21:30:00+09:00",
+   "prefecture": "未確認",
+   "city": "未確認",
+   "venue": "オンライン（Google Meet）",
+   "online": true,
+   "organizer": "データつなぐラボ",
+   "co_organizers": [],
+   "summary": "自治体職員向けに、AIが正しく読めるAI-Readyなデータづくりを学ぶオンライン勉強会。公共施設管理データを例にIDでつなぐ・言葉の意味をそろえる基本を扱う。",
+   "fee": "無料",
+   "capacity": "30人（公務員・元公務員枠）",
+   "application_url": "https://data-tsunagu-lab.connpass.com/event/413222/",
+   "source_urls": [
+    "https://data-tsunagu-lab.connpass.com/event/413222/"
+   ],
+   "status": "開催済み",
+   "notes": "新規団体候補（主催：データつなぐラボは団体リスト収録外）。connpassで検索・確認。対象は現役・元地方公務員。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev117",
+   "event_name": "TechGALA Japan 2026: BEYOND",
+   "start_datetime": "2026-12-15T00:00:00+09:00",
+   "end_datetime": "2026-12-17T23:59:00+09:00",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "venue": "栄地区（中日ビル、ナディアパーク等）／鶴舞地区（STATION Ai）",
+   "online": "未確認",
+   "organizer": "Central Japan Startup Ecosystem Consortium",
+   "co_organizers": [],
+   "summary": "愛知・名古屋・浜松地域のスタートアップ・エコシステム形成を目指すテクノロジーの祭典。2026年12月15日から17日に名古屋市栄・鶴舞地区で開催される。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "http://www.excite.co.jp/news/article/Prtimes_2026-12-02-101134-62/",
+   "source_urls": [
+    "http://www.excite.co.jp/news/article/Prtimes_2026-12-02-101134-62/",
+    "http://www.excite.co.jp/news/article/prtimes_2026-12-08-111622-28/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。時刻は未確認のため日付のみ確認。シビックテック専門ではないが地域テクノロジー関連として収録。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev118",
+   "event_name": "あいちモビリティDXコンソーシアム「ピッチイベント」",
+   "start_datetime": "2026-12-15T14:00:00+09:00",
+   "end_datetime": "2026-12-15T15:30:00+09:00",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "venue": "愛知県産業労働センター（ウインクあいち）13階1301会議室",
+   "online": false,
+   "organizer": "あいちモビリティDXコンソーシアム",
+   "co_organizers": [],
+   "summary": "会員による自動運転・AI・データ利活用等の事業・技術・サービス紹介とテーマ別交流会。モビリティDXに関する取組事例を知るピッチイベント。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://www.pref.aichi.jp/site/mobilitydx/pitch2026-2.html",
+   "source_urls": [
+    "https://www.pref.aichi.jp/site/mobilitydx/pitch2026-2.html"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。申込期限12/11。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev119",
+   "event_name": "SHIGAみらいトーク～わたしたちの暮らしとまちと交通の未来を考える～12月分",
+   "start_datetime": "2026-12-15T18:30:00+09:00",
+   "end_datetime": "2026-12-15T20:45:00+09:00",
+   "prefecture": "滋賀県",
+   "city": "栗東市",
+   "venue": "栗東市危機管理センター3階大研修室",
+   "online": false,
+   "organizer": "滋賀県",
+   "co_organizers": [],
+   "summary": "滋賀県が県内各地で開く、暮らし・まち・交通の未来を住民と考える対話型イベントの栗東市回。申込期間は2026年11月11日〜12月6日で基準日時点では受付終了。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.pref.shiga.lg.jp/ra00/press-release/34930.html"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補（滋賀県）。1月以降の回は調整中で具体的日時は未確認のため収録していない。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev120",
+   "event_name": "Community Link Party in Kitakyushu 2026",
+   "start_datetime": "2026-12-15T19:00:00+09:00",
+   "end_datetime": "2026-12-15T21:00:00+09:00",
+   "prefecture": "福岡県",
+   "city": "北九州市",
+   "venue": "地域未来共創ラボ 北九州 1F",
+   "online": false,
+   "organizer": "Community Link Party in Kitakyushu 2026実行委員会（主催者名未確認）",
+   "co_organizers": [
+    "Code for Kitakyushu"
+   ],
+   "summary": "北九州の12コミュニティが集まる交流会で、Code for Kitakyushuも参加コミュニティに含まれる。ビンゴやコミュニティ紹介を通じて普段出会わない人と話す2時間のイベント。",
+   "fee": "1,000円（当日払い）",
+   "capacity": "未確認",
+   "application_url": "https://peatix.com/event/5262358",
+   "source_urls": [
+    "https://zenn.dev/5alt_nacl/articles/kitakyushu-hardware-meetup-2026-2027?locale=en",
+    "https://note.com/shiftgood/n/ncdc4b343ca29?hl=en"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。申込は12/14 23:59までと案内。Code for Kitakyushuは参加コミュニティ（共催ではない可能性）。",
+   "linked_groups": [
+    "Code for Kitakyushu"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev121",
+   "event_name": "NPO法人 Code for IKEDA 第41回定例会",
+   "start_datetime": "2026-12-15T19:00:00+09:00",
+   "end_datetime": "2026-12-15T21:30:00+09:00",
+   "prefecture": "大阪府",
+   "city": "池田市",
+   "venue": "いっぽ",
+   "online": false,
+   "organizer": "NPO法人 Code for IKEDA",
+   "co_organizers": [],
+   "summary": "Code for IKEDAの月例定例会。今回は法的視点からのプロジェクト推進をテーマに、法務とデザインの観点から池田のまちづくりを考える内容で、Mizuki Yoshie氏が登壇する。",
+   "fee": "500円（会員無料）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.instagram.com/p/DgpgiSAE8Ra/"
+   ],
+   "status": "開催予定",
+   "notes": "申込はGoogleフォーム（QRコード案内）で、URLは未確認。",
+   "linked_groups": [
+    "NPO法人 Code for IKEDA"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev122",
+   "event_name": "GUNMA AI MEETUP #03 大忘年会",
+   "start_datetime": "2026-12-16T19:00:00+09:00",
+   "end_datetime": "2026-12-16T20:30:00+09:00",
+   "prefecture": "群馬県",
+   "city": "前橋市",
+   "venue": "NETSUGEN（群馬県庁32階）",
+   "online": false,
+   "organizer": "株式会社デジタルスイッチ",
+   "co_organizers": [],
+   "summary": "AI好き100人が集まることを掲げる群馬のAIミートアップ年末回。経営者・エンジニア・学生を対象とする。",
+   "fee": "一般2,000円、学生1,000円",
+   "capacity": "100名",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.threads.com/@djumeo/post/DgrqpVLO3mk",
+    "https://www.instagram.com/p/Dg4aLDVE49H/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。シビックテック専業ではないが地域テックコミュニティとして収録。申込締切2026-12-14。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev123",
+   "event_name": "XRミーティング 2026/12/16 #Xグラス #XRMTG",
+   "start_datetime": "2026-12-16T20:00:00+09:00",
+   "end_datetime": "2026-12-16T21:30:00+09:00",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "UMESHIBA-BASE by UR（大阪市北区芝田2丁目5-1）",
+   "online": true,
+   "organizer": "大阪駆動開発",
+   "co_organizers": [
+    "UR都市機構",
+    "株式会社トーハク"
+   ],
+   "summary": "大阪駆動開発が毎月開くXR／スマートグラスの情報共有ミーティング。LTや自作アプリ紹介を行い、現地とオンラインのハイブリッドで開催される。",
+   "fee": "無料",
+   "capacity": "現地聴講10人・現地登壇1人・オンライン登壇2人（オンライン聴講は上限表示なし）",
+   "application_url": "https://osaka-driven-dev.connpass.com/event/414600/",
+   "source_urls": [
+    "https://osaka-driven-dev.connpass.com/event/414600/"
+   ],
+   "status": "開催予定",
+   "notes": "ハイブリッド開催。",
+   "linked_groups": [
+    "大阪駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev124",
+   "event_name": "TECH EXPERIENCE DAY 26-27（第3回）",
+   "start_datetime": "2026-12-17T10:30:00+09:00",
+   "end_datetime": "2026-12-19T15:30:00+09:00",
+   "prefecture": "石川県",
+   "city": "野々市市",
+   "venue": "金沢工業大学 扇が丘キャンパス 12号館2階 地方創生研究所サテライトラボ",
+   "online": false,
+   "organizer": "金沢工業大学",
+   "co_organizers": [
+    "GENESIS株式会社",
+    "株式会社ポタジェ",
+    "東京電機大学"
+   ],
+   "summary": "ロボティクス、AI、VR、立体音響など人を支える未来技術を体験できる参加型イベント。第3回は12月17日から19日、第4回は2027年1月21日から23日に予定されている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://www.mapion.co.jp/news/release/dgpr147667-all/",
+   "source_urls": [
+    "https://www.mapion.co.jp/news/release/dgpr147667-all/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。金沢工業大学は収録団体Data Dreamers（金沢工業大学）の母体だが主催は大学。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev125",
+   "event_name": "地域AXセミナー ～鹿児島の仕事に、AIをどう生かす?～",
+   "start_datetime": "2026-12-17T13:00:00+09:00",
+   "end_datetime": "2026-12-17T16:00:00+09:00",
+   "prefecture": "鹿児島県",
+   "city": "鹿児島市",
+   "venue": "鹿児島県庁18階 かごゆいテラス",
+   "online": false,
+   "organizer": "株式会社アルファドライブ",
+   "co_organizers": [
+    "鹿児島県 商工労働水産部 産業立地課 新産業創出室"
+   ],
+   "summary": "スタートアップ×かごしま企業共創プロジェクト「KAGORISE」の一環。AIによる業務効率化や新規事業創出を、スタートアップ・企業・行政が同じ目線で考えるセミナー。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.jiji.com/jc/article?k=000000426.000033909&g=prt"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev126",
+   "event_name": "もくもく会＆第50回Code for SUITA定例会",
+   "start_datetime": "2026-12-17T18:00:00+09:00",
+   "end_datetime": "2026-12-17T21:00:00+09:00",
+   "prefecture": "大阪府",
+   "city": "吹田市",
+   "venue": "ラコルタ（吹田市津雲台1-2-1 千里ニュータウンプラザ6階）",
+   "online": false,
+   "organizer": "Code for SUITA",
+   "co_organizers": [],
+   "summary": "前半18:00〜19:30は各自の作業を持ち寄るもくもく会、後半19:30〜21:00は定例会。シビックテックやオープンデータ等について意見交換する。申込不要・出入自由。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://c4suita.connpass.com/event/413830/",
+   "source_urls": [
+    "https://c4suita.connpass.com/event/413830/",
+    "https://c4suita.connpass.com/"
+   ],
+   "status": "開催予定",
+   "notes": "",
+   "linked_groups": [
+    "Code for SUITA"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev127",
+   "event_name": "12月の「ちいさなデジタル相談室」",
+   "start_datetime": "2026-12-17T18:30:00+09:00",
+   "end_datetime": "2026-12-17T20:00:00+09:00",
+   "prefecture": "埼玉県",
+   "city": "さいたま市",
+   "venue": "浦和パルコ9階",
+   "online": false,
+   "organizer": "シビックテックさいたま",
+   "co_organizers": [],
+   "summary": "ITで何かやってみたい、作ってみたい、困っている人が予約なしで相談できる月1回の相談室。太田・桑原両氏が対応する。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.civictechsaitama.com/",
+    "https://www.facebook.com/kazuho.ohta/posts/pfbid02vzVrW6m9NpR1GC9h1kS7Rde4RHrSFU68LXmYmCt7J2k9LbGc6TSAt4eQPApufbDSl",
+    "https://www.threads.com/@otkzh/post/DgjQLBZFenb"
+   ],
+   "status": "開催予定",
+   "notes": "申込不要。公式サイト2026-12-05掲載、開催日2026-12-17。",
+   "linked_groups": [
+    "シビックテックさいたま"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev128",
+   "event_name": "OSM/Wikimedia Meetup #09",
+   "start_datetime": "2026-12-17T19:00:00+09:00",
+   "end_datetime": "2026-12-17T21:00:00+09:00",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "みんなの図書館さいくる（大阪市淀川区十三東5丁目2-34）",
+   "online": false,
+   "organizer": "諸国・浪漫",
+   "co_organizers": [],
+   "summary": "OpenStreetMap、Wikimedia Commons、Wikipediaの初心者向け紹介と交流のミートアップ。諸国・浪漫が月例で開いている。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://countries-romantic.connpass.com/event/415116/",
+   "source_urls": [
+    "https://countries-romantic.connpass.com/event/415116/",
+    "https://countries-romantic.connpass.com/"
+   ],
+   "status": "開催予定",
+   "notes": "オンライン枠は確認できなかった。",
+   "linked_groups": [
+    "諸国・浪漫"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev129",
+   "event_name": "カマコン2026年12月定例会 & 懇親会（現会員/元会員/プレゼンター限定）",
+   "start_datetime": "2026-12-17T19:00:00+09:00",
+   "end_datetime": "2026-12-17T22:50:00+09:00",
+   "prefecture": "神奈川県",
+   "city": "鎌倉市",
+   "venue": "KOTOWA 鎌倉 鶴ヶ岡会館",
+   "online": false,
+   "organizer": "カマコン",
+   "co_organizers": [],
+   "summary": "カマコンの12月定例会と懇親会。2027年1月から3月の定例会を振り返りと未来創造の場にするため、アイデアを出し合う。参加は現会員・元会員・プレゼンター経験者限定。",
+   "fee": "3,000円",
+   "capacity": "未確認",
+   "application_url": "https://peatix.com/us/event/5286596",
+   "source_urls": [
+    "https://peatix.com/us/event/5286596"
+   ],
+   "status": "開催予定",
+   "notes": "Peatix掲載。懇親会申込締切は11/30と記載。",
+   "linked_groups": [
+    "カマコン"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev130",
+   "event_name": "【ライトニングトーク】LINKS:POWER of DATA x DATA 2026",
+   "start_datetime": "2026-12-18T19:00:00+09:00",
+   "end_datetime": "2026-12-18T20:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "未確認",
+   "venue": "オンライン（Zoom）",
+   "online": true,
+   "organizer": "国土交通省",
+   "co_organizers": [],
+   "summary": "国土交通分野のオープンデータ活用イベント「LINKS:POWER of DATA x DATA 2026」第5弾のライトニングトーク。アイデアソン・ハッカソン等で生まれたアイデアやプロトタイプ、活用事例を短い発表で紹介する。",
+   "fee": "無料",
+   "capacity": "300人（connpass募集枠）",
+   "application_url": "https://connpass.com/event/413599/",
+   "source_urls": [
+    "https://connpass.com/event/413599/",
+    "https://b2b-ch.infomart.co.jp/news/detail.page?IMNEWS4=7093308",
+    "https://www.mlit.go.jp/links/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補（主催：国土交通省は団体リスト収録外）。運営はPlug and Play Japan株式会社。connpassで検索・確認。 ／ 新規団体候補（主催は国土交通省、運営Plug and Play Japan）。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev131",
+   "application_url": "未確認",
+   "capacity": "未確認",
+   "city": "高知市",
+   "co_organizers": [],
+   "end_datetime": "未確認",
+   "event_name": "こじゃんとえいグランプリ2026 最終審査（決勝大会）",
+   "fee": "未確認",
+   "notes": "新規団体候補。一般観覧の可否・時刻は未確認のため日付のみ。",
+   "online": "未確認",
+   "organizer": "テレビ高知",
+   "prefecture": "高知県",
+   "source_urls": [
+    "https://newsdig.tbs.co.jp/articles/-/3146504",
+    "https://article.auone.jp/9522aff6-0991-4032-8fa4-a54f731dfcf1"
+   ],
+   "start_datetime": "2026-12-19",
+   "status": "開催予定",
+   "summary": "高校生が地域課題の解決に挑むアイデアコンテストの決勝大会で、県内4校が出場する。防災ボトルや防災缶詰、冷凍食品の新たな選択肢、ウチワサボテンの資源活用など地域に根ざした提案が競われる。",
+   "venue": "テレビ高知",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev132",
+   "application_url": "https://gdgchugoku.connpass.com/event/412887/",
+   "capacity": "20名",
+   "city": "岡山市",
+   "co_organizers": [],
+   "end_datetime": "未確認",
+   "event_name": "第31回勉強会＠岡山（Antigravityハッカソン）",
+   "fee": "未確認",
+   "notes": "新規団体候補。終了時刻・参加費は未確認。",
+   "online": false,
+   "organizer": "GDG中国",
+   "prefecture": "岡山県",
+   "source_urls": [
+    "https://bsky.app/profile/yokoyama.bsky.social/post/3n3yzwyt3n22r",
+    "https://connpass.com/calendar/"
+   ],
+   "start_datetime": "2026-12-19T09:00:00+09:00",
+   "status": "開催予定",
+   "summary": "GDG中国の岡山勉強会第31回として、DevFest Okayama 2026のフィードバックを兼ねたAntigravityのハッカソンを行う。Google技術コミュニティの地域勉強会である。",
+   "venue": "岡山市北区南方2丁目13-1（施設名未確認）",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev133",
+   "event_name": "FUSE 44 - ゲーム開発イベント（Game Jam / ハッカソン）",
+   "start_datetime": "2026-12-19T09:30:00+09:00",
+   "end_datetime": "2026-12-19T18:30:00+09:00",
+   "prefecture": "福島県",
+   "city": "郡山市",
+   "venue": "WiZ 国際情報工科自動車大学校 201-203教室",
+   "online": true,
+   "organizer": "IGDA東北",
+   "co_organizers": [],
+   "summary": "発表されたテーマをもとに約6時間でゲームを開発するGame Jam。Discordを使いリモート参加者とも情報共有しながら開発・発表を行う。",
+   "fee": "開発参加無料（懇親会は有料）",
+   "capacity": "未確認",
+   "application_url": "https://peatix.com/us/event/5291096",
+   "source_urls": [
+    "https://peatix.com/us/event/5291096"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。主催は前回FUSE43の主催表記と連絡先ドメインからの確認で、FUSE44ページの主催欄は画像のため未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev134",
+   "event_name": "#ヒーローズリーグ 2026 授賞式&記念撮影会",
+   "start_datetime": "2026-12-19T10:00:00+09:00",
+   "end_datetime": "2026-12-19T19:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "未確認",
+   "venue": "オンライン",
+   "online": true,
+   "organizer": "一般社団法人MA",
+   "co_organizers": [],
+   "summary": "開発コンテスト「ヒーローズ・リーグ2026」のオンライン授賞式。受賞者と授与者の交流会として誰でも参加できる形式で開催される。CIVICTECH賞やOpenStreetMap賞など関連賞の受賞者も含まれる。",
+   "fee": "未確認",
+   "capacity": "220人（connpass表示枠）",
+   "application_url": "https://mashupawards.connpass.com/event/401938/",
+   "source_urls": [
+    "https://mashupawards.connpass.com/event/401938/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。connpass掲載、定員表示220人枠あり。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev135",
+   "event_name": "ちばめぐりサミット2026",
+   "start_datetime": "2026-12-19T10:00:00+09:00",
+   "end_datetime": "2026-12-19T18:00:00+09:00",
+   "prefecture": "千葉県",
+   "city": "習志野市",
+   "venue": "千葉工業大学 新習志野キャンパス（習志野市芝園2-1-1）",
+   "online": false,
+   "organizer": "SOCIAL STARTUP STUDIO CHIBA実行委員会",
+   "co_organizers": [
+    "千葉工業大学 課題探究セミナー合同発表会実行委員会"
+   ],
+   "summary": "社会課題解決に取り組む学生と社会人が集うソーシャルアクションの祭典。Civic Tech Zen Chiba理事の土屋俊博氏が登壇者として掲載されている。",
+   "fee": "無料（要事前来場予約）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.asahi.com/and/pressrelease/17053540",
+    "https://www.facebook.com/tutti666/posts/pfbid02BRobnuvVnbnC3W9CcqasXZ34ghsUzZkXLiqdo9Nbprr945e4mPaET9YPYJny8Anql"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。収録団体Civic Tech Zen Chibaは主催ではなく登壇関係。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev136",
+   "event_name": "THE HERO SUMMIT 2026（ヒロサミ）",
+   "start_datetime": "2026-12-19T10:30:00+09:00",
+   "end_datetime": "2026-12-20T17:00:00+09:00",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "venue": "STATION Ai",
+   "online": false,
+   "organizer": "THE HERO SUMMIT 2026実行委員会",
+   "co_organizers": [],
+   "summary": "「社会課題解決×エンターテインメント」をテーマに、子どもたちが科学やゲーム、テクノロジーに触れる体験型サミット。TechGALA Japan 2026のサイドイベントとして12月19日・20日に開催される。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://sakae.keizai.biz/release/699498/",
+   "source_urls": [
+    "https://sakae.keizai.biz/release/699498/",
+    "http://www.excite.co.jp/news/article/prtimes_2026-12-08-94539-421/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev137",
+   "event_name": "Social Hack Day #79",
+   "start_datetime": "2026-12-19T11:00:00+09:00",
+   "end_datetime": "2026-12-19T18:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "中野区",
+   "venue": "東京会場（都内で調整中と記載）＋オンライン（Zoom）",
+   "online": true,
+   "organizer": "Code for Japan",
+   "co_organizers": [],
+   "summary": "実現したいアイデアや進行中のプロジェクトを持ち込み、仲間を募って手を動かしながらサービスを作る継続型1dayハッカソン。12月は年内最後の実施で、終了後に忘年会を予定している。",
+   "fee": "110円（General Admission）",
+   "capacity": "未確認",
+   "application_url": "https://luma.com/SHD79?utm_source=foundercal&utm_medium=referral&utm_campaign=tokyo",
+   "source_urls": [
+    "https://luma.com/SHD79?utm_source=foundercal&utm_medium=referral&utm_campaign=tokyo"
+   ],
+   "status": "開催予定",
+   "notes": "ハイブリッド開催。初参加者向けガイドは10:45開始。",
+   "linked_groups": [
+    "Code for Japan"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev138",
+   "event_name": "【OTTOP主催】空想路線図（を作る！）Vol.2 おかわり編",
+   "start_datetime": "2026-12-19T11:00:00+09:00",
+   "end_datetime": "2026-12-20T17:00:00+09:00",
+   "prefecture": "沖縄県",
+   "city": "那覇市",
+   "venue": "沖縄県立図書館 4階ビジネスルーム",
+   "online": false,
+   "organizer": "特定非営利活動法人OTTOP",
+   "co_organizers": [],
+   "summary": "沖縄の交通オープンデータ等を使い、空想の路線図を作る2日間のワークショップ。各日11:00〜17:00で開催される。",
+   "fee": "無料（事前登録制）",
+   "capacity": "20名",
+   "application_url": "https://ottop.connpass.com/event/412960/",
+   "source_urls": [
+    "https://ottop.connpass.com/event/412960/",
+    "https://ottop.connpass.com/"
+   ],
+   "status": "開催予定",
+   "notes": "",
+   "linked_groups": [
+    "特定非営利活動法人OTTOP"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev139",
+   "event_name": "XR、スマートグラス体験会 in うめしばクロス ～クリスマスマーケット～",
+   "start_datetime": "2026-12-19T12:00:00+09:00",
+   "end_datetime": "2026-12-20T20:00:00+09:00",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "UMESHIBA BASE by UR（大阪市北区芝田2丁目5-1）",
+   "online": false,
+   "organizer": "大阪駆動開発",
+   "co_organizers": [],
+   "summary": "うめしばクロスのクリスマスマーケットに合わせたXR／スマートグラス実機とコンテンツの体験会。12月19日は12:00〜21:00、20日は12:00〜20:00で、20日にはXグラスハッカソン最優秀作品の体験も予定される。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://osaka-driven-dev.connpass.com/event/415873/",
+   "source_urls": [
+    "https://osaka-driven-dev.connpass.com/event/415873/"
+   ],
+   "status": "開催予定",
+   "notes": "",
+   "linked_groups": [
+    "大阪駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev140",
+   "event_name": "ことならテックカンファレンス2026",
+   "start_datetime": "2026-12-19T13:00:00+09:00",
+   "end_datetime": "2026-12-19T20:00:00+09:00",
+   "prefecture": "奈良県",
+   "city": "奈良市",
+   "venue": "BONCHI 1F・4F（奈良市橋本町3-1）",
+   "online": false,
+   "organizer": "ことならテックプロジェクト実行委員会",
+   "co_organizers": [
+    "カラビナテクノロジー株式会社",
+    "奈良市"
+   ],
+   "summary": "奈良の学生主体ITコミュニティ「ことならテックプロジェクト」の年次カンファレンス。本編13:00〜18:30に基調講演、学生・社会人セッション、ブース展示、ハッカソン成果発表等を行い、18:30〜20:00に懇親会を開く。",
+   "fee": "無料（本編・懇親会とも）",
+   "capacity": "未確認",
+   "application_url": "https://kotonara.connpass.com/event/408629/",
+   "source_urls": [
+    "https://peatix.com/us/event/5312979",
+    "https://kotonara.tech/conference-2026/",
+    "https://prtimes.jp/main/html/rd/p/000000138.000029198.html",
+    "https://micetimes.jp/nara-tech-2026/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。PeatixのHost表記は「ことならテックプロジェクト」。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev141",
+   "event_name": "フクオカ・ブロックチェーン・アライアンス2026（FBA2026）",
+   "start_datetime": "2026-12-19T14:00:00+09:00",
+   "end_datetime": "2026-12-19T19:00:00+09:00",
+   "prefecture": "福岡県",
+   "city": "飯塚市",
+   "venue": "福岡県立飯塚研究開発センター e-ZUKA TECH GUILD／BA（Blockchain Awakening）",
+   "online": true,
+   "organizer": "フクオカ・ブロックチェーン・アライアンス（主催者詳細未確認）",
+   "co_organizers": [],
+   "summary": "企業・大学・行政・学生が集い、ブロックチェーンの社会実装に向けた取り組みやアイデアを共有するイベント。第1部は会場とオンラインのハイブリッド開催。",
+   "fee": "第1部無料／第2部6,000円",
+   "capacity": "未確認",
+   "application_url": "https://b00f6a80d80c2f43a000793df5.doorkeeper.jp/events/200202",
+   "source_urls": [
+    "https://www.nishinippon.co.jp/item/1566654/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev142",
+   "event_name": "Mappy Hour Japan（毎週土曜オンライン）",
+   "start_datetime": "2026-12-19T21:00:00+09:00",
+   "end_datetime": "2026-12-20T00:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "未確認",
+   "venue": "オンライン（OpenStreetMap Japan Discord）",
+   "online": true,
+   "organizer": "OpenStreetMap Japan",
+   "co_organizers": [],
+   "summary": "毎週土曜夜にOpenStreetMap JapanのDiscordで開かれるオンライン・マッピング会。参加者がそれぞれ対象を決めて地図を描き、成果や相談を投稿しながら進める。直近回は2026年12月12日に開催され、次回は土曜21時からと案内されている。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://openstreetmap.jp/node/mappy-hour-20261206/",
+    "https://openstreetmap.jp/notices/"
+   ],
+   "status": "開催予定",
+   "notes": "定期イベント。次回日時は毎週土曜21:00-24:00という定期案内から算出。",
+   "linked_groups": [
+    "OpenStreetMap Japan"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev143",
+   "event_name": "SAPPOROデータアイデアソン：データで考える札幌の未来 in 北海道情報大学",
+   "start_datetime": "2026-12-20T10:00:00+09:00",
+   "end_datetime": "2026-12-20T17:30:00+09:00",
+   "prefecture": "北海道",
+   "city": "江別市",
+   "venue": "北海道情報大学204教室",
+   "online": false,
+   "organizer": "札幌市",
+   "co_organizers": [
+    "一般財団法人さっぽろ産業振興財団",
+    "北海道情報大学アントレプレナーシップセンター"
+   ],
+   "summary": "企業が保有する実データ（iタウンページデータベース、プロ野球・Jリーグ・Bリーグの試合データ）を手がかりに、学生がチームで札幌・北海道の未来につながるアイデアを練るアイデアソン。対象は北海道情報大学と北海道情報専門学校の学生。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.okinawatimes.co.jp/articles/-/1981279"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。運営は株式会社NTT DXパートナー。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev144",
+   "event_name": "城下町ミーツテクノロジー（AI時代のテックの使い方を考える・UDC奈良共催）",
+   "start_datetime": "2026-12-20T14:00:00+09:00",
+   "end_datetime": "2026-12-20T17:30:00+09:00",
+   "prefecture": "奈良県",
+   "city": "大和郡山市",
+   "venue": "大和郡山市役所 交流棟 みりお～の（大和郡山市北郡山町215-3）",
+   "online": false,
+   "organizer": "こおりやまテックアワード",
+   "co_organizers": [
+    "CODE for YAMATOKORIYAMA",
+    "アーバンデータチャレンジ奈良ブロック",
+    "アーバンデータチャレンジ実行委員会"
+   ],
+   "summary": "大和郡山城下町の歴史・まちづくりと、岐阜のシビックテック事例、AI活用アプリ開発の紹介とミニハッカソン、LTを行うUDC2026奈良関連イベント。13:30受付、18:30までネットワーキング可。協力は奈良県建築士会郡山支部。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://udc2026-nara3.peatix.com/us/event/5311645",
+   "source_urls": [
+    "https://udc2026-nara3.peatix.com/us/event/5311645",
+    "https://udc2026-nara3.peatix.com/us/group/7128337",
+    "https://www.instagram.com/p/Dg1pA9LhC4E/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補（こおりやまテックアワード）。ページ表記「Code for Yamatokoriyama」「アーバンデータチャレンジ奈良」は団体リスト表記に合わせた。 ／ 主催表記は情報源によりKORIYAMA TECH AWARD、共催CODE for YAMATOKORIYAMA／UDC奈良。Peatix掲載団体に合わせorganizerはリスト名「アーバンデータチャレンジ奈良ブロック」とした。KORIYAMA TECH AWARDは新規団体候補。",
+   "linked_groups": [
+    "CODE for YAMATOKORIYAMA",
+    "アーバンデータチャレンジ奈良ブロック"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev145",
+   "event_name": "【増枠】TechGYOZA Meetup 2026.12",
+   "start_datetime": "2026-12-20T15:30:00+09:00",
+   "end_datetime": "2026-12-20T16:45:00+09:00",
+   "prefecture": "栃木県",
+   "city": "小山市",
+   "venue": "小山市まちなか交流センター「おやま〜る」（栃木県小山市城山町3丁目7-5）",
+   "online": false,
+   "organizer": "Code for OYAMA",
+   "co_organizers": [],
+   "summary": "栃木を舞台に全国のエンジニアやクリエイターが技術やアイデアを持ち寄る交流イベントTechGYOZAのMeetup。主催としてCode for OYAMAが明記されている。",
+   "fee": "無料、もしくは会場払い（枠により異なる）",
+   "capacity": "16人（一般6・10分登壇3・5分LT4・運営3の募集枠合計）",
+   "application_url": "https://techgyoza.connpass.com/event/414628/",
+   "source_urls": [
+    "https://techgyoza.connpass.com/event/414628/"
+   ],
+   "status": "開催予定",
+   "notes": "connpassで検索・確認。懇親会は同日17:15から別枠で告知。",
+   "linked_groups": [
+    "Code for OYAMA"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev146",
+   "event_name": "あおもり産学官金共創フォーラム 2026",
+   "start_datetime": "2026-12-21T13:30:00+09:00",
+   "end_datetime": "2026-12-21T17:00:00+09:00",
+   "prefecture": "青森県",
+   "city": "青森市",
+   "venue": "東奥日報新町ビルNew'sホール",
+   "online": false,
+   "organizer": "イノベーション・ネットワークあおもり",
+   "co_organizers": [],
+   "summary": "「AI・ロボティクスによる産業構造転換への挑戦」をテーマに、若手起業チャレンジプログラムのピッチやトークセッションを行う産学官金フォーラム。県内企業や支援機関、自治体職員などが対象。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://www.pref.aomori.lg.jp/soshiki/sangyo/innovation/R8_sangakukankin_forum.html",
+   "source_urls": [
+    "https://www.pref.aomori.lg.jp/soshiki/sangyo/innovation/R8_sangakukankin_forum.html"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。申込期限は12月18日17時。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev147",
+   "event_name": "京都府海洋データ活用プラットフォーム キックオフイベント",
+   "start_datetime": "2026-12-22T13:30:00+09:00",
+   "end_datetime": "2026-12-22T16:30:00+09:00",
+   "prefecture": "京都府",
+   "city": "宮津市",
+   "venue": "みやづ歴史の館（宮津市鶴賀2164）",
+   "online": false,
+   "organizer": "京都府",
+   "co_organizers": [],
+   "summary": "海洋データ利活用による産学公民連携プラットフォーム設立のキックオフ。基調講演、パネルディスカッション、交流会を行う。13:00開場、申込期間は2026年11月27日12:00〜12月15日17:00。",
+   "fee": "無料",
+   "capacity": "先着100人",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.pref.kyoto.jp/suisan/kaiyoudata/index.html"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補（京都府）。オンライン配信は確認できなかった。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev148",
+   "event_name": "共創CONNECT #3 デジタル・AI×まちづくり",
+   "start_datetime": "2026-12-22T14:00:00+09:00",
+   "end_datetime": "2026-12-22T17:30:00+09:00",
+   "prefecture": "栃木県",
+   "city": "宇都宮市",
+   "venue": "栃木県総合文化センター 第4会議室（宇都宮市本町1-8）",
+   "online": false,
+   "organizer": "宇都宮市",
+   "co_organizers": [],
+   "summary": "デジタル・AIとまちづくりをテーマに基調講演、活用事例紹介、セッション、交流会を行う共創イベント。宇都宮市の共創CONNECTシリーズ第3回。",
+   "fee": "無料",
+   "capacity": "30名",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://note.com/co_utsunomiya/n/n87079e0f25a8",
+    "https://www.city.utsunomiya.lg.jp/shisei/machi/1034531/1048925.html",
+    "https://www.facebook.com/tochigiysn/posts/pfbid022zSZHKKy5MTyp2GSy5HBevgdjgH7AGe9rqwxaHTFrBoQkFuCseDuBfLRSdG6Sk2dl"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補（主催は自治体）。申込URLは出典内で未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev149",
+   "event_name": "GIS Day in Hokkaido 2026 ～北海道におけるGISコミュニティの発展と今後の展望～",
+   "start_datetime": "2026-12-23T13:30:00+09:00",
+   "end_datetime": "2026-12-23T16:30:00+09:00",
+   "prefecture": "北海道",
+   "city": "札幌市",
+   "venue": "設計会館8階会議室A／オンライン（Zoom）",
+   "online": true,
+   "organizer": "特定非営利活動法人Digital北海道研究会",
+   "co_organizers": [
+    "酪農学園大学農業環境情報サービスセンター",
+    "一般社団法人北海道産学官研究フォーラム",
+    "産学官CIM・GIS研究会"
+   ],
+   "summary": "GISの普及・啓発と地域GISコミュニティの創出・拡大を目的としたハイブリッドイベント。基調講演や話題提供、次世代への継承と地域実装を見据えたパネルディスカッションを行う。",
+   "fee": "無料（事前申込制、交流会は希望者のみ約4,000円）",
+   "capacity": "未確認",
+   "application_url": "https://forms.cloud.microsoft/r/ztwNjzTha7",
+   "source_urls": [
+    "https://www.atpress.ne.jp/news/8984583",
+    "https://www.esrij.com/events/details/212579/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev150",
+   "event_name": "SHIZUOKA PHYSICAL AI DAY！",
+   "start_datetime": "2026-12-23T15:30:00+09:00",
+   "end_datetime": "2026-12-23T20:30:00+09:00",
+   "prefecture": "静岡県",
+   "city": "静岡市",
+   "venue": "グランシップ",
+   "online": "未確認",
+   "organizer": "静岡県",
+   "co_organizers": [
+    "TECH BEAT Shizuoka実行委員会"
+   ],
+   "summary": "静岡県におけるフィジカルAI関連産業の創出をテーマにしたイベント。第1部SEEEAs Shizuoka Forumと第2部TECH BEAT Shizuoka 2026 AFTER BURNERで構成される。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "http://www2.pref.shizuoka.jp/all/kisha.nsf/c3db48f94231df2e4925714700049a4e/b325abd37e02167949258ebc001ec140?OpenDocument",
+   "source_urls": [
+    "http://www2.pref.shizuoka.jp/all/kisha.nsf/c3db48f94231df2e4925714700049a4e/b325abd37e02167949258ebc001ec140?OpenDocument"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev151",
+   "event_name": "四日市まちづくりカフェ「市制施行130周年記念事業について」",
+   "start_datetime": "2026-12-23T19:00:00+09:00",
+   "end_datetime": "2026-12-23T21:00:00+09:00",
+   "prefecture": "三重県",
+   "city": "四日市市",
+   "venue": "すわ公園交流館",
+   "online": true,
+   "organizer": "すわ公園交流館",
+   "co_organizers": [
+    "四日市とんてき協会"
+   ],
+   "summary": "四日市のまちを知り考える勉強交流会議の第69回。テーマは市制施行130周年記念事業で、オンライン参加は事前申込が必要とされる。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://ekitan.com/event/evid-bdaafa4753a447f2f40ec4fb40e701de",
+   "source_urls": [
+    "https://ekitan.com/event/evid-bdaafa4753a447f2f40ec4fb40e701de",
+    "https://piro-to.com/e/cc02f11d-42f7-4614-a8f6-e986130c905d"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev152",
+   "event_name": "LEAP DAY 2026",
+   "start_datetime": "2026-12-26T11:00:00+09:00",
+   "end_datetime": "2026-12-27T18:30:00+09:00",
+   "prefecture": "沖縄県",
+   "city": "宜野湾市",
+   "venue": "沖縄コンベンションセンター 会議棟",
+   "online": false,
+   "organizer": "株式会社FROGS",
+   "co_organizers": [],
+   "summary": "「協育（協力して育む）」をテーマにした沖縄発の共創カンファレンスで、9年目の開催。12/26は11:00〜18:00、12/27は11:00〜18:30。",
+   "fee": "無料（事前予約制）",
+   "capacity": "未確認",
+   "application_url": "https://www.leapday.jp/",
+   "source_urls": [
+    "https://prtimes.jp/main/html/rd/p/000000011.000088873.html",
+    "https://www.leapday.jp/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。自治体チラシでは主催はLEAP DAY 2026実行委員会と表記。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev153",
+   "event_name": "東北TECH道場 山形 道場 12月",
+   "start_datetime": "2026-12-26T13:30:00+09:00",
+   "end_datetime": "2026-12-26T16:30:00+09:00",
+   "prefecture": "山形県",
+   "city": "東根市",
+   "venue": "コワーキングスペース「C&Cひがしね」（さくらんぼタント館2階）",
+   "online": false,
+   "organizer": "GDG東北TECH道場 山形",
+   "co_organizers": [],
+   "summary": "開発に興味がある人が集まる教え合いのコミュニティ「東北TECH道場」山形道場の月例開催。キャリア開発やコミュニティ構築、ワークショップをテーマとする。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://gdg.community.dev/events/details/google-gdg-tohoku-tech-dojo-yamagata-presents-dong-bei-techdao-chang-shan-xing-tohoku-tech-dojo-yamagata-2026-12-26/",
+   "source_urls": [
+    "https://gdg.community.dev/events/details/google-gdg-tohoku-tech-dojo-yamagata-presents-dong-bei-techdao-chang-shan-xing-tohoku-tech-dojo-yamagata-2026-12-26/",
+    "https://kahoku.connpass.com/"
+   ],
+   "status": "開催予定",
+   "notes": "",
+   "linked_groups": [
+    "GDG東北TECH道場 山形"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev154",
+   "event_name": "アーバンデータチャレンジ2026（UDC2026）本応募（作品提出）締切",
+   "start_datetime": "2026-12-27",
+   "end_datetime": "未確認",
+   "prefecture": "未確認",
+   "city": "未確認",
+   "venue": "オンライン応募（未確認）",
+   "online": true,
+   "organizer": "アーバンデータチャレンジ",
+   "co_organizers": [
+    "一般社団法人社会基盤情報流通推進協議会"
+   ],
+   "summary": "地域課題解決を目的に公共データを活用する全国コンテストUDC2026の作品提出締切。概要エントリー締切は2026年11月15日で、最終発表は2027年2月20日に東京で予定されている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://urbandata-challenge.jp/",
+   "source_urls": [
+    "https://codefortoyama.github.io/udc2026/",
+    "https://urbandata-challenge.jp/"
+   ],
+   "status": "開催予定",
+   "notes": "締切時刻は今回確認した公開ページでは未確認のため日付のみ記載（推測で23:59等を入れていない）。",
+   "linked_groups": [
+    "アーバンデータチャレンジ",
+    "一般社団法人社会基盤情報流通推進協議会"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev155",
+   "event_name": "【OTTOP主催】空想路線図（を作る！）Vol.3",
+   "start_datetime": "2027-01-08T19:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "沖縄県",
+   "city": "那覇市",
+   "venue": "沖縄県那覇市泉崎1-20-1（沖縄県立図書館付近、会場名未確認）",
+   "online": false,
+   "organizer": "特定非営利活動法人OTTOP",
+   "co_organizers": [],
+   "summary": "Meet-ITのconnpass掲載情報で、2027年1月8日19:00開始・2日間・無料の体験型イベントとして案内されている。詳細はconnpass原典で要確認。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.meet-it.net/events/c-406506"
+   ],
+   "status": "開催予定",
+   "notes": "終了日時・定員・申込URLは未確認。connpassグループページでは調査時点でVol.2のみ確認できたため要再確認。",
+   "linked_groups": [
+    "特定非営利活動法人OTTOP"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev156",
+   "event_name": "未来のAichiの運動会 at STATION Ai（運動会ハッカソン・運動会）",
+   "start_datetime": "2027-01-09T10:00:00+09:00",
+   "end_datetime": "2027-01-11T17:00:00+09:00",
+   "prefecture": "愛知県",
+   "city": "名古屋市",
+   "venue": "STATION Ai 1階イベントスペース",
+   "online": false,
+   "organizer": "愛知県スタートアップダイバーシティ推進事業 CoLORS",
+   "co_organizers": [],
+   "summary": "テクノロジーとアイデアで新たな競技を発明し実際にプレイする共創型スポーツイベント。1月9日・10日に運動会ハッカソン、1月11日に未来のAichiの運動会が開催される。",
+   "fee": "無料",
+   "capacity": "運動会ハッカソン50名／運動会100名",
+   "application_url": "https://startupdiversity-colors.pref.aichi.jp/event/colors-futureaichiudk-release",
+   "source_urls": [
+    "https://startupdiversity-colors.pref.aichi.jp/event/colors-futureaichiudk-release",
+    "https://www.pref.aichi.jp/press-release/2026colors-miraiudk02.html",
+    "https://startupdiversity-colors.pref.aichi.jp/event/mirai-aichi-undokai_270111"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。企画・運営はFabCafe Nagoyaとの報道あり。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev157",
+   "event_name": "こども未来ラボプログラミング自習室（2027/1/10(日) CoderDojo流山）",
+   "start_datetime": "2027-01-10T10:00:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "千葉県",
+   "city": "流山市",
+   "venue": "流山市名都借756番地の4",
+   "online": false,
+   "organizer": "Code for NAGAREYAMA",
+   "co_organizers": [],
+   "summary": "Code for NAGAREYAMAのconnpassページに掲載されたCoderDojo流山のプログラミング自習室。地域でイベントやコンテンツを共に作るシビックテック団体の定期活動の一環である。",
+   "fee": "未確認",
+   "capacity": "10人（connpass表示0/10）",
+   "application_url": "https://codefornagareyama.connpass.com/",
+   "source_urls": [
+    "https://codefornagareyama.connpass.com/"
+   ],
+   "status": "開催予定",
+   "notes": "connpassで検索・確認。終了時刻は未確認。",
+   "linked_groups": [
+    "Code for NAGAREYAMA"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev158",
+   "event_name": "宜野湾市シビックテックによる市民協働まちづくり講座2026 第8回「プレゼン資料作成」",
+   "start_datetime": "2027-01-11T14:00:00+09:00",
+   "end_datetime": "2027-01-11T17:00:00+09:00",
+   "prefecture": "沖縄県",
+   "city": "宜野湾市",
+   "venue": "宜野湾ベイサイド情報センター（Gwave）",
+   "online": true,
+   "organizer": "宜野湾市シビックテックによる市民協働まちづくり講座",
+   "co_organizers": [],
+   "summary": "全9回講座の第8回で、テーマはプレゼン資料作成。チラシではオンライン回とされ、会場は宜野湾ベイサイド情報センターが案内されている。",
+   "fee": "無料",
+   "capacity": "30名",
+   "application_url": "https://ginowan-civictech-2026.ipublishing.jp/",
+   "source_urls": [
+    "https://www.city.ginowan.lg.jp/material/files/group/13/2026sibikkutekkuniyorusiminnkyoudoumatidukurikouzatirasi.pdf",
+    "https://peatix.com/us/event/5146216"
+   ],
+   "status": "開催予定",
+   "notes": "主催は宜野湾市 市民経済部 市民協働課、企画・運営はアイパブリッシング株式会社。",
+   "linked_groups": [
+    "宜野湾市シビックテックによる市民協働まちづくり講座"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev159",
+   "event_name": "公共交通オープンデータチャレンジ2026 応募締切",
+   "start_datetime": "2027-01-11T23:59:00+09:00",
+   "end_datetime": "未確認",
+   "prefecture": "未確認",
+   "city": "未確認",
+   "venue": "オンライン応募（公共交通オープンデータセンター開発者サイト）",
+   "online": true,
+   "organizer": "公共交通オープンデータ協議会",
+   "co_organizers": [
+    "国土交通省"
+   ],
+   "summary": "公共交通関連データや国土交通省のオープンデータを活用したアプリケーションコンテストの応募締切。賞金総額は最大300万円とされている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://challenge2026.odpt.org/ja/outline.html",
+   "source_urls": [
+    "https://challenge2026.odpt.org/ja/outline.html",
+    "https://prtimes.jp/main/html/rd/p/000000020.000146050.html"
+   ],
+   "status": "開催予定",
+   "notes": "応募期間は2026-10-01〜2027-01-11 23:59 JST。コンテスト実施期間は2026-07-01〜2027-03-12。国土交通省は新規団体候補（収録外）。",
+   "linked_groups": [
+    "公共交通オープンデータ協議会"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev160",
+   "event_name": "KANSAI AI PUB（関西×人工知能×場）2027/01/13 #AIMTG",
+   "start_datetime": "2027-01-13T19:45:00+09:00",
+   "end_datetime": "2027-01-13T22:00:00+09:00",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "コミュニティスペース5.6（大阪市北区本庄東1丁目18番8号）",
+   "online": false,
+   "organizer": "Deep Learning Osaka",
+   "co_organizers": [],
+   "summary": "AI・LLM・機械学習に関心のある人が集まる毎月第2水曜の交流イベント。大阪駆動開発のAIミーティングのパブリックビューイングとLT、名刺交換を行う大阪会場。",
+   "fee": "一般聴講500円・学生聴講無料・登壇無料",
+   "capacity": "一般聴講10人・学生聴講5人・登壇2人",
+   "application_url": "https://deep-learning-osaka.connpass.com/event/415787/",
+   "source_urls": [
+    "https://deep-learning-osaka.connpass.com/event/415787/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。大阪駆動開発「AIミーティング 2027/01/13」の別会場・連動イベント。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev161",
+   "event_name": "AIミーティング 2027/01/13 #Muse #dots #セキュリティ",
+   "start_datetime": "2027-01-13T20:00:00+09:00",
+   "end_datetime": "2027-01-13T21:30:00+09:00",
+   "prefecture": "大阪府",
+   "city": "大阪市",
+   "venue": "オンライン",
+   "online": true,
+   "organizer": "大阪駆動開発",
+   "co_organizers": [],
+   "summary": "大阪駆動開発が毎月第2水曜に開くAIの情報共有ミーティング。LTや自作アプリ紹介をオンラインで行い、各地にサテライト／別会場ページがある。",
+   "fee": "無料",
+   "capacity": "オンライン登壇4人（視聴枠は上限表示なし）",
+   "application_url": "https://osaka-driven-dev.connpass.com/event/415786/",
+   "source_urls": [
+    "https://osaka-driven-dev.connpass.com/event/415786/"
+   ],
+   "status": "開催予定",
+   "notes": "オンライン開催。都道府県・市区町村は主催団体の拠点（大阪府大阪市）に合わせた。",
+   "linked_groups": [
+    "大阪駆動開発"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev162",
+   "event_name": "Open Innovation Hokkaido DAY",
+   "start_datetime": "2027-01-14T14:00:00+09:00",
+   "end_datetime": "2027-01-14T18:00:00+09:00",
+   "prefecture": "北海道",
+   "city": "札幌市",
+   "venue": "ACU-A大研修室1606（アスティ45 16階）",
+   "online": false,
+   "organizer": "経済産業省北海道経済産業局",
+   "co_organizers": [
+    "STARTUP HOKKAIDO実行委員会"
+   ],
+   "summary": "事業会社、スタートアップ・研究者、自治体、投資家・金融機関、大学・研究機関などを対象としたオープンイノベーションのイベント。講演やトークセッションが行われる。",
+   "fee": "無料",
+   "capacity": "120名",
+   "application_url": "https://forms.cloud.microsoft/pages/responsepage.aspx?id=8UXaNizdH02vE1q-RrmZIZdF1B9cAtVLtcUYHT_p4iZUMjRMV0FVNjZWVlQ2WlVSM0NPVDlZTkZTMy4u",
+   "source_urls": [
+    "https://startuphokkaido.com/event/9076/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev163",
+   "event_name": "【第21回】沖縄ノーコード・ローコード勉強会｜著者登壇『あなたのAI活用はぜんぶ間違ってる』",
+   "start_datetime": "2027-01-16T10:00:00+09:00",
+   "end_datetime": "2027-01-16T12:00:00+09:00",
+   "prefecture": "沖縄県",
+   "city": "那覇市",
+   "venue": "沖縄県立図書館 4階 ビジネスルーム",
+   "online": false,
+   "organizer": "沖縄ノーコード・ローコード勉強会（特定非営利活動法人ITコーディネータ沖縄）",
+   "co_organizers": [],
+   "summary": "新刊『あなたのAI活用はぜんぶ間違ってる』の著者・大屋友紀雄氏を招き、AIエージェントに任せる活用法を解説する勉強会。",
+   "fee": "無料",
+   "capacity": "15名",
+   "application_url": "https://itc-okinawa.connpass.com/event/414945/",
+   "source_urls": [
+    "https://itc-okinawa.connpass.com/event/414945/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev164",
+   "event_name": "KOBE STUDENT HACK 2027 〜BOOST YOUR IDEA〜",
+   "start_datetime": "2027-01-16T13:00:00+09:00",
+   "end_datetime": "2027-01-23T17:00:00+09:00",
+   "prefecture": "兵庫県",
+   "city": "神戸市",
+   "venue": "神戸電子専門学校 学生会館4F（神戸市中央区加納町2丁目1-15）＋オンライン",
+   "online": true,
+   "organizer": "KOBE STUDENT HACK 実行委員会",
+   "co_organizers": [],
+   "summary": "高校生・高専生・専門学生・大学生・大学院生を対象に、使われるサービスづくりをテーマにした1週間の学生ハッカソン。1月16日13:00〜17:00にオンライン・キックオフ、16〜22日にオンライン開発、23日10:00〜17:00に神戸で発表・審査を行う。",
+   "fee": "無料",
+   "capacity": "100名（個人40名／チーム15チーム）",
+   "application_url": "https://kobe-student-hack.connpass.com/event/413334/",
+   "source_urls": [
+    "https://kobe-student-hack.connpass.com/event/413334/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。公式サイトとして https://ksh2027.web-u.dev が案内されている。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev165",
+   "application_url": "https://hibis.connpass.com/event/397823/",
+   "capacity": "30名（LT登壇10名＋現地観覧20名）",
+   "city": "広島市",
+   "co_organizers": [],
+   "end_datetime": "2027-01-22T18:45:00+09:00",
+   "event_name": "生成AI LT 広島 vol.4",
+   "fee": "無料",
+   "notes": "新規団体候補。終了後の懇親会は各自負担（1人5,000円程度）。",
+   "online": false,
+   "organizer": "一般社団法人 広島県情報産業協会 HiBiS（広島インターネットビジネスソサイエティ）",
+   "prefecture": "広島県",
+   "source_urls": [
+    "https://hibis.connpass.com/event/397823/"
+   ],
+   "start_datetime": "2027-01-22T17:30:00+09:00",
+   "status": "開催予定",
+   "summary": "生成AIやその活用に関する開発事例・実験・試行錯誤・失敗談までをライトニングトーク形式で発表し合う参加型イベント。LT登壇者枠10名、現地観覧者枠20名で募集されている。",
+   "venue": "イノベーションハブひろしまCamps",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev166",
+   "event_name": "公共交通オープンデータチャレンジ2026 一次審査（ヒアリング）",
+   "start_datetime": "2027-01-23",
+   "end_datetime": "2027-01-24",
+   "prefecture": "未確認",
+   "city": "未確認",
+   "venue": "オンライン開催",
+   "online": true,
+   "organizer": "公共交通オープンデータ協議会",
+   "co_organizers": [
+    "国土交通省"
+   ],
+   "summary": "一次審査対象に選出された作品の応募者へのヒアリング審査。オンラインで2027年1月23日〜24日に実施される。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://challenge2026.odpt.org/ja/outline.html",
+   "source_urls": [
+    "https://challenge2026.odpt.org/ja/outline.html"
+   ],
+   "status": "開催予定",
+   "notes": "時刻は未確認のため日付のみ。国土交通省は新規団体候補（収録外）。",
+   "linked_groups": [
+    "公共交通オープンデータ協議会"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev167",
+   "event_name": "国土交通省の3D都市モデル活用 プロジェクトPLATEAU（プラトー）ハッカソン2026 inさいたま",
+   "start_datetime": "2027-01-23T13:30:00+09:00",
+   "end_datetime": "2027-01-23T16:45:00+09:00",
+   "prefecture": "埼玉県",
+   "city": "さいたま市",
+   "venue": "エムズスクエア（さいたま市大宮区桜木町1-10-8 武蔵野銀行本店2階）",
+   "online": false,
+   "organizer": "シビックテックさいたま",
+   "co_organizers": [
+    "国土交通省",
+    "株式会社武蔵野銀行"
+   ],
+   "summary": "3D都市モデルPLATEAUのデータを活用し、さいたま市の新しい観光の形を考えるハッカソン。テーマは「さいたま市のあたらしい観光」。",
+   "fee": "無料",
+   "capacity": "30名程度",
+   "application_url": "https://peatix.com/us/event/5315374",
+   "source_urls": [
+    "https://peatix.com/us/event/5315374",
+    "https://www.civictechsaitama.com/"
+   ],
+   "status": "開催予定",
+   "notes": "協力は国土交通省・武蔵野銀行（co_organizersに記載）。Peatix本文の終了16:45と日時欄16:40に食い違いあり、本文を採用し要確認。 ／ Peatixで検索・確認。Peatix本文は13:30〜16:45、ページ上部表示は1:30 PM-4:40 PMで終了時刻に食い違いがあるため要確認。",
+   "linked_groups": [
+    "シビックテックさいたま"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev168",
+   "event_name": "REGIONAL INNOVATORS FORUM 2027 in NAGO",
+   "start_datetime": "2027-01-28T12:00:00+09:00",
+   "end_datetime": "2027-01-28T21:00:00+09:00",
+   "prefecture": "沖縄県",
+   "city": "名護市",
+   "venue": "nagonova（コミュニティ・パークnagonova）",
+   "online": false,
+   "organizer": "琉球アルファドライブ株式会社",
+   "co_organizers": [],
+   "summary": "TSUNAGU CITY in NAGO 2027のプレカンファレンス。地域・社会課題・企業の新規事業をテーマに約30名が登壇予定で、午前にはOIST見学ツアー（別途申込）もある。",
+   "fee": "無料（事前登録制）",
+   "capacity": "未確認",
+   "application_url": "https://ryukyu.alphadrive.co.jp/forum/",
+   "source_urls": [
+    "https://prtimes.jp/main/html/rd/p/000000428.000033909.html"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。12:00開場、14:00開演、21:00頃終了予定。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev169",
+   "event_name": "TSUNAGU CITY in NAGO 2027",
+   "start_datetime": "2027-01-29",
+   "end_datetime": "2027-01-30",
+   "prefecture": "沖縄県",
+   "city": "名護市",
+   "venue": "名護市民会館（大ホール・中ホール・中庭）、名護中央公民館ほか",
+   "online": false,
+   "organizer": "沖縄県名護市",
+   "co_organizers": [],
+   "summary": "テーマ「NEW STARTUP CHAOS」の体験型イベントで、2日間で全24セッションを予定。デジタル技術を通じてまちの未来を体感し、企業・行政・地域の人々が交流する。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://tsunagucity-nago.com/",
+   "source_urls": [
+    "https://prtimes.jp/main/html/rd/p/000000427.000033909.html"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。終了時刻は未確認（併催のOut of KidZaniaは両日9:30〜18:00）。企画・運営はアルファドライブ、ISCO、フラッグプロデュースの共同企業体。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev170",
+   "application_url": "https://forms.gle/3voccZyvoKFPZzvJ6",
+   "capacity": "未確認",
+   "city": "周南市",
+   "co_organizers": [
+    "周南公立大学"
+   ],
+   "end_datetime": "2027-01-31T18:25:00+09:00",
+   "event_name": "大津島ソーシャルチャレンジ2026 〜Well-being Beyond 2075〜",
+   "fee": "未確認",
+   "notes": "新規団体候補。申込締切は2026-12-15。開始・終了時刻はフライヤーのプログラム記載に基づく。",
+   "online": false,
+   "organizer": "広島大学PSI（Peace & Science Innovation Ecosystem）",
+   "prefecture": "山口県",
+   "source_urls": [
+    "https://momiji.hiroshima-u.ac.jp/keiji/546960/546960.html",
+    "https://renkei.office.ous.ac.jp/entre-c/post-279/"
+   ],
+   "start_datetime": "2027-01-30T09:30:00+09:00",
+   "status": "開催予定",
+   "summary": "大学生・大学院生を対象に、周南市の離島・大津島を歩き住民と対話しながら、2075年の暮らしの豊かさを題材に提案をまとめる1泊2日の実践型プログラム。成果物は提案プレゼンテーションと60〜90秒のショートムービーである。",
+   "venue": "大津島・徳山駅前 賑わい交流施設",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev171",
+   "application_url": "https://webiotmakers.connpass.com/event/414008/",
+   "capacity": "30名",
+   "city": "高松市",
+   "co_organizers": [
+    "香川大学情報化推進統合拠点情報人材育成産学官共創センター"
+   ],
+   "end_datetime": "2027-03-07T17:30:00+09:00",
+   "event_name": "2026年度 Web×IoT メイカーズチャレンジ PLUS in 香川（講習会＆ハッカソン）",
+   "fee": "無料",
+   "notes": "新規団体候補（主催は収録外）。後援に収録団体「スマートシティたかまつ推進協議会」が含まれる。申込締切2027-01-10。",
+   "online": false,
+   "organizer": "Web×IoTメイカーズチャレンジ PLUS 香川運営委員会",
+   "prefecture": "香川県",
+   "source_urls": [
+    "https://webiotmakers.connpass.com/event/414008/"
+   ],
+   "start_datetime": "2027-01-30T10:30:00+09:00",
+   "status": "開催予定",
+   "summary": "学生や若手エンジニアを対象に、2027年1月30日と2月6日のハンズオン講習会・アイデアソンを経て、3月6〜7日にIoT作品制作のハッカソンと成果発表を行う。後援にスマートシティたかまつ推進協議会、香川県、高松市などが入る。",
+   "venue": "情報通信交流館 e-とぴあ・かがわ",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev172",
+   "event_name": "宜野湾市シビックテックによる市民協働まちづくり講座2026 第9回「成果発表」",
+   "start_datetime": "2027-01-30T14:00:00+09:00",
+   "end_datetime": "2027-01-30T17:00:00+09:00",
+   "prefecture": "沖縄県",
+   "city": "宜野湾市",
+   "venue": "宜野湾ベイサイド情報センター（Gwave）",
+   "online": true,
+   "organizer": "宜野湾市シビックテックによる市民協働まちづくり講座",
+   "co_organizers": [],
+   "summary": "全9回講座の最終回で、各チームが成果発表を行う。チラシでは対面回とされ、オンライン参加の可否は要確認。",
+   "fee": "無料",
+   "capacity": "30名",
+   "application_url": "https://ginowan-civictech-2026.ipublishing.jp/",
+   "source_urls": [
+    "https://www.city.ginowan.lg.jp/material/files/group/13/2026sibikkutekkuniyorusiminnkyoudoumatidukurikouzatirasi.pdf",
+    "https://peatix.com/us/event/5146216"
+   ],
+   "status": "開催予定",
+   "notes": "主催は宜野湾市 市民経済部 市民協働課、企画・運営はアイパブリッシング株式会社。onlineは講座全体の形式としてtrue、最終回単体の配信は未確認。",
+   "linked_groups": [
+    "宜野湾市シビックテックによる市民協働まちづくり講座"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev173",
+   "application_url": "未確認",
+   "capacity": "未確認",
+   "city": "広島市",
+   "co_organizers": [
+    "一般社団法人社会基盤情報流通推進協議会"
+   ],
+   "end_datetime": "2027-02-06T18:00:00+09:00",
+   "event_name": "DoboXデータチャレンジ2026 最終審査会",
+   "fee": "未確認",
+   "notes": "新規団体候補（広島県）。一般観覧の可否・オンライン配信の有無は未確認。関連してDoboXデータ利活用勉強会が2026年8月〜12月に計6回予定と県資料にあるが、各回の日時が確認できたのは第1回（2026-08-09、対象期間外）のみのため個別収録していない。",
+   "online": "未確認",
+   "organizer": "広島県",
+   "prefecture": "広島県",
+   "source_urls": [
+    "https://www.pref.hiroshima.lg.jp/uploaded/attachment/676576.pdf",
+    "https://qiita.com/takemita/items/09931b45ed4a21f49f46",
+    "https://activity.dobox-data-challenge.jp/archives/292"
+   ],
+   "start_datetime": "2027-02-06T13:00:00+09:00",
+   "status": "開催予定",
+   "summary": "広島県のインフラマネジメント基盤DoboX等のオープンデータを活用し、地域課題解決に有効なアプリケーションやアイデアを募集したコンテストの最終審査会。作品募集は2026年7月17日〜11月30日に行われ、一次審査通過作品がプレゼンテーションを行う。",
+   "venue": "広島大学 東千田キャンパス 地域連携フロアSENDA LAB（慎思棟）",
+   "linked_groups": [
+    "一般社団法人社会基盤情報流通推進協議会"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev174",
+   "event_name": "コネクト（HIU Tech Relay ハッカソン）",
+   "start_datetime": "2027-02-08",
+   "end_datetime": "2027-02-09",
+   "prefecture": "北海道",
+   "city": "未確認",
+   "venue": "未確認（調整中）",
+   "online": "未確認",
+   "organizer": "北海道情報大学",
+   "co_organizers": [],
+   "summary": "12月のビジネスプレゼンテーションコンテストとSAPPOROデータアイデアソンで生まれたアイデアを、学生が実際に動くプロトタイプへ実装するハッカソン。成果は2027年3月の展示につながる。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.okinawatimes.co.jp/articles/-/1981279"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。主催表記は出典で明示されておらず、HIU Tech Relayの実施主体として北海道情報大学とした。時刻・会場は未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev175",
+   "event_name": "公共交通オープンデータチャレンジ2026 表彰式（最終審査会・表彰式）",
+   "start_datetime": "2027-02-20",
+   "end_datetime": "未確認",
+   "prefecture": "東京都",
+   "city": "北区",
+   "venue": "INIADホール（東洋大学赤羽台キャンパス・東京都北区）",
+   "online": "未確認",
+   "organizer": "公共交通オープンデータ協議会",
+   "co_organizers": [
+    "国土交通省"
+   ],
+   "summary": "審査会で決定した受賞作品を発表する表彰式。受賞者は発表に先立ちプレゼンテーションを行う。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://challenge2026.odpt.org/ja/outline.html",
+   "source_urls": [
+    "https://challenge2026.odpt.org/ja/outline.html",
+    "https://www.odpt.org/wp-content/uploads/2026/07/odpt_pr_260701.pdf"
+   ],
+   "status": "開催予定",
+   "notes": "時刻は未確認。UDC2026最終審査会と同日。国土交通省は新規団体候補（収録外）。",
+   "linked_groups": [
+    "公共交通オープンデータ協議会"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev176",
+   "event_name": "アーバンデータチャレンジ2026 ファイナルシンポジウム（最終審査会）",
+   "start_datetime": "2027-02-20T13:00:00+09:00",
+   "end_datetime": "2027-02-20T18:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "目黒区",
+   "venue": "東京大学 駒場リサーチキャンパス コンベンションホール（東京都目黒区駒場4-6-1）",
+   "online": true,
+   "organizer": "アーバンデータチャレンジ",
+   "co_organizers": [
+    "一般社団法人社会基盤情報流通推進協議会",
+    "東京大学生産技術研究所",
+    "東京大学空間情報科学研究センター",
+    "東京大学デジタル空間社会連携研究機構"
+   ],
+   "summary": "UDC2026の最終審査会。地域課題解決に向けたデータ活用作品の発表と審査が行われる全国規模のシンポジウムである。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://urbandata-challenge.jp/",
+   "source_urls": [
+    "https://urbandata-challenge.jp/",
+    "https://urbandata-challenge.jp/about2026",
+    "https://urbandata-challenge.jp/udc2026_entry"
+   ],
+   "status": "開催予定",
+   "notes": "公式トップは日付のみ、地域拠点募集ページは13-18時と記載。オンライン配信の有無は今回確認できず未確認。 ／ 作品本応募締切は2026-12-27 23:59。時刻は地域拠点募集ページの13-18時表記による。",
+   "linked_groups": [
+    "アーバンデータチャレンジ",
+    "一般社団法人社会基盤情報流通推進協議会"
+   ],
+   "is_new_group_candidate": false
+  },
+  {
+   "event_id": "ev177",
+   "event_name": "PLATEAU AWARD 2026 最終審査会・表彰式",
+   "start_datetime": "2027-02-27",
+   "end_datetime": "未確認",
+   "prefecture": "東京都",
+   "city": "未確認",
+   "venue": "東京都内の会場（オンサイト・オンライン）",
+   "online": true,
+   "organizer": "国土交通省",
+   "co_organizers": [],
+   "summary": "国土交通省主催の3D都市モデル開発コンテストの最終審査会・表彰式。プレゼンテーションをもとにグランプリおよび各賞受賞者を決定する。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "https://www.mlit.go.jp/plateau-next/award/",
+   "source_urls": [
+    "https://www.mlit.go.jp/plateau-next/award/",
+    "https://www.mlit.go.jp/plateau-next/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補（主催：国土交通省は団体リスト収録外）。時刻・会場詳細は未確認。 ／ 新規団体候補。時刻・会場詳細は未確認のため日付のみ記載。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev178",
+   "event_name": "58ハッカソン2027 feat.関西学生エンジニア in 京都産業大学",
+   "start_datetime": "2027-03-01T19:00:00+09:00",
+   "end_datetime": "2027-03-07T18:00:00+09:00",
+   "prefecture": "京都府",
+   "city": "京都市",
+   "venue": "京都産業大学 Innovation HUB（4号館4階）＋オンライン",
+   "online": true,
+   "organizer": "Progate",
+   "co_organizers": [
+    "GONENGO"
+   ],
+   "summary": "ProgateとGONENGOが主催する、12歳〜25歳の生徒・学生向けハッカソン。3月1日19:00〜21:00にオンライン・キックオフ、3月1日21:00〜5日にオンライン事前開発、3月6日11:00〜7日18:00に京都産業大学で現地ハッカソンを行う。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "https://58hackathon.connpass.com/event/415417/",
+   "source_urls": [
+    "https://58hackathon.connpass.com/event/415417/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。主催はProgateとGONENGOの共同主催で、organizerにProgate、co_organizersにGONENGOを置いた。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev179",
+   "event_name": "G空間EXPO2027",
+   "start_datetime": "2027-03-17T10:00:00+09:00",
+   "end_datetime": "2027-03-19T17:00:00+09:00",
+   "prefecture": "東京都",
+   "city": "江東区",
+   "venue": "東京ビッグサイト 東7・8ホール",
+   "online": false,
+   "organizer": "G空間EXPO運営協議会",
+   "co_organizers": [],
+   "summary": "地理空間情報と衛星測位の利活用を推進する産学官連携の展示会。Geoアクティビティコンテストの展示・プレゼンテーションも行われる。",
+   "fee": "無料（入場登録が必要との情報あり）",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.gsi.go.jp/chirikukan/chirikukan41053.html",
+    "https://biz.nikkan.co.jp/eve/g-expo/"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。共催は日刊工業新聞社と国土地理院ページに記載。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev180",
+   "event_name": "都知事杯オープンデータ・ハッカソン2026 Demo Day（成果発表会）",
+   "start_datetime": "2027-03-27",
+   "end_datetime": "未確認",
+   "prefecture": "東京都",
+   "city": "未確認",
+   "venue": "オンライン（YouTube視聴）",
+   "online": true,
+   "organizer": "東京都",
+   "co_organizers": [],
+   "summary": "都知事杯オープンデータ・ハッカソン2026の成果発表会。Final Stage出場後、社会実装に向けて開発を進めたチームが発表する。時刻は未定と案内されている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://odhackathon.metro.tokyo.lg.jp/",
+    "http://odhackathon.metro.tokyo.lg.jp/demoday/",
+    "https://shintosei.metro.tokyo.lg.jp/post_upcp7_260612/",
+    "https://www.my.metro.tokyo.lg.jp/w/110-20261020-272899010"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補（東京都）。運営受託はみずほ銀行、事務局関連に一般社団法人コード・フォー・ジャパンの記載あり。時刻未定のため日付のみ。 ／ 新規団体候補（主催：東京都は団体リスト収録外。東京都オープンデータコミュニティとは別）。時刻・会場は未確認。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev181",
+   "application_url": "未確認",
+   "capacity": "未確認",
+   "city": "長門市",
+   "co_organizers": [],
+   "end_datetime": "未確認",
+   "event_name": "AIで何か作ってみた展覧会 in 長門",
+   "fee": "未確認",
+   "notes": "新規団体候補。2027年3月開催予定と告知されているが、具体的な日付・時刻は未確認のため推測で記載していない。",
+   "online": false,
+   "organizer": "Code for Nagato",
+   "prefecture": "山口県",
+   "source_urls": [
+    "https://www.instagram.com/p/DfJIcSynKZS/",
+    "https://www.code-for-nagato.org/about/",
+    "https://www.code-for-nagato.org/courses/"
+   ],
+   "start_datetime": "未確認",
+   "status": "開催予定",
+   "summary": "長門市を中心としたAIものづくりコミュニティによる、生成AIで作った作品の展覧会企画。2027年3月の開催を目指し、出展者・運営協力者・協賛などを募っている。",
+   "venue": "長門市しごとセンター",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev182",
+   "event_name": "令和8年度 北海道オープンデータ官民ラウンドテーブル",
+   "start_datetime": "未確認",
+   "end_datetime": "未確認",
+   "prefecture": "北海道",
+   "city": "未確認",
+   "venue": "未確認",
+   "online": "未確認",
+   "organizer": "北海道",
+   "co_organizers": [],
+   "summary": "道が保有するデータを活用したい企業・団体・個人からのデータ公開要望を受け、データ担当課と要望者が直接対話する場。令和8年度分の要望募集が2026年11月に案内されている。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "http://www.pref.hokkaido.lg.jp/kz/dxs/opendata/hodrt.html"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補。開催日は出典で確認できず未確認。第5回は2025年2月21日開催。",
+   "linked_groups": [],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev183",
+   "event_name": "令和8年度 横浜市「地域共生ハッカソン」成果発表会",
+   "start_datetime": "未確認",
+   "end_datetime": "未確認",
+   "prefecture": "神奈川県",
+   "city": "横浜市",
+   "venue": "未確認",
+   "online": "未確認",
+   "organizer": "横浜市",
+   "co_organizers": [
+    "一般社団法人ifLinkオープンコミュニティ"
+   ],
+   "summary": "大学生・専門学校生が企業・団体と連携して地域課題解決に取り組む約5か月間のハッカソンの成果発表会。2027年2月に予定されているが、具体的な日時・会場は確認できなかった。",
+   "fee": "未確認",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://www.city.yokohama.lg.jp/business/kyoso/kyosofront/hackathon.html",
+    "https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/zaisei/2026/0929hackathon2026.html"
+   ],
+   "status": "開催予定",
+   "notes": "新規団体候補（横浜市）。2027年2月開催予定と記者発表に記載、日時詳細未確認。",
+   "linked_groups": [
+    "一般社団法人ifLinkオープンコミュニティ"
+   ],
+   "is_new_group_candidate": true
+  },
+  {
+   "event_id": "ev184",
+   "event_name": "青森市 地域課題解決ハッカソン『AOMORI Civic Tech Studio』",
+   "start_datetime": "未確認",
+   "end_datetime": "未確認",
+   "prefecture": "青森県",
+   "city": "青森市",
+   "venue": "青森市内（調整中）",
+   "online": false,
+   "organizer": "スマートシティ青森推進協議会",
+   "co_organizers": [
+    "青森市"
+   ],
+   "summary": "市民アンケートの自由記述や調査結果、オープンデータを手がかりに、市民や民間が地域課題の解決策を形にする市民参加型ハッカソン。青森市在住者・市内学生・市内企業団体勤務者が対象で、プログラミング経験は問わない。",
+   "fee": "無料",
+   "capacity": "未確認",
+   "application_url": "未確認",
+   "source_urls": [
+    "https://prtimes.jp/main/html/rd/p/000000006.000173415.html",
+    "https://toyokeizai.net/ud/pressrelease/6aed90c4126217e470000030"
+   ],
+   "status": "開催予定",
+   "notes": "2027年2月開催予定で、日程・会場・テーマ・申込方法は調整中。運営はHANAMII株式会社。",
+   "linked_groups": [
+    "スマートシティ青森推進協議会"
+   ],
+   "is_new_group_candidate": false
+  }
+ ],
+ "by_group": {
+  "Linked Open Dataチャレンジ Japan実行委員会": [
+   "ev001"
+  ],
+  "東京都オープンデータコミュニティ": [
+   "ev003",
+   "ev060"
+  ],
+  "大阪駆動開発": [
+   "ev004",
+   "ev022",
+   "ev029",
+   "ev052",
+   "ev065",
+   "ev068",
+   "ev098",
+   "ev123",
+   "ev139",
+   "ev161"
+  ],
+  "シビックテックさいたま": [
+   "ev008",
+   "ev030",
+   "ev082",
+   "ev127",
+   "ev167"
+  ],
+  "諸国・浪漫": [
+   "ev009",
+   "ev023",
+   "ev059",
+   "ev067",
+   "ev074",
+   "ev128"
+  ],
+  "金沢シビックテック推進協議会": [
+   "ev011",
+   "ev064",
+   "ev100",
+   "ev111"
+  ],
+  "CODE for GIFU": [
+   "ev013"
+  ],
+  "Code for Japan": [
+   "ev014",
+   "ev036",
+   "ev137"
+  ],
+  "一般社団法人ifLinkオープンコミュニティ": [
+   "ev016",
+   "ev183"
+  ],
+  "e-ZUKAスマートアプリコンテスト（主催：飯塚市、共催：九州工業大学・飯塚市教育委員会）": [
+   "ev019"
+  ],
+  "一般社団法人スマートトクシマ": [
+   "ev020",
+   "ev043"
+  ],
+  "出雲駆動開発": [
+   "ev021"
+  ],
+  "Code for Kumamoto": [
+   "ev024"
+  ],
+  "Code for Fukuoka": [
+   "ev024"
+  ],
+  "アーバンデータチャレンジ": [
+   "ev024",
+   "ev026",
+   "ev028",
+   "ev154",
+   "ev176"
+  ],
+  "千葉県DX推進協議会": [
+   "ev025"
+  ],
+  "Civic Tech Zen Chiba": [
+   "ev025"
+  ],
+  "一般社団法人社会基盤情報流通推進協議会": [
+   "ev026",
+   "ev028",
+   "ev154",
+   "ev173",
+   "ev176"
+  ],
+  "豊岡スマートコミュニティ推進機構": [
+   "ev031",
+   "ev083"
+  ],
+  "デジテック for YAMAGUCHI": [
+   "ev032",
+   "ev103"
+  ],
+  "Code for SUITA": [
+   "ev033",
+   "ev066",
+   "ev126"
+  ],
+  "コード・フォー・トヤマシティ": [
+   "ev034",
+   "ev049",
+   "ev055",
+   "ev079"
+  ],
+  "Code for AICHI": [
+   "ev040"
+  ],
+  "Code for Kitakyushu": [
+   "ev041",
+   "ev120"
+  ],
+  "アーバンデータチャレンジ奈良ブロック": [
+   "ev042",
+   "ev062",
+   "ev144"
+  ],
+  "一般社団法人co.shiga": [
+   "ev048"
+  ],
+  "かがわDX Lab": [
+   "ev051"
+  ],
+  "Code for Kanazawa": [
+   "ev058",
+   "ev064",
+   "ev100",
+   "ev111"
+  ],
+  "CODE for YAMATOKORIYAMA": [
+   "ev062",
+   "ev144"
+  ],
+  "一般社団法人シビックテックジャパン": [
+   "ev070"
+  ],
+  "Code for Okayama": [
+   "ev072"
+  ],
+  "一般社団法人OSGeo日本支部": [
+   "ev075"
+  ],
+  "Code for MIKAWA": [
+   "ev077"
+  ],
+  "GDG東北TECH道場 山形": [
+   "ev078",
+   "ev093",
+   "ev153"
+  ],
+  "Code for Muroran": [
+   "ev080"
+  ],
+  "Code for OYAMA": [
+   "ev081",
+   "ev145"
+  ],
+  "一般社団法人沖縄オープンラボラトリ": [
+   "ev084",
+   "ev085"
+  ],
+  "沖縄オープンデータ活用推進コンソーシアム": [
+   "ev085"
+  ],
+  "OpenStreetMap Foundation Japan（OSMFJ）": [
+   "ev089"
+  ],
+  "GDG東北TECH道場 むつ・下北・青森": [
+   "ev093"
+  ],
+  "宜野湾市シビックテックによる市民協働まちづくり講座": [
+   "ev095",
+   "ev158",
+   "ev172"
+  ],
+  "シビックテック・ウラシマ": [
+   "ev096"
+  ],
+  "Code for Nagoya": [
+   "ev101"
+  ],
+  "OpenStreetMap Japan": [
+   "ev113",
+   "ev142"
+  ],
+  "NPO法人 Code for IKEDA": [
+   "ev121"
+  ],
+  "カマコン": [
+   "ev129"
+  ],
+  "特定非営利活動法人OTTOP": [
+   "ev138",
+   "ev155"
+  ],
+  "Code for NAGAREYAMA": [
+   "ev157"
+  ],
+  "公共交通オープンデータ協議会": [
+   "ev159",
+   "ev166",
+   "ev175"
+  ],
+  "スマートシティ青森推進協議会": [
+   "ev184"
+  ]
+ }
+}

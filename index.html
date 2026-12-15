@@ -1,0 +1,3138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<base href="/civic-tech-japan-map/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>全国シビックテック団体マップ</title>
+<meta name="description" content="日本全国のシビックテック団体367件（うち関連団体64件）とイベント184件を、都道府県・市区町村の地図とカレンダーで探せる。団体レポート付き。">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<!-- スペース確認用（assets/配下のみ配信される環境向けに同じ画像を併記） -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="全国シビックテック団体マップ">
+<meta property="og:description" content="日本全国のシビックテック団体367件（うち関連団体64件）とイベント184件を、都道府県・市区町村の地図とカレンダーで探せる。団体レポート付き。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://otkzh.github.io/civic-tech-japan-map/">
+<meta property="og:image" content="https://otkzh.github.io/civic-tech-japan-map/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="全国シビックテック団体マップ。団体もイベントも、地図とカレンダーで。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="全国シビックテック団体マップ">
+<meta name="twitter:description" content="日本全国のシビックテック団体367件（うち関連団体64件）とイベント184件を、都道府県・市区町村の地図とカレンダーで探せる。団体レポート付き。">
+<meta name="twitter:image" content="https://otkzh.github.io/civic-tech-japan-map/ogp.png">
+<style>
+:root{
+  --bg:#eef2f1; --panel:#ffffff; --ink:#17242b; --sub:#5b6b73; --line:#d7e0de;
+  --active:#0e7c6b; --active-bg:#dff2ec; --dormant:#b7791f; --dormant-bg:#f7ecd4;
+  --ended:#7a858c; --ended-bg:#e8ecec; --accent:#0b5563; --sea:#d2e5e1;
+  --map-land:#f7faf8; --map-line:#7fa398;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{font:inherit;color:inherit}
+button{min-height:36px;cursor:pointer}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;margin:0}
+a{color:var(--accent);word-break:break-all}
+header{padding:18px 20px 10px;max-width:1440px;margin:0 auto}
+header h1{font-size:clamp(22px,3.4vw,34px);letter-spacing:.02em}
+header p{margin:6px 0 0;color:var(--sub);font-size:13.5px;line-height:1.6;max-width:900px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:13px}
+.stat b{font-size:19px;margin-right:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.dot.active{background:var(--active)} .dot.dormant{background:var(--dormant)} .dot.ended{background:var(--ended)}
+.controls{max-width:1440px;margin:6px auto 0;padding:8px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.searchwrap{position:relative;flex:1 1 280px;max-width:520px}
+.searchwrap input{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;
+  background:var(--panel);padding:0 14px;font-size:15px}
+#suggest{position:absolute;left:0;right:0;top:46px;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.18);z-index:40;overflow:hidden;display:none;max-height:60vh;overflow-y:auto}
+#suggest button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid var(--line);padding:10px 14px;font-size:14px}
+#suggest button:last-child{border-bottom:0}
+#suggest .kind{flex:0 0 auto;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+#suggest .meta{color:var(--sub);font-size:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13.5px}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.layout{max-width:1440px;margin:0 auto;padding:8px 20px 28px;display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);gap:16px;align-items:start}
+.mapcard{background:var(--sea);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:sticky;top:12px}
+.maptools{display:flex;gap:6px;align-items:center;padding:7px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.maptools .crumb{font-weight:700;font-size:15px;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.maptools button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:3px 10px;font-size:13px;min-height:32px;white-space:nowrap}
+.layerseg{display:inline-flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.layerseg button{border:0;border-radius:0;padding:3px 12px;font-weight:700;color:var(--sub);background:var(--panel)}
+/* 拡大・縮小・初期表示は地図の右下に重ね、ツールバーを1段に収める */
+.mapctl{position:absolute;right:10px;bottom:10px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.mapctl .zoomstack{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:0 2px 8px rgba(23,36,43,.16)}
+.mapctl button{border:0;background:var(--panel);min-width:38px;min-height:38px;padding:0 8px;font-size:17px;line-height:1;touch-action:manipulation}
+.mapctl .zoomstack button+button{border-top:1px solid var(--line)}
+.mapctl #resetBtn{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.04em}
+.mapctl button:active{background:var(--active-bg)}
+.layerseg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+/* 地域の決まっていない団体への入口。件数は地図の丸数字と同じ形で示す */
+#nationalMapBtn{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent)}
+#nationalMapBtn .nat-count{display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;border-radius:999px;background:var(--active);color:#fff;
+  font-size:11.5px;font-weight:700;padding:0 5px}
+#nationalMapBtn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+#nationalMapBtn[aria-pressed="true"] .nat-count{background:#fff;color:var(--accent)}
+@media (max-width:560px){
+  /* 狭い画面では2段にし、現在地の表示を潰さない */
+  .maptools{flex-wrap:wrap}
+  .maptools .crumb{order:1;flex:1 1 auto}
+  .maptools .layerseg{order:2}
+  .maptools::after{content:"";flex-basis:100%;order:3}
+  #nationalMapBtn{order:4}
+  #mapSizeBtn{order:5;margin-left:auto}
+}
+.layerseg button#layerEvents[aria-pressed="true"]{background:#c2511f}
+#statusChips.disabled{opacity:.4;pointer-events:none}
+.mapwrap{position:relative}
+svg#map{display:block;width:100%;height:min(72vh,760px);touch-action:none;cursor:grab;transition:height .25s ease;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
+.layout.map-small{grid-template-columns:minmax(0,.72fr) minmax(340px,1.5fr)}
+.layout.map-small svg#map{height:min(46vh,480px)}
+@media (prefers-reduced-motion:reduce){svg#map{transition:none}}
+svg#map:active{cursor:grabbing}
+.pref{stroke:var(--map-line);stroke-width:1.15;vector-effect:non-scaling-stroke;cursor:pointer}
+.pref:hover{stroke:var(--accent);stroke-width:2}
+.muni{fill:var(--map-land);stroke:var(--map-line);stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer}
+.muni:hover{stroke:var(--accent);stroke-width:2;fill:var(--active-bg)}
+.pref:hover{fill:var(--active-bg)}
+.muni.has{fill:var(--active-bg)}
+.muni.sel{stroke:var(--accent);stroke-width:2.6}
+.leader{stroke:var(--sub);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.55;pointer-events:none}
+.anchor{fill:var(--sub);opacity:.6;pointer-events:none}
+.marker{cursor:pointer}
+.marker circle{stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.marker text{fill:#fff;font-weight:700;text-anchor:middle;pointer-events:none}
+.marker .hit{fill:transparent;stroke:none}
+.muni.hasev{fill:#f6d9c8}
+.muni.hasev:hover{fill:#f0c39f}
+.legend button{border:1px solid var(--line);background:var(--panel);border-radius:999px;
+  padding:1px 10px;font-size:12px;min-height:26px;color:var(--accent);font-weight:600}
+.plabel{fill:var(--ink);text-anchor:middle;pointer-events:none;font-weight:600;paint-order:stroke;stroke:var(--sea);stroke-width:.18em}
+.mlabel{fill:var(--ink);text-anchor:middle;pointer-events:none;font-weight:600;paint-order:stroke;stroke:var(--sea);stroke-width:.18em}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:7px 12px;background:var(--panel);
+  border-top:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--sub)}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid var(--map-line)}
+.inset{position:absolute;left:10px;top:10px;width:100px;background:var(--panel);z-index:5;
+  border:1px solid var(--line);border-radius:12px;padding:5px 5px 3px;cursor:pointer;text-align:center;
+  touch-action:manipulation;box-shadow:0 2px 8px rgba(23,36,43,.12)}
+.inset svg{display:block;width:100%;height:70px}
+.inset .inset-label{font-size:11.5px;color:var(--sub)}
+.inset .inset-marker{position:absolute;left:54%;top:40%;transform:translate(-50%,-50%);
+  width:19px;height:19px;border-radius:50%;border:1.5px solid #fff;color:#fff;
+  font-size:11px;font-weight:700;line-height:16px;text-align:center;
+  box-shadow:0 1px 4px rgba(23,36,43,.3);pointer-events:none}
+.inset .inset-marker i{font-style:normal}
+/* イベントも団体と同じ丸数字（色だけ橙で区別） */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:400px}
+.panel h2{font-size:22px;line-height:1.35}
+.panel .sub{color:var(--sub);font-size:13px;margin-top:4px;line-height:1.6}
+.overview{font-size:14.5px;line-height:1.85;margin:14px 0}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.counts span{border-radius:8px;padding:5px 11px;font-size:13px;font-weight:600}
+.c-active{background:var(--active-bg);color:var(--active)}
+.c-dormant{background:var(--dormant-bg);color:var(--dormant)}
+.c-ended{background:var(--ended-bg);color:var(--ended)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--ended-bg);margin:8px 0 4px}
+.bar i{display:block;height:100%}
+.bar .b-active{background:var(--active)} .bar .b-dormant{background:var(--dormant)} .bar .b-ended{background:var(--ended)}
+h3.sec{font-size:16px;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.gcard{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.gcard:hover{border-color:var(--accent)}
+.gcard .t{font-weight:700;font-size:15px;line-height:1.45}
+.gcard .m{color:var(--sub);font-size:12.5px;margin-top:3px;line-height:1.55}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.badge.active{background:var(--active-bg);color:var(--active)}
+.badge.dormant{background:var(--dormant-bg);color:var(--dormant)}
+.badge.ended{background:var(--ended-bg);color:var(--ended)}
+.badge.related{border:1px solid var(--accent);color:var(--accent);background:none;margin-left:6px}
+table.rank{width:100%;border-collapse:collapse;font-size:13.5px}
+table.rank td,table.rank th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+table.rank td:first-child,table.rank th:first-child{text-align:left}
+table.rank tr[data-pref]{cursor:pointer}
+table.rank tr[data-pref]:hover{background:var(--active-bg)}
+.backbtn{border:1px solid var(--line);background:none;border-radius:8px;padding:4px 12px;font-size:13px;margin-bottom:12px}
+.catch{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px;color:var(--accent);
+  border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:14px 0;line-height:1.6}
+dl.report{margin:0}
+dl.report dt{font-size:12px;font-weight:700;color:var(--sub);margin-top:16px;letter-spacing:.04em}
+dl.report dd{margin:5px 0 0;font-size:14.5px;line-height:1.8;white-space:pre-wrap}
+.empty{color:var(--sub);font-size:14px;line-height:1.8;padding:14px 0}
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:16px 0 4px}
+.tab{border:0;background:none;padding:8px 14px;font-weight:700;color:var(--sub);
+  border-bottom:3px solid transparent;margin-bottom:-2px;font-size:14.5px;white-space:nowrap}
+@media (max-width:560px){.tab{padding:8px 7px;font-size:13px}}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .n{font-weight:400;font-size:12px;color:var(--sub)}
+.report-meta{color:var(--sub);font-size:12.5px;margin:12px 0 0;line-height:1.7}
+.report-note{background:var(--dormant-bg);color:#6d4c10;border-radius:10px;
+  padding:10px 14px;font-size:13px;line-height:1.75;margin:12px 0}
+.report-body{font-size:15px;line-height:1.95;margin-top:6px}
+.report-body p{margin:0 0 1.05em}
+.report-body h3{font-size:18px;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:5px;border-bottom:1px solid var(--line)}
+.report-body h4{font-size:15.5px;margin:20px 0 7px}
+.report-body ul{margin:0 0 1em;padding-left:1.3em}
+.report-body li{margin:4px 0;line-height:1.75;word-break:break-all}
+.loading{color:var(--sub);font-size:14px;padding:22px 0;line-height:1.8}
+.filters{display:grid;gap:8px;margin:14px 0 6px}
+.filters .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters input,.filters select{height:40px;border:1px solid var(--line);border-radius:9px;
+  background:var(--panel);padding:0 10px;width:100%;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+/* イベントカード */
+.evcard{display:flex;gap:14px;border:1px solid var(--line);border-radius:12px;
+  padding:14px;margin-bottom:10px;background:var(--panel)}
+.evcard.soon{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.evdate{flex:0 0 58px;text-align:center;background:var(--active-bg);color:var(--accent);
+  border-radius:10px;padding:8px 2px;height:fit-content}
+.evdate .md{font-size:19px;font-weight:800;line-height:1.15}
+.evdate .wd{font-size:11.5px;font-weight:700}
+.evdate .yr{font-size:10.5px;color:var(--sub)}
+.evdate.past{background:var(--ended-bg);color:var(--ended)}
+.evdate.unknown{background:var(--dormant-bg);color:var(--dormant)}
+.evmain{flex:1 1 auto;min-width:0}
+.evmain .t{font-weight:700;font-size:15.5px;line-height:1.5}
+.evbadges{display:inline-flex;gap:5px;flex-wrap:wrap;margin-left:8px;vertical-align:2px}
+.evbadge{font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px}
+.evbadge.up{background:var(--active-bg);color:var(--active)}
+.evbadge.past{background:var(--ended-bg);color:var(--ended)}
+.evbadge.cancel{background:#f9dedc;color:#b3261e}
+.evbadge.online{border:1px solid var(--accent);color:var(--accent);background:none}
+.evbadge.soon{background:var(--accent);color:#fff}
+.evbadge.candidate{background:var(--dormant-bg);color:var(--dormant)}
+/* 期間・締切は見出しで一目で分かるよう強く出す */
+.evbadge.period{background:#c2511f;color:#fff}
+.evbadge.deadline{background:#b3261e;color:#fff}
+.evbadge.deadline.far{background:#f9dedc;color:#b3261e}
+.evbadge.deadline.past{background:var(--ended-bg);color:var(--ended)}
+.evdate .range{font-size:12.5px;font-weight:800;line-height:1.3}
+.evcard.deadline-soon{border-color:#b3261e;box-shadow:inset 3px 0 0 #b3261e}
+.evmeta dd.deadline{color:#b3261e;font-weight:700}
+/* イベントの表示切替（一覧／カレンダー） */
+.viewseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.viewseg button{border:0;border-radius:0;padding:4px 16px;font-weight:700;color:var(--sub);background:var(--panel);min-height:34px}
+.viewseg button[aria-pressed="true"]{background:#c2511f;color:#fff}
+/* カレンダー */
+.cal-head{display:flex;align-items:center;gap:8px;margin:14px 0 8px}
+.cal-head .cal-title{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:20px;font-weight:700;margin:0 auto}
+.cal-head button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:3px 12px;font-size:13px;min-height:34px;font-weight:600}
+.cal-head button:disabled{opacity:.35;cursor:default}
+.cal-long{border:1px solid #eda06f;background:#fdf1e7;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:12.5px;line-height:1.6}
+.cal-long b{color:#c2511f}
+.cal-long button{display:block;width:100%;text-align:left;background:none;border:0;padding:3px 2px;font-size:12.5px;line-height:1.55;min-height:28px}
+.cal-long .dl{color:#b3261e;font-weight:700}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cal-dow{background:var(--panel);text-align:center;font-size:11.5px;font-weight:700;color:var(--sub);padding:5px 0}
+.cal-dow.sun{color:#b3261e}.cal-dow.sat{color:var(--accent)}
+.cal-cell{background:var(--panel);min-height:86px;padding:3px 2px 4px;cursor:pointer;min-width:0}
+.cal-cell.other{background:#f4f7f6;color:var(--sub)}
+.cal-cell.other .cal-daynum{opacity:.45}
+.cal-cell.base{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal-cell.sel{background:var(--active-bg)}
+.cal-daynum{font-size:12.5px;font-weight:700;padding:1px 4px;display:flex;justify-content:space-between;align-items:baseline}
+.cal-daynum .base-tag{font-size:9.5px;color:var(--accent);font-weight:700}
+.cal-cell.sun .cal-daynum{color:#b3261e}
+.cal-cell.sat .cal-daynum{color:var(--accent)}
+.cal-chip{display:block;width:100%;text-align:left;border:0;border-radius:5px;margin:2px 0;padding:2px 4px;
+  font-size:10.5px;line-height:1.35;min-height:0;background:#f6d9c8;color:#7a3410;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-all}
+.cal-chip.period{background:#eda06f;color:#5c2708;font-weight:600}
+.cal-chip.period.cont{border-radius:0;margin-left:-2px;margin-right:-2px;width:calc(100% + 4px)}
+.cal-chip.period.seg-start{border-radius:5px 0 0 5px;margin-right:-2px;width:calc(100% + 2px)}
+.cal-chip.period.seg-end{border-radius:0 5px 5px 0;margin-left:-2px;width:calc(100% + 2px)}
+.cal-chip.deadline{background:#b3261e;color:#fff;font-weight:700}
+.cal-chip.past{background:var(--ended-bg);color:var(--ended)}
+.cal-more{font-size:10.5px;color:var(--sub);padding:1px 4px;font-weight:700}
+.cal-day-note{font-size:12.5px;font-weight:700;color:#b3261e;margin:10px 0 4px}
+.cal-day-note.period{color:#c2511f}
+.evcard.flash{outline:2px solid #c2511f;outline-offset:2px}
+@media (max-width:560px){.cal-cell{min-height:74px}.cal-chip{font-size:9.5px;-webkit-line-clamp:2}
+  .cal-head .cal-title{font-size:17px}}
+.evmeta{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;
+  font-size:13.5px;line-height:1.65}
+.evmeta dt{font-weight:700;color:var(--sub);white-space:nowrap}
+.evmeta dd{margin:0;min-width:0}
+.evsummary{font-size:13.5px;line-height:1.75;color:var(--ink);margin:9px 0 0}
+.evnote{font-size:12.5px;line-height:1.7;color:var(--sub);margin:7px 0 0}
+.evgroups{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  font-size:12.5px;color:var(--sub)}
+.evgroups button{border:1px solid var(--line);background:var(--active-bg);color:var(--accent);
+  border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600;min-height:30px}
+.evgroups button:hover{border-color:var(--accent)}
+.evgroups .self{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-weight:600}
+.evfoot{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:12.5px}
+.evapply{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+  border-radius:8px;padding:6px 14px;font-weight:700;font-size:13px}
+.evsrc{color:var(--sub)}
+@media (max-width:560px){.evcard{gap:10px;padding:12px}.evdate{flex-basis:50px}
+  .evdate .md{font-size:16px}}
+footer{max-width:1440px;margin:0 auto;padding:0 20px 36px;color:var(--sub);font-size:12.5px;line-height:1.8}
+details.about{margin-top:8px}
+details.about summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600;
+  list-style:none;display:inline-flex;align-items:center;gap:5px;padding:2px 0}
+details.about summary::-webkit-details-marker{display:none}
+details.about summary::after{content:"▸";font-size:11px}
+details.about[open] summary::after{content:"▾"}
+details.about .about-body{margin-top:6px;color:var(--sub);font-size:13px;line-height:1.75;max-width:900px}
+footer details.about{margin-top:0}
+footer details.about summary{font-size:12.5px}
+footer details.about .about-body{max-width:none;font-size:12.5px;line-height:1.8}
+footer .footer-brand{display:flex;align-items:center;gap:12px;margin-top:12px}
+footer .neotora-video{width:72px;height:72px;border-radius:16px;object-fit:cover;flex:0 0 auto;background:var(--panel)}
+footer .repo-link{margin:0}
+@media (min-width:901px){
+  /* 右ペインは地図カードと同高（JSで同期）にして内部スクロール */
+  .panel{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+    position:sticky;top:12px;min-height:0}
+}
+/* 固有URL・検索・地図フォーカス */
+.share-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.copy-btn{border:1px solid var(--accent);background:var(--panel);color:var(--accent);
+  border-radius:8px;padding:5px 14px;font-size:13px;font-weight:700;min-height:34px}
+.copy-btn:hover{background:var(--active-bg)}
+.share-path{font-size:12px;color:var(--sub);word-break:break-all}
+.focus-note{font-size:12.5px;color:var(--sub);background:#f4f7f6;border-radius:8px;
+  padding:7px 11px;margin:10px 0;line-height:1.65}
+.online-banner{border:1px solid var(--accent);color:var(--accent);border-radius:10px;
+  padding:10px 14px;font-size:13.5px;font-weight:600;margin:12px 0;line-height:1.7}
+.back-search{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);
+  background:var(--active-bg);color:var(--accent);border-radius:999px;
+  padding:5px 14px;font-size:13px;font-weight:700;margin:0 0 12px;min-height:34px}
+mark{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
+.search-tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:16px 0 4px;flex-wrap:wrap}
+.search-form{display:grid;gap:8px;margin:14px 0 6px}
+.search-form .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.search-form .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media (max-width:560px){.search-form .row3{grid-template-columns:1fr 1fr}}
+.search-form input,.search-form select{height:40px;border:1px solid var(--line);border-radius:9px;
+  background:var(--panel);padding:0 10px;width:100%;font-size:14px}
+.search-form label{font-size:12px;color:var(--sub);font-weight:700;display:grid;gap:4px}
+.search-main{display:flex;gap:8px}.search-main input{flex:1}
+.search-main button{background:var(--accent);color:#fff;border:0;border-radius:9px;
+  padding:0 20px;font-weight:700;min-height:40px}
+.result-snippet{font-size:13px;line-height:1.7;color:var(--ink);margin-top:5px}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+@media (max-width:560px){.topic-grid{grid-template-columns:1fr}}
+.topic-card{display:block;width:100%;text-align:left;border:1px solid var(--line);
+  border-radius:12px;padding:13px 15px;background:var(--panel)}
+.topic-card:hover{border-color:var(--accent)}
+.topic-card .t{font-weight:700;font-size:15.5px}
+.topic-card .m{color:var(--sub);font-size:12.5px;margin-top:3px;line-height:1.6}
+.city-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.city-chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;
+  padding:4px 12px;font-size:13px;min-height:32px}
+.city-chips button:hover{border-color:var(--accent)}
+.evtitle-btn{border:0;background:none;padding:0;text-align:left;font-weight:700;
+  font-size:15.5px;line-height:1.5;min-height:0;color:var(--ink)}
+.evtitle-btn:hover{color:var(--accent);text-decoration:underline}
+.evdetail-btn{border:1px solid var(--accent);background:none;color:var(--accent);
+  border-radius:8px;padding:5px 13px;font-weight:700;font-size:13px;min-height:32px}
+#suggest .suggest-all{font-weight:700;color:var(--accent);background:var(--active-bg)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);z-index:80;
+  bottom:max(calc(env(safe-area-inset-bottom,0px) + 18px),calc(var(--bottom-padding,0px) + 18px));
+  background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px;font-size:13.5px;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s;
+  max-width:92vw;text-align:center;line-height:1.6}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;padding:8px 12px 24px}
+  header,.controls,footer{padding-left:12px;padding-right:12px}
+  .mapcard{position:static}
+  .layout.map-small{grid-template-columns:1fr}
+  svg#map{height:52vh}
+  .layout.map-small svg#map{height:34vh}
+  .inset{width:84px;left:8px;top:8px}.inset svg{height:58px}
+  .mapctl{right:8px;bottom:8px}
+  .maptools .crumb{font-size:14px}
+  .layerseg button{padding:3px 10px}
+  .maptools button{padding:3px 8px}
+  .panel{padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>全国シビックテック団体マップ</h1>
+  <p>実質的にシビックテックをしている団体・コミュニティ367件（うち「関連団体」64件）と、関連イベント184件の地図です。都道府県・市区町村をタップするか検索して、地域の概要と各団体のレポートが読めます。</p>
+  <details class="about"><summary>このマップについて</summary><div class="about-body">名称を問わず、実質的にシビックテックをしていると思われる団体・コミュニティを網羅的に調査したリスト（2026年12月16日・v8）の地図です。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件（通常収録23件＋「関連団体」64件）を追加し、追加分の活動状況・公式URL・活動地域を調査しました。各団体には概要のタブと「団体レポート」があり、全367件分を作成しています（v5収録の280件は平均約3,100字、追加87件は平均約1,650字。追加87件は概要タブにも出典と判定根拠を示します）。「終了」や活動状況が「不明」の団体も含みます。各地の関連イベント184件（開催予定73件、2026年9月15日〜2027年3月開催分）も収録し、団体・都道府県に紐付けています。地図上部の「団体／イベント」で、団体の数と開催予定イベントの開催地を切り替えて表示できます。イベントは一覧のほか月表示のカレンダーでも見られ、複数日にわたる期間イベントと応募・申込の締切は見出しに明示しています。地図はドラッグで移動、ピンチやホイールで拡大縮小できます。判定基準や出典などの詳細はページ下部の「データについて」にまとめています。</div></details>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="controls">
+  <div class="searchwrap">
+    <input id="search" type="search" placeholder="団体・イベント・地域を検索（例：沖縄市、オープンデータ）" aria-label="検索" autocomplete="off">
+    <div id="suggest" role="listbox"></div>
+  </div>
+  <div class="chips" id="statusChips" role="group" aria-label="活動状況で絞り込み">
+    <button class="chip" data-status="all" aria-pressed="true">すべて</button>
+    <button class="chip" data-status="活動中" aria-pressed="false"><span class="dot active"></span>活動中</button>
+    <button class="chip" data-status="不明" aria-pressed="false"><span class="dot dormant"></span>不明</button>
+    <button class="chip" data-status="終了" aria-pressed="false"><span class="dot ended"></span>終了</button>
+  </div>
+  <div class="chips" id="catChips" role="group" aria-label="収録区分で絞り込み">
+    <button class="chip" data-cat="all" aria-pressed="true">通常＋関連</button>
+    <button class="chip" data-cat="normal" aria-pressed="false">通常収録</button>
+    <button class="chip" data-cat="related" aria-pressed="false">関連団体</button>
+  </div>
+  <button class="chip" id="searchPageBtn">検索ページ</button>
+  <button class="chip" id="groupsBtn">団体一覧</button>
+  <button class="chip" id="reportsBtn">レポート一覧</button>
+  <button class="chip" id="eventsBtn">イベント一覧</button>
+  <button class="chip" id="calendarBtn">カレンダー</button>
+</div>
+<div class="layout">
+  <section class="mapcard" aria-label="日本地図">
+    <div class="maptools">
+      <span class="crumb" id="crumb">日本全国</span>
+      <span class="layerseg" role="group" aria-label="地図に表示するもの">
+        <button id="layerGroups" aria-pressed="true" title="団体の数を地図に表示します">団体</button>
+        <button id="layerEvents" aria-pressed="false" title="開催予定イベントの開催地を地図に表示します">イベント</button>
+      </span>
+      <button id="nationalMapBtn" aria-pressed="false"
+        aria-label="全国・広域の団体46件の一覧を表示"
+        title="特定の都道府県に割り当てない全国・広域の団体（Code for CATなど）の一覧を表示します">全国・広域<span class="nat-count" aria-hidden="true">46</span></button>
+      <button id="mapSizeBtn" aria-pressed="false" aria-label="地図を小さくする" title="概要を読むときに地図を小さくして右ペインを広げます">小さく</button>
+    </div>
+    <div class="mapwrap">
+      <svg id="map" role="img" aria-label="都道府県・市区町村境界の地図"></svg>
+      <div class="inset" id="okinawaInset" title="沖縄県を表示"></div>
+      <div class="mapctl">
+        <div class="zoomstack">
+          <button id="zoomIn" aria-label="拡大" title="拡大">＋</button>
+          <button id="resetBtn" aria-label="全国の初期表示に戻る" title="全国の初期表示（位置と倍率）に戻ります"><span aria-hidden="true">全体</span></button>
+          <button id="zoomOut" aria-label="縮小" title="縮小">−</button>
+        </div>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</div>
+<footer>
+<details class="about"><summary>データについて（判定基準・出典・注記）— 団体リスト v8（2026-12-16、367件）／イベント184件</summary><div class="about-body">
+  境界データ：「国土数値情報（行政区域データ）」（国土交通省）を加工して作成（geolonia/japanese-admins 経由、2026年1月1日時点の行政区域、形状を間引き・軽量化）。地図は境界ポリゴンのみで描画しており、位置は概略です。<br>
+  団体データ：全国シビックテック団体リスト v8（2026-12-16、367件。活動中188／不明83／終了96。通常収録303件＋関連団体64件）。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件を追加し、追加分の活動状況・公式URL・活動地域を調査済みです。名前に「Code for」「Civictech／Civic Tech」「シビックテック」を含むものはシビックテック団体として通常収録し、団体かプロジェクトか判断が微妙なものは「関連団体」として収録しています（上部の収録区分チップで切り替えられます）。活動状況はWeb・ニュース・ブログ・SNSの発信をもとに判定したもので、「不明」は発信が確認できない団体、「終了」には最終確認が古いため終了と判定した団体（存続の可能性を否定するものではありません）を含みます。市区町村は活動地域の記載から特定できた団体のみ割り当てています（推測では割り当てていません）。各団体の出典URLは概要とレポート内に記載しています。個人名は、代表者・理事・発起人や登壇者など公開情報で氏名と役割が明記されている人のみを掲載し、一般参加者・未成年・個人の連絡先・家族など私的事情は載せない基準で全件を点検し、v8でキーパーソン・連絡先欄とレポート本文を修正しました（活動名義がある人は活動名義で表記）。<br>
+  団体レポート：全367件に作成（平均約2,730字）。v5収録の280件は平均約3,066字で、公開情報が限られる36件は水増しせず短めにし、理由をレポート冒頭に明記しています。構成は概要／成り立ち・沿革／主な活動と代表事例／近年の動き／キーパーソンと運営体制／地域における位置づけ・他団体との関係／現状と課題・今後の見通し／出典です。v7で追加した87件は平均約1,649字で、概要／成り立ち・沿革／主な活動／近年の動き／キーパーソン／出典の構成とし、確認できていない事項は推測で埋めず本文に明記しています。追加87件は概要タブにも出典URLと活動状況の判定根拠を示しています。<br>
+  イベントデータ：各地のシビックテック関連イベント184件（開催予定73件／開催済み110件／中止1件、2026年9月15日〜2027年3月開催分、2026年12月15日時点の調査）。うち94件は収録団体50件に紐付け、残り90件は自治体・大学などリスト外主催の関連イベントです。日時・会場・参加費など確認できなかった項目は「未確認」と表示しています。申込方法や最新の開催可否は、申込・出典リンク先で確認してください。地図の「イベント」表示では開催予定のみを市区町村の中心に橙の○で示し（会場の正確な位置ではありません）、オンラインのみの開催予定は地図に出さず件数を凡例に注記しています。複数日のイベントは見出しに「○日間 開始〜終了」、応募・申込の締切が分かるものは「締切 ○/○・あと○日」（基準日2026年12月15日時点）を表示し、カレンダーでは締切日にも赤い印を置いています。締切が確認できない応募系は「締切未確認」と明記します。
+</div></details>
+<div class="footer-brand">
+<video class="neotora-video" width="72" height="72" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="ネオトラ（待機中アニメーション）" title="ネオトラ">
+<source src="assets/neotora-idle-128.mp4" type="video/mp4">
+<source src="assets/neotora-idle-128.webm" type="video/webm">
+</video>
+<p class="repo-link">データ・ソース：<a href="https://github.com/otkzh/civic-tech-japan-map" target="_blank" rel="noopener">GitHubリポジトリ（otkzh/civic-tech-japan-map）</a></p>
+</div>
+<script>(function(){var nv=document.querySelector(".neotora-video");if(!nv)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){nv.removeAttribute("autoplay");nv.pause();return;}nv.muted=true;function play(){var p=nv.play();if(p&&p.catch)p.catch(function(){});}nv.addEventListener("canplay",play);if("IntersectionObserver" in window){new IntersectionObserver(function(es){if(es[0].isIntersecting)play();}).observe(nv);}document.addEventListener("visibilitychange",function(){if(!document.hidden)play();});play();})();</script>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/reports-meta.js"></script>
+<script src="assets/events.js"></script>
+<script src="assets/slugs.js"></script>
+<script>
+(function(){
+"use strict";
+var D=window.CTDATA;
+var PREFS=D.prefs, MUNIS=D.munis, UNITS=D.units, GROUPS=D.groups, SUM={};
+D.summaries.forEach(function(s){SUM[s["都道府県"]]=s;});
+var STATUS_CLASS={"活動中":"active","不明":"dormant","終了":"ended"};
+var REPORT_META=window.CTREPORT_META||{};
+var EVD=window.CTEVENTS||{generated_at:"2026-12-15",count:0,events:[],by_group:{}};
+var EVENTS=EVD.events,EV_BY_GROUP=EVD.by_group,EV_BY_ID={},GROUP_BY_NAME={};
+EVENTS.forEach(function(e){EV_BY_ID[e.event_id]=e;});
+GROUPS.forEach(function(g){GROUP_BY_NAME[g.name]=g;});
+var state={status:"all",cat:"all",mode:"home",pref:null,muni:null,group:null,groupTab:"overview",
+  mapLayer:"groups",panelKind:"home",cityEvent:null,
+  back:null,reportFilters:{q:"",pref:"all",status:"all"},
+  eventFilters:{q:"",pref:"all",status:"開催予定",online:"all"},eventBack:null,
+  eventView:"list",calY:2026,calM:12,calDay:"2026-12-15"};
+var svg=document.getElementById("map"), panel=document.getElementById("panel");
+var NS="http://www.w3.org/2000/svg";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function isRelated(g){return g.cat==="関連団体";}
+function catBadge(g){return isRelated(g)?'<span class="badge related">関連団体</span>':"";}
+function prefLabel(g){return g.pref||"活動地域未確認";}
+function areaLabel(g){return g.area&&g.area!=="不明"?"・"+g.area:"";}
+function groupPrefs(g){return g.pref?g.pref.split("・"):[];}
+function filtered(list){return list.filter(function(g){
+  return (state.status==="all"||g.status===state.status)&&
+    (state.cat==="all"||(state.cat==="related")===isRelated(g));});}
+function byPref(p){return GROUPS.filter(function(g){
+  return groupPrefs(g).indexOf(p)>=0;});}
+function byMuni(p,m){return GROUPS.filter(function(g){
+  return groupPrefs(g).indexOf(p)>=0&&g.munis.indexOf(m)>=0&&!!unitFor(p,m);});}
+function counts(list){var c={"活動中":0,"不明":0,"終了":0};
+  list.forEach(function(g){if(c[g.status]!=null)c[g.status]++;});return c;}
+function barHTML(list){var c=counts(list),t=list.length||1;
+  return '<div class="bar" role="img" aria-label="活動中'+c["活動中"]+'件、不明'+
+  c["不明"]+'件、終了'+c["終了"]+'件"><i class="b-active" style="width:'+(c["活動中"]/t*100)+'%"></i>'+
+  '<i class="b-dormant" style="width:'+(c["不明"]/t*100)+'%"></i>'+
+  '<i class="b-ended" style="width:'+(c["終了"]/t*100)+'%"></i></div>';}
+function countsHTML(list){var c=counts(list);
+  return '<div class="counts"><span class="c-active">活動中 '+c["活動中"]+'</span>'+
+  '<span class="c-dormant">不明 '+c["不明"]+'</span>'+
+  '<span class="c-ended">終了 '+c["終了"]+'</span><span>計 '+list.length+'件</span></div>'+
+  barHTML(list);}
+/* projection */
+var KX=0.82;
+function X(lon){return lon*KX;} function Y(lat){return -lat;}
+function pathOf(polys){var d="";
+  polys.forEach(function(r){r.forEach(function(p,i){d+=(i?"L":"M")+X(p[0]).toFixed(3)+" "+Y(p[1]).toFixed(3);});d+="Z";});
+  return d;}
+var view={x:0,y:0,w:10,h:10};
+/* mapPref: 地図が今どの範囲を映しているか（null=全国）。右ペインの表示内容とは分けて持つ。
+   initialView: その範囲の初期表示。「◯◯の初期表示」ボタンと拡大縮小の限界の基準になる。 */
+var mapPref=null,initialView=null;
+function viewOf(bbox,pad){
+  var x0=X(bbox[0]),x1=X(bbox[2]),y0=Y(bbox[3]),y1=Y(bbox[1]);
+  var w=x1-x0,h=y1-y0;pad=pad==null?0.04:pad;
+  return {x:x0-w*pad,y:y0-h*pad,w:w*(1+pad*2),h:h*(1+pad*2)};}
+function setView(bbox,pad){view=viewOf(bbox,pad);initialView={x:view.x,y:view.y,w:view.w,h:view.h};applyView();}
+function applyView(){svg.setAttribute("viewBox",view.x+" "+view.y+" "+view.w+" "+view.h);}
+/* SVGはpreserveAspectRatio="xMidYMid meet"で余白が入るため、画面座標との換算は
+   実効スケール（px／地図単位）と余白オフセットで行う。以前は幅・高さ別々に割っており、
+   縦横で移動量がずれていた。 */
+function viewScale(v){
+  var rect=svg.getBoundingClientRect();
+  var scale=Math.min(rect.width/v.w,rect.height/v.h);
+  return {rect:rect,scale:scale,
+    ox:(rect.width-v.w*scale)/2,oy:(rect.height-v.h*scale)/2};}
+function toMap(clientX,clientY,v){
+  var s=viewScale(v||view);
+  return {x:(v||view).x+(clientX-s.rect.left-s.ox)/s.scale,
+          y:(v||view).y+(clientY-s.rect.top-s.oy)/s.scale};}
+function clampView(){
+  if(!initialView)return;
+  var minW=initialView.w/60,maxW=initialView.w*3;
+  if(view.w<minW||view.w>maxW){
+    var r=(view.w<minW?minW:maxW)/view.w,cx=view.x+view.w/2,cy=view.y+view.h/2;
+    view.w*=r;view.h*=r;view.x=cx-view.w/2;view.y=cy-view.h/2;}
+  /* 中心が初期表示の範囲から大きく外れないようにし、地図を見失わないようにする */
+  var cx2=view.x+view.w/2,cy2=view.y+view.h/2;
+  cx2=Math.max(initialView.x-initialView.w*0.7,
+       Math.min(initialView.x+initialView.w*1.7,cx2));
+  cy2=Math.max(initialView.y-initialView.h*0.7,
+       Math.min(initialView.y+initialView.h*1.7,cy2));
+  view.x=cx2-view.w/2;view.y=cy2-view.h/2;}
+var HOME_BBOX=[128.7,30.6,146.4,45.9];
+function el(name,attrs,parent){var e=document.createElementNS(NS,name);
+  for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function ratioColor(r){ /* active ratio 0..1 -> pale to teal */
+  var stops=[[0,"#eef1ee"],[0.34,"#cfe6da"],[0.67,"#7fc4ae"],[1,"#0e7c6b"]];
+  for(var i=1;i<stops.length;i++){if(r<=stops[i][0])return stops[i][1];}
+  return stops[stops.length-1][1];}
+/* 件数マーカーが重ならないよう、元の位置へ引き戻す力とマーカー同士の反発で
+   配置を緩和する。大きさは画面上のpxで決める（拡大縮小しても丸数字は同じ大きさで、
+   件数にもよらない）。以前は半径が画面上約8pxしかなく、タップしにくかった。 */
+var LABEL_FONT_PX=11;
+/* 全国表示では列島の形が見えるよう半径9.5pxまで小さくし、拡大したら少しだけ
+   大きくする（上限12px）。件数にかかわらず同一サイズ。当たり判定は別に大きく取る。 */
+function markerRadiusPx(){
+  var zoom=initialView&&view.w?initialView.w/view.w:1;
+  var base=mapPref?10.5:9.5;
+  var r=base+Math.log2(Math.max(zoom,0.25))*1.1;
+  return Math.max(8.5,Math.min(12,r));
+}
+function declutter(items,scale){
+  var rPx=markerRadiusPx();
+  /* 県・市から大きくずれないよう、ずらし幅に上限を付ける */
+  var maxDisp=(mapPref?44:34)/scale;
+  items.forEach(function(it){it.x=it.bx;it.y=it.by;it.ox=it.bx;it.oy=it.by;
+    it.r=rPx/scale;it.rPx=rPx;
+    var labelHalf=it.labelText?it.labelText.length*LABEL_FONT_PX*0.42:0;
+    it.er=Math.min(Math.max(rPx,labelHalf),rPx+10)/scale+1/scale;});
+  for(var iter=0;iter<160;iter++){
+    for(var i=0;i<items.length;i++)for(var j=i+1;j<items.length;j++){
+      var a=items[i],b=items[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.er+b.er;
+      if(d<min){
+        if(d<1e-9){var ang=i*2.399+j;dx=Math.cos(ang);dy=Math.sin(ang);d=1;}
+        var push=(min-d)/2,ux=dx/d,uy=dy/d;
+        a.x-=ux*push;a.y-=uy*push;b.x+=ux*push;b.y+=uy*push;
+      }
+    }
+    items.forEach(function(it){
+      it.x+=(it.ox-it.x)*0.09;it.y+=(it.oy-it.y)*0.09;
+      var dx=it.x-it.ox,dy=it.y-it.oy,d=Math.hypot(dx,dy);
+      if(d>maxDisp){it.x=it.ox+dx/d*maxDisp;it.y=it.oy+dy/d*maxDisp;}
+    });
+  }
+  /* ラベルは上下どちらが重ならないかで選ぶ（既定は上） */
+  var off=(rPx+8)/scale,font=LABEL_FONT_PX/scale,placed=[];
+  items.forEach(function(it){
+    if(!it.labelText)return;
+    var best=-1,bestScore=Infinity;
+    [-1,1].forEach(function(side){
+      var ly=it.y+side*off,score=side<0?0:0.5;
+      placed.forEach(function(pl){
+        if(Math.abs(it.x-pl.x)<(it.labelText.length+pl.labelText.length)*font/2&&
+           Math.abs(ly-pl.ly)<font*1.25)score+=10;});
+      items.forEach(function(o){
+        if(o!==it&&Math.hypot(it.x-o.x,ly-o.y)<o.r+font*0.6)score+=3;});
+      if(score<bestScore){bestScore=score;best=side;}
+    });
+    it.labelSide=best;it.ly=it.y+best*off;placed.push(it);
+  });
+}
+/* マーカーだけを描き直せるよう、仕様を保持する。拡大縮小・移動のあとに
+   これを呼び直すことで、丸数字の画面上の大きさと重なり回避が保たれる。 */
+var markerLayer=null,currentMarkers=[];
+function renderMarkerLayer(){
+  if(!markerLayer)return;
+  while(markerLayer.firstChild)markerLayer.removeChild(markerLayer.firstChild);
+  var scale=viewScale(view).scale;
+  declutter(currentMarkers,scale);
+  currentMarkers.forEach(function(it){
+    if(Math.hypot(it.x-it.ox,it.y-it.oy)>it.r*0.6){
+      el("line",{"class":"leader",x1:it.ox,y1:it.oy,x2:it.x,y2:it.y},markerLayer);
+      el("circle",{"class":"anchor",cx:it.ox,cy:it.oy,r:2.2/scale},markerLayer);
+    }
+  });
+  currentMarkers.forEach(function(it){
+    var g=el("g",{"class":"marker"},markerLayer);
+    /* 詳細画面では対象の市区町村以外を薄くし、対象を際立たせる */
+    if(focusState&&focusState.city&&it.labelText&&it.labelText!==focusState.city)
+      g.setAttribute("opacity","0.32");
+    var fill=it.cls==="event"?"#c2511f":it.cls==="active"?"var(--active)":
+      it.cls==="dormant"?"var(--dormant)":"var(--ended)";
+    /* タップしやすいよう、見た目より大きな透明の当たり判定を敷く */
+    el("circle",{"class":"hit",cx:it.x,cy:it.y,r:20/scale},g);
+    /* イベントも団体と同じ丸数字。色（橙）で区別する */
+    el("circle",{cx:it.x,cy:it.y,r:it.r,fill:fill},g);
+    var fontPx=it.rPx*(String(it.n).length>=2?1.02:1.16);
+    var t=el("text",{x:it.x,y:it.y+fontPx*0.36/scale,
+      "font-size":fontPx/scale},g);t.textContent=it.n;
+    var title=el("title",{},g);title.textContent=it.label+"："+it.n+"件";
+    g.addEventListener("click",function(ev){
+      if(!clickSuppressed()){ev.stopPropagation();it.onClick();}});
+    if(it.labelText&&!(focusState&&focusState.city===it.labelText)){
+      var lt=el("text",{"class":"mlabel",x:it.x,
+        y:it.y+(it.labelSide<0?-(it.rPx+3)/scale:(it.rPx+14)/scale),
+        "font-size":LABEL_FONT_PX/scale},markerLayer);
+      lt.textContent=it.labelText;
+    }
+  });
+  /* 検索・テーマのヒット地点（小さな点。タップで詳細へ） */
+  (focusState&&focusState.points?focusState.points:[]).forEach(function(pt){
+    var g=el("g",{"class":"marker"},markerLayer);
+    el("circle",{"class":"hit",cx:X(pt.c[0]),cy:Y(pt.c[1]),r:16/scale},g);
+    el("circle",{cx:X(pt.c[0]),cy:Y(pt.c[1]),r:5.5/scale,
+      fill:pt.kind==="event"?"#c2511f":"var(--accent)",stroke:"#fff",
+      "stroke-width":1.4/scale},g);
+    var t=el("title",{},g);t.textContent=pt.label;
+    if(pt.onClick)g.addEventListener("click",function(ev){
+      if(!clickSuppressed()){ev.stopPropagation();pt.onClick();}});
+  });
+  /* 対象そのもののピン（リング＋中心点＋ラベル） */
+  if(focusState&&focusState.c){
+    var fx=X(focusState.c[0]),fy=Y(focusState.c[1]);
+    el("circle",{cx:fx,cy:fy,r:17/scale,fill:"none",
+      stroke:focusState.kind==="event"?"#c2511f":"var(--accent)",
+      "stroke-width":2.4/scale,"pointer-events":"none"},markerLayer);
+    el("circle",{cx:fx,cy:fy,r:6/scale,
+      fill:focusState.kind==="event"?"#c2511f":"var(--accent)",
+      stroke:"#fff","stroke-width":1.6/scale,"pointer-events":"none"},markerLayer);
+    if(focusState.label){
+      var lt2=el("text",{"class":"mlabel",x:fx,y:fy-23/scale,
+        "font-size":12.5/scale,"font-weight":"700"},markerLayer);
+      lt2.textContent=focusState.label.length>12
+        ?focusState.label.slice(0,12)+"…":focusState.label;
+    }
+  }
+}
+var markerRedrawTimer=null;
+function scheduleMarkerRedraw(){
+  clearTimeout(markerRedrawTimer);
+  markerRedrawTimer=setTimeout(renderMarkerLayer,140);}
+function markerItem(cx,cy,n,cls,label,onClick,labelText){
+  /* 丸数字は件数にかかわらず同一サイズ（団体・イベント共通） */
+  return {bx:cx,by:cy,x:cx,y:cy,n:n,cls:cls,label:label,onClick:onClick,
+    labelText:labelText||null};
+}
+function statusLegendHTML(){
+  return '<span><span class="dot active"></span>活動中</span>'+
+    '<span><span class="dot dormant"></span>不明</span>'+
+    '<span><span class="dot ended"></span>終了</span>';}
+function dominantCls(list){var c=counts(list);
+  if(c["活動中"]>0)return "active";if(c["不明"]>0)return "dormant";return "ended";}
+/* ---- 開催予定イベントの地図上の位置 ----
+   市区町村の中心に置く。オンラインのみ（会場がオンライン、または市区町村が
+   特定できずオンライン参加のみ）は地図に出さず、件数を凡例に注記する。
+   市区町村が未確認でも都道府県が分かるものは県の中心に「市区町村未確認」
+   として置き、複数都市開催は各都市に置く。開催済み・中止は地図に出さない。 */
+var UNIT_BY_PREF_CITY={},PREF_BY_NAME={};
+UNITS.forEach(function(u){UNIT_BY_PREF_CITY[u.pref+"|"+u.name]=u;});
+PREFS.forEach(function(p){PREF_BY_NAME[p.name]=p;});
+function unitFor(pref,city){
+  var u=UNIT_BY_PREF_CITY[pref+"|"+city];
+  if(u)return u;
+  /* 境界データ側で名称が欠けた市区町村（例：大和郡山市が「山市」）への当てはめ */
+  var cand=UNITS.filter(function(x){
+    return x.pref===pref&&x.name.length>=2&&city.length>x.name.length&&
+      city.slice(city.length-x.name.length)===x.name;});
+  return cand.length===1?cand[0]:null;
+}
+function eventPlaces(ev){
+  var cityKnown=ev.city&&ev.city!=="未確認";
+  var venueOnline=/^オンライン/.test(ev.venue||"");
+  /* オンラインのみ：会場がオンライン表記、または開催地の都道府県も分からないもの。
+     都道府県だけ分かる対面併催（市区町村未確認）は県の中心に置く。 */
+  if(ev.online===true&&(venueOnline||!ev.prefecture||ev.prefecture==="未確認"))
+    return null;
+  if(!ev.prefecture||ev.prefecture==="未確認")return null;
+  var places=[];
+  if(cityKnown){
+    ev.city.split(/[・／、]/).forEach(function(c){
+      c=c.trim();if(!c)return;
+      var u=unitFor(ev.prefecture,c);
+      if(u)places.push({pref:ev.prefecture,city:c,c:u.c,approx:false});
+    });
+    if(places.length)return places;
+  }
+  var pref=PREF_BY_NAME[ev.prefecture];
+  if(pref&&pref.c)return [{pref:ev.prefecture,
+    city:cityKnown?ev.city:"市区町村未確認",c:pref.c,approx:true}];
+  return null;
+}
+var UPCOMING=EVENTS.filter(function(e){return e.status==="開催予定";});
+var EV_ONLINE_ONLY=[],EV_PLACED=[],EV_PLACES_BY_ID={};
+UPCOMING.forEach(function(ev){
+  var places=eventPlaces(ev);
+  if(places){EV_PLACED.push(ev);EV_PLACES_BY_ID[ev.event_id]=places;}
+  else EV_ONLINE_ONLY.push(ev);
+});
+function upcomingInPref(pref){
+  return EV_PLACED.filter(function(ev){
+    return EV_PLACES_BY_ID[ev.event_id].some(function(pl){return pl.pref===pref;});});
+}
+function upcomingInCity(pref,city){
+  return EV_PLACED.filter(function(ev){
+    return EV_PLACES_BY_ID[ev.event_id].some(function(pl){
+      return pl.pref===pref&&pl.city===city;});});
+}
+function eventFill(n){ /* 開催予定の件数で色の濃さを変える */
+  return n===0?"var(--map-land)":n===1?"#f6d9c8":n<=3?"#eda06f":"#c2511f";}
+function drawMap(){
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var geoLayer=el("g",{},svg);
+  markerLayer=el("g",{},svg);
+  var legend=document.getElementById("legend");
+  var evMode=state.mapLayer==="events";
+  currentMarkers=[];
+  if(!mapPref){
+    PREFS.forEach(function(p){
+      var fill,titleText;
+      if(evMode){
+        var n=upcomingInPref(p.name).length;
+        fill=eventFill(n);titleText=p.name+"：開催予定イベント"+n+"件";
+      }else{
+        var list=filtered(byPref(p.name)),all=byPref(p.name);
+        var ratio=all.length?counts(filtered(all))["活動中"]/Math.max(1,filtered(all).length):0;
+        if(state.status!=="all")ratio=list.length?1:0;
+        fill=list.length?ratioColor(state.status==="all"?ratio:0.8):"var(--map-land)";
+        titleText=p.name+"："+list.length+"件";
+      }
+      var path=el("path",{"class":"pref",d:pathOf(p.polys),fill:fill},geoLayer);
+      var t=el("title",{},path);t.textContent=titleText;
+      path.addEventListener("click",function(){if(!clickSuppressed())selectPref(p.name);});
+    });
+    PREFS.forEach(function(p){
+      if(!p.c||p.name==="沖縄県")return; /* 沖縄はインセットで表示 */
+      if(evMode){
+        var n=upcomingInPref(p.name).length;
+        if(!n)return;
+        currentMarkers.push(markerItem(X(p.c[0]),Y(p.c[1]),n,"event",
+          p.name+"の開催予定イベント",function(){selectPref(p.name);}));
+      }else{
+        var list=filtered(byPref(p.name));
+        if(!list.length)return;
+        currentMarkers.push(markerItem(X(p.c[0]),Y(p.c[1]),list.length,
+          dominantCls(list),p.name,function(){selectPref(p.name);}));
+      }
+    });
+    if(evMode){
+      legend.innerHTML='<span>橙の○＝開催予定の件数（オンラインのみ'+
+        EV_ONLINE_ONLY.length+'件は地図外）</span>'+
+        '<button id="legendOnlineBtn">オンラインを見る</button>';
+      document.getElementById("legendOnlineBtn").addEventListener("click",function(){
+        showEventList({q:"",pref:"all",status:"開催予定",online:"online",view:"list",returnTo:null});});
+    }else{
+      legend.innerHTML='<span>○＝団体数、色の濃さ＝活動中の割合。県をタップで市区町村へ。</span>'+statusLegendHTML();
+    }
+  }else{
+    var sel=mapPref;
+    PREFS.forEach(function(p){
+      var path=el("path",{"class":"pref",d:pathOf(p.polys),fill:"var(--map-land)",
+        opacity:p.name===sel?0:0.55},geoLayer);
+      var t=el("title",{},path);t.textContent=p.name;
+      path.addEventListener("click",function(){if(!clickSuppressed())selectPref(p.name);});
+    });
+    (MUNIS[sel]||[]).forEach(function(m){
+      var cls,path,titleText;
+      if(evMode){
+        var n=upcomingInCity(sel,m.city).length;
+        cls="muni"+(n?" hasev":"")+(state.muni===m.city?" sel":"");
+        titleText=sel+m.name+"：開催予定イベント"+n+"件";
+        path=el("path",{"class":cls,d:pathOf(m.polys)},geoLayer);
+        var t2=el("title",{},path);t2.textContent=titleText;
+        path.addEventListener("click",function(){
+          if(!clickSuppressed())showCityEvents(sel,m.city);});
+      }else{
+        var list=filtered(byMuni(sel,m.city));
+        cls="muni"+(list.length?" has":"")+(state.muni===m.city?" sel":"");
+        path=el("path",{"class":cls,d:pathOf(m.polys)},geoLayer);
+        var t3=el("title",{},path);
+        t3.textContent=sel+m.name+"："+list.length+"件";
+        path.addEventListener("click",function(){
+          if(!clickSuppressed())selectMuni(sel,m.city);});
+      }
+    });
+    var selPref=PREF_BY_NAME[sel];
+    if(selPref)el("path",{d:pathOf(selPref.polys),fill:"none",
+      stroke:"var(--accent)","stroke-width":2.2,"vector-effect":"non-scaling-stroke",
+      "pointer-events":"none"},geoLayer);
+    if(evMode){
+      var byCity={};
+      EV_PLACED.forEach(function(ev){
+        EV_PLACES_BY_ID[ev.event_id].forEach(function(pl){
+          if(pl.pref!==sel)return;
+          if(!byCity[pl.city])byCity[pl.city]={c:pl.c,n:0};
+          byCity[pl.city].n++;});});
+      Object.keys(byCity).forEach(function(city){
+        var info=byCity[city];
+        currentMarkers.push(markerItem(X(info.c[0]),Y(info.c[1]),info.n,"event",
+          sel+city+"の開催予定イベント",
+          function(){showCityEvents(sel,city);},city));
+      });
+      var prefOnline=EV_ONLINE_ONLY.filter(function(ev){
+        return ev.prefecture===sel;}).length;
+      legend.innerHTML='<span>橙の○＝開催予定数（市区町村の中心）。'+
+        (prefOnline?'オンラインのみ'+prefOnline+'件は地図外。':'')+'</span>';
+    }else{
+      UNITS.filter(function(u){return u.pref===sel;}).forEach(function(u){
+        var list=filtered(byMuni(sel,u.name));
+        if(!list.length||!u.c)return;
+        currentMarkers.push(markerItem(X(u.c[0]),Y(u.c[1]),list.length,
+          dominantCls(list),u.name,function(){selectMuni(sel,u.name);},u.name));
+      });
+      legend.innerHTML='<span>○＝市区町村の団体数。</span>'+statusLegendHTML();
+    }
+  }
+  renderMarkerLayer();
+  /* 沖縄インセットは全国表示のときだけ。各県の地図では出さない */
+  var inset=document.getElementById("okinawaInset");
+  if(!mapPref){inset.style.display="";drawInset();}
+  else inset.style.display="none";
+  updateResetLabel();
+}
+function updateResetLabel(){
+  var b=document.getElementById("resetBtn");
+  var name=mapPref||"全国";
+  b.innerHTML='<span aria-hidden="true">全体</span>';
+  b.setAttribute("aria-label",name+"の初期表示に戻る");
+  b.title=name+"の初期表示（位置と倍率）に戻ります。表示中のページはそのままです";
+}
+function drawInset(){
+  var box=document.getElementById("okinawaInset");
+  var p=PREFS.filter(function(x){return x.name==="沖縄県";})[0];
+  var evMode=state.mapLayer==="events";
+  var n=evMode?upcomingInPref("沖縄県").length:filtered(byPref("沖縄県")).length;
+  var polys=p.polys.filter(function(r){
+    return r.some(function(pt){return pt[0]>126.8&&pt[0]<128.6&&pt[1]>25.9&&pt[1]<27.4;});});
+  var markerCls=evMode?"event":(n?dominantCls(filtered(byPref("沖縄県"))):"ended");
+  var markerFill=evMode?"#c2511f":markerCls==="active"?"var(--active)":
+    markerCls==="dormant"?"var(--dormant)":"var(--ended)";
+  box.innerHTML='<svg viewBox="'+X(127.5)+' '+Y(26.98)+' '+(X(128.42)-X(127.5))+' '+(26.98-25.98)+
+    '" aria-hidden="true"><path d="'+pathOf(polys)+'" fill="'+
+    (n?(evMode?"#eda06f":"#7fc4ae"):"var(--map-land)")+
+    '" stroke="var(--map-line)" stroke-width="0.03"/></svg>'+
+    '<span class="inset-marker" style="background:'+markerFill+
+    '" aria-hidden="true"><i>'+n+'</i></span>'+
+    '<span class="inset-label">沖縄県</span>';
+  box.setAttribute("aria-label","沖縄県を表示（"+(evMode?"開催予定イベント":"団体")+n+"件）");
+  box.title="沖縄県を表示（"+(evMode?"開催予定イベント":"団体")+n+"件）";
+}
+document.getElementById("okinawaInset").addEventListener("click",function(){selectPref("沖縄県");});
+/* ---- 地図の操作：ドラッグで移動、ピンチ／ホイール／ボタンで拡大縮小 ----
+   以前はポインタを1つしか追っておらず、2本目の指でドラッグの起点が上書きされて
+   ピンチができず、指を離す順番で地図が跳んでいた。また拡大縮小に限界がなく
+   見失いやすく、ホイールは画面中心基準だった。
+   タップとドラッグの判別：7px以上動いたらドラッグとして扱い、直後のclickを
+   抑止する。ポインタキャプチャはドラッグ確定後に取る（pointerdownで即取ると
+   clickがSVG本体に付け替えられ、県・市町村のタップが発火しないため）。 */
+var pointers=new Map(),gesture=null,suppressClickUntil=0;
+function clickSuppressed(){return Date.now()<suppressClickUntil;}
+function zoomAt(clientX,clientY,factor){
+  var pt=toMap(clientX,clientY,view);
+  view.w*=factor;view.h*=factor;
+  clampView();
+  var s=viewScale(view);
+  view.x=pt.x-(clientX-s.rect.left-s.ox)/s.scale;
+  view.y=pt.y-(clientY-s.rect.top-s.oy)/s.scale;
+  clampView();applyView();scheduleMarkerRedraw();
+}
+function zoomCenter(factor){
+  var rect=svg.getBoundingClientRect();
+  zoomAt(rect.left+rect.width/2,rect.top+rect.height/2,factor);
+  scheduleMapQuerySync();
+}
+svg.addEventListener("pointerdown",function(e){
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1){
+    gesture={kind:"pan",id:e.pointerId,sx:e.clientX,sy:e.clientY,
+      view:{x:view.x,y:view.y,w:view.w,h:view.h},moved:false};
+  }else if(pointers.size===2){
+    var pts=Array.from(pointers.values());
+    gesture={kind:"pinch",
+      sx:(pts[0].x+pts[1].x)/2,sy:(pts[0].y+pts[1].y)/2,
+      dist:Math.max(1,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)),
+      view:{x:view.x,y:view.y,w:view.w,h:view.h},moved:true};
+    pointers.forEach(function(_,id){
+      try{svg.setPointerCapture(id);}catch(err){}});
+  }
+});
+svg.addEventListener("pointermove",function(e){
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!gesture)return;
+  if(gesture.kind==="pan"&&pointers.size===1){
+    var dx=e.clientX-gesture.sx,dy=e.clientY-gesture.sy;
+    if(!gesture.moved&&Math.hypot(dx,dy)>7){
+      gesture.moved=true;
+      try{svg.setPointerCapture(e.pointerId);}catch(err){}
+    }
+    if(!gesture.moved)return;
+    var scale=viewScale(gesture.view).scale;
+    view.x=gesture.view.x-dx/scale;
+    view.y=gesture.view.y-dy/scale;
+    clampView();applyView();
+  }else if(gesture.kind==="pinch"&&pointers.size>=2){
+    var pts=Array.from(pointers.values()).slice(0,2);
+    var mx=(pts[0].x+pts[1].x)/2,my=(pts[0].y+pts[1].y)/2;
+    var dist=Math.max(1,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y));
+    var pt=toMap(gesture.sx,gesture.sy,gesture.view);
+    view.w=gesture.view.w*gesture.dist/dist;
+    view.h=gesture.view.h*gesture.dist/dist;
+    clampView();
+    var s=viewScale(view);
+    view.x=pt.x-(mx-s.rect.left-s.ox)/s.scale;
+    view.y=pt.y-(my-s.rect.top-s.oy)/s.scale;
+    clampView();applyView();
+  }
+});
+function endPointer(e){
+  if(!pointers.has(e.pointerId))return;
+  pointers.delete(e.pointerId);
+  if(gesture&&gesture.moved)suppressClickUntil=Date.now()+400;
+  if(pointers.size===1){
+    /* ピンチから1本指に戻ったら、その指の現在位置を起点に取り直して跳ばないようにする */
+    var rest=Array.from(pointers.entries())[0];
+    gesture={kind:"pan",id:rest[0],sx:rest[1].x,sy:rest[1].y,
+      view:{x:view.x,y:view.y,w:view.w,h:view.h},moved:true};
+  }else if(pointers.size===2){
+    var pts=Array.from(pointers.values());
+    gesture={kind:"pinch",
+      sx:(pts[0].x+pts[1].x)/2,sy:(pts[0].y+pts[1].y)/2,
+      dist:Math.max(1,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)),
+      view:{x:view.x,y:view.y,w:view.w,h:view.h},moved:true};
+  }else if(pointers.size===0){
+    if(gesture&&gesture.moved){scheduleMarkerRedraw();scheduleMapQuerySync();}
+    gesture=null;
+  }
+}
+svg.addEventListener("pointerup",endPointer);
+svg.addEventListener("pointercancel",endPointer);
+svg.addEventListener("wheel",function(e){
+  e.preventDefault();
+  var d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1);
+  /* ctrl+ホイールはトラックパッドのピンチ。感度を分ける */
+  var factor=Math.exp(d*(e.ctrlKey?0.01:0.0016));
+  factor=Math.max(0.5,Math.min(2,factor));
+  zoomAt(e.clientX,e.clientY,factor);scheduleMapQuerySync();
+},{passive:false});
+svg.addEventListener("dblclick",function(e){
+  e.preventDefault();zoomAt(e.clientX,e.clientY,e.shiftKey?2:0.5);
+  scheduleMapQuerySync();});
+/* iOS Safariのページ全体のピンチズームと競合しないようにする */
+svg.addEventListener("gesturestart",function(e){e.preventDefault();});
+document.getElementById("zoomIn").addEventListener("click",function(){zoomCenter(0.65);});
+document.getElementById("zoomOut").addEventListener("click",function(){zoomCenter(1.54);});
+/* 初期表示に戻る：全国表示中は全国、県表示中はその県の初期表示に戻る。
+   右ペインの内容は変えない（全国の概要へ戻るのはペイン内の「← 全国に戻る」）。 */
+document.getElementById("resetBtn").addEventListener("click",function(){
+  if(!initialView)return;
+  view={x:initialView.x,y:initialView.y,w:initialView.w,h:initialView.h};
+  applyView();renderMarkerLayer();clearMapQuery();
+});
+/* 団体／イベント表示の切り替え。地図のマーカーと色だけを替え、
+   県→市区町村のたどり方と右ペインの文脈は保つ。 */
+function setMapLayer(layer){
+  if(state.mapLayer===layer)return;
+  state.mapLayer=layer;
+  document.getElementById("layerGroups").setAttribute("aria-pressed",
+    layer==="groups"?"true":"false");
+  document.getElementById("layerEvents").setAttribute("aria-pressed",
+    layer==="events"?"true":"false");
+  /* 活動状況の絞り込みは団体表示用なので、イベント表示中は無効にする */
+  document.getElementById("statusChips").classList.toggle("disabled",layer==="events");
+  drawMap();syncLayerQuery();
+  if(layer==="events"&&state.panelKind==="muni"&&state.pref&&state.muni)
+    showCityEvents(state.pref,state.muni);
+  else if(layer==="groups"&&state.panelKind==="cityEvents"&&state.cityEvent){
+    if(state.cityEvent.city==="市区町村未確認")selectPref(state.cityEvent.pref);
+    else selectMuni(state.cityEvent.pref,state.cityEvent.city);
+  }
+  /* 県表示中は、団体一覧とイベントを表示モードで出し分ける */
+  else if(state.panelKind==="pref")renderPref();
+}
+document.getElementById("layerGroups").addEventListener("click",function(){
+  setMapLayer("groups");});
+document.getElementById("layerEvents").addEventListener("click",function(){
+  setMapLayer("events");});
+/* 概要を読むときに地図を小さくして右ペインを広げるトグル */
+var mapSizeBtn=document.getElementById("mapSizeBtn"),layoutEl=document.querySelector(".layout");
+mapSizeBtn.addEventListener("click",function(){
+  var small=layoutEl.classList.toggle("map-small");
+  mapSizeBtn.setAttribute("aria-pressed",small?"true":"false");
+  mapSizeBtn.textContent=small?"大きく":"小さく";
+  mapSizeBtn.setAttribute("aria-label",small?"地図を大きくする":"地図を小さくする");
+  /* 地図の大きさが変わるとマーカーの画面上の大きさも変わるので描き直す */
+  scheduleMarkerRedraw();setTimeout(renderMarkerLayer,300);
+});
+/* ============================================================
+   固有URL（ルーティング）・検索ページ・テーマ・リンク取得
+   URL体系（パス方式）:
+     /  トップ地図
+     /groups/ 団体一覧、/groups/national/ 全国・広域
+     /groups/<slug>/ 団体詳細、/groups/<slug>/report/ レポート（#history等の節）
+     /groups/<slug>/events/ 団体のイベント
+     /pref/<JIS2桁>-<slug>/ 都道府県
+     /pref/<JIS2桁>/cities/<JIS5桁>-<slug>/ 市区町村（/events/で市のイベント）
+     /events/ 一覧、/events/calendar/?month=YYYY-MM、/events/e<連番>-<slug>/ 詳細
+     /search/?q=&type=&status=&pref=&city=&from=&to=&sort=&view= 検索結果
+     /topics/ テーマ一覧、/topics/<slug>/ テーマ別一覧
+     /reports/ レポート一覧
+   スペース（単一HTML配信）では実パスへの直接アクセスを受けられないため、
+   同じパスをハッシュに写して保持する（#/groups/code-for-saitama/）。
+   サーバー側でパスを受けられる環境（静的生成・404フォールバック等）では
+   実パスもそのまま解釈する。紹介用リンクは公開サイトのハッシュURLで出す。
+   ============================================================ */
+var CANONICAL_BASE="https://otkzh.github.io/civic-tech-japan-map";
+var SLUGS=window.CTSLUGS||{groups:{},events:{},aliases:{}};
+var PREF_SLUG={"北海道":"hokkaido","青森県":"aomori","岩手県":"iwate","宮城県":"miyagi",
+"秋田県":"akita","山形県":"yamagata","福島県":"fukushima","茨城県":"ibaraki","栃木県":"tochigi",
+"群馬県":"gunma","埼玉県":"saitama","千葉県":"chiba","東京都":"tokyo","神奈川県":"kanagawa",
+"新潟県":"niigata","富山県":"toyama","石川県":"ishikawa","福井県":"fukui","山梨県":"yamanashi",
+"長野県":"nagano","岐阜県":"gifu","静岡県":"shizuoka","愛知県":"aichi","三重県":"mie",
+"滋賀県":"shiga","京都府":"kyoto","大阪府":"osaka","兵庫県":"hyogo","奈良県":"nara",
+"和歌山県":"wakayama","鳥取県":"tottori","島根県":"shimane","岡山県":"okayama","広島県":"hiroshima",
+"山口県":"yamaguchi","徳島県":"tokushima","香川県":"kagawa","愛媛県":"ehime","高知県":"kochi",
+"福岡県":"fukuoka","佐賀県":"saga","長崎県":"nagasaki","熊本県":"kumamoto","大分県":"oita",
+"宮崎県":"miyazaki","鹿児島県":"kagoshima","沖縄県":"okinawa"};
+var STATUS_EN={"活動中":"active","不明":"unknown","終了":"ended"};
+var STATUS_JA={active:"活動中",unknown:"不明",paused:"不明",ended:"終了"}; /* pausedは旧URL互換 */
+var GROUP_BY_SLUG={},EVENT_BY_SLUG={};
+GROUPS.forEach(function(g){GROUP_BY_SLUG[SLUGS.groups[g.id]||("g"+g.id)]=g;});
+Object.keys(SLUGS.aliases||{}).forEach(function(old){
+  var g=GROUPS[SLUGS.aliases[old]];if(g)GROUP_BY_SLUG[old]=g;});
+EVENTS.forEach(function(e){EVENT_BY_SLUG[SLUGS.events[e.event_id]||e.event_id]=e;});
+function groupSlug(g){return SLUGS.groups[g.id]||("g"+g.id);}
+function eventSlug(e){return SLUGS.events[e.event_id]||e.event_id;}
+function groupPath(g,tab){
+  return "/groups/"+groupSlug(g)+"/"+
+    (tab==="report"?"report/":tab==="events"?"events/":"");}
+function eventPath(e){return "/events/"+eventSlug(e)+"/";}
+function prefPath(name){
+  var p=PREF_BY_NAME[name];
+  return p?"/pref/"+p.code+"-"+(PREF_SLUG[name]||"")+"/":"/";}
+function cityCodeOf(unit){
+  if(!unit)return "";
+  if(unit.wards&&unit.wards.length)return unit.codes[0].slice(0,3)+"00";
+  return unit.codes[0];}
+function unitByCode(code){
+  var found=null;
+  UNITS.forEach(function(u){
+    if(cityCodeOf(u)===code||u.codes.indexOf(code)>=0)found=found||u;});
+  return found;}
+function cityPath(pref,city){
+  var p=PREF_BY_NAME[pref],u=unitFor(pref,city);
+  if(!p||!u)return prefPath(pref);
+  return "/pref/"+p.code+"/cities/"+cityCodeOf(u)+"-"+city+"/";}
+var TOPICS=[
+ {slug:"open-data",name:"オープンデータ",desc:"オープンデータの公開・活用に取り組む団体とイベント",
+  re:/オープンデータ|open\s?data|\bLOD\b/i},
+ {slug:"mapping",name:"地図・マッピング",desc:"OpenStreetMapや地域の地図づくりに関わる団体とイベント",
+  re:/地図|マップ|mapping|openstreetmap|\bGIS\b|地理/i},
+ {slug:"code-for",name:"Code for／ブリゲード",desc:"Code for Japanのブリゲードとその周辺コミュニティ",
+  re:/code for|コード・?フォー|ブリゲード/i},
+ {slug:"disaster",name:"防災・災害",desc:"防災・災害対応・復興支援に関わる団体とイベント",
+  re:/防災|災害|避難|復興/i},
+ {slug:"education",name:"教育・子ども",desc:"プログラミング教育や子どもの学びに関わる団体とイベント",
+  re:/coderdojo|プログラミング教育|教育|子ども|学校|学習/i},
+ {slug:"smart-city",name:"行政・スマートシティ",desc:"自治体と連携する取り組みやスマートシティ関連",
+  re:/行政|自治体|スマートシティ|デジタル庁/i}
+];
+function topicGroups(t){
+  return GROUPS.filter(function(g){
+    return t.re.test(g.name+" "+(g.alias||"")+" "+g.activity+" "+g.intro+" "+g.type+" "+(g.basis||""));});}
+function topicEvents(t){
+  return EVENTS.filter(function(e){
+    return t.re.test(e.event_name+" "+e.summary+" "+e.organizer);});}
+
+/* ---- ルート状態 ---- */
+var currentRoute={path:"/",query:{},title:"全国シビックテック団体マップ"};
+var routeSuppress=false;      /* popstate/初期表示で適用中はpushしない */
+var pendingContext=null;      /* 検索から遷移した文脈（?from=search&...） */
+var currentContext=null;      /* 表示中画面の検索文脈 */
+var pendingSection=null;      /* レポートの節アンカー */
+var searchSavedScroll=null;   /* 検索結果のスクロール位置 */
+var focusState=null;          /* 地図の強調対象 */
+var QUERY_ORDER=["q","type","status","cat","pref","city","from","to","sort","view",
+  "layer","online","month","day","dfrom","lat","lng","z"];
+function buildQuery(q){
+  var parts=[];
+  QUERY_ORDER.forEach(function(k){
+    if(q&&q[k]!=null&&q[k]!=="")parts.push(k+"="+encodeURIComponent(q[k]));});
+  return parts.length?"?"+parts.join("&"):"";}
+function hashFor(path,query,section){
+  return "#"+path+buildQuery(query)+(section?"#"+section:"");}
+function canonicalURL(path,query){
+  /* 紹介用リンク。検索文脈（from等）と地図位置は含めない正規URL */
+  var q={};
+  ["q","type","status","cat","pref","city","from","to","sort","view","month"].forEach(function(k){
+    if(query&&query[k]!=null&&query[k]!==""&&!(k==="from"&&query[k]==="search"))q[k]=query[k];});
+  if(path.indexOf("/search/")!==0&&path.indexOf("/events/calendar/")!==0)q={};
+  return CANONICAL_BASE+"/#"+path+buildQuery(q);}
+function syncRoute(path,query,title,opts){
+  opts=opts||{};
+  var q={};Object.keys(query||{}).forEach(function(k){
+    if(query[k]!=null&&query[k]!=="")q[k]=query[k];});
+  /* 検索文脈はURLにだけ付け、正規URLには含めない */
+  var ctx=opts.keepContext?currentContext:pendingContext;
+  pendingContext=null;
+  currentContext=ctx||null;
+  if(ctx)Object.keys(ctx).forEach(function(k){if(q[k]==null)q[k]=ctx[k];});
+  currentRoute={path:path,query:q,title:title||"全国シビックテック団体マップ"};
+  document.title=title?title+" | 全国シビックテック団体マップ"
+    :"全国シビックテック団体マップ";
+  var canon=document.querySelector('link[rel="canonical"]');
+  if(!canon){canon=document.createElement("link");
+    canon.setAttribute("rel","canonical");document.head.appendChild(canon);}
+  canon.setAttribute("href",canonicalURL(path,q));
+  var og=document.querySelector('meta[property="og:title"]');
+  if(og)og.setAttribute("content",document.title);
+  if(routeSuppress)return;
+  var hash=hashFor(path,q,opts.section);
+  var curHash=location.hash;
+  try{curHash=decodeURIComponent(curHash);}catch(e){}
+  if(curHash===hash)return;
+  try{
+    if(opts.replace)history.replaceState({path:path},"" ,hash);
+    else history.pushState({path:path},"",hash);
+  }catch(e){location.hash=hash;}
+}
+function replaceRouteQuery(patch){
+  var q={};Object.keys(currentRoute.query).forEach(function(k){q[k]=currentRoute.query[k];});
+  Object.keys(patch).forEach(function(k){
+    if(patch[k]==null||patch[k]==="")delete q[k];else q[k]=patch[k];});
+  currentRoute.query=q;
+  if(routeSuppress)return;
+  var hash=hashFor(currentRoute.path,q);
+  var curHash2=location.hash;
+  try{curHash2=decodeURIComponent(curHash2);}catch(e){}
+  if(curHash2!==hash){
+    try{history.replaceState({path:currentRoute.path},"",hash);}
+    catch(e){}}
+}
+var mapQueryTimer=null;
+function scheduleMapQuerySync(){
+  clearTimeout(mapQueryTimer);
+  mapQueryTimer=setTimeout(function(){
+    var lon=(view.x+view.w/2)/KX,lat=-(view.y+view.h/2);
+    var z=Math.round(Math.log2(360/Math.max(0.01,view.w/KX)));
+    replaceRouteQuery({lat:lat.toFixed(4),lng:lon.toFixed(4),
+      z:String(Math.max(4,Math.min(16,z)))});
+  },350);}
+function clearMapQuery(){replaceRouteQuery({lat:null,lng:null,z:null});}
+function syncLayerQuery(){
+  replaceRouteQuery({layer:state.mapLayer==="events"?"events":null});}
+function applyMapQuery(q){
+  if(!q||q.lat==null||q.lng==null)return;
+  var lat=parseFloat(q.lat),lng=parseFloat(q.lng),z=parseFloat(q.z||"10");
+  if(isNaN(lat)||isNaN(lng))return;
+  var lonSpan=360/Math.pow(2,isNaN(z)?10:z);
+  var w=lonSpan*KX;
+  var rect=svg.getBoundingClientRect();
+  var h=w*(rect.height/Math.max(1,rect.width));
+  view={x:X(lng)-w/2,y:Y(lat)-h/2,w:w,h:h};
+  clampView();applyView();renderMarkerLayer();
+}
+function statusQuery(){
+  return state.status==="all"?null:STATUS_EN[state.status];}
+function catQuery(){return state.cat==="all"?null:state.cat;}
+function setCatFilter(cat){
+  state.cat=(cat==="normal"||cat==="related")?cat:"all";
+  document.querySelectorAll("#catChips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed",
+      c.getAttribute("data-cat")===state.cat?"true":"false");});}
+function setStatusFilter(ja){
+  state.status=ja||"all";
+  document.querySelectorAll("#statusChips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed",
+      c.getAttribute("data-status")===state.status?"true":"false");});}
+
+/* ---- リンク取得UI ---- */
+function shareRowHTML(path,query,title){
+  var url=canonicalURL(path,query||{});
+  return '<div class="share-row">'+
+    '<button class="copy-btn" data-copy-link="'+esc(url)+'">リンクをコピー</button>'+
+    (navigator.share?'<button class="copy-btn" data-share-link="'+esc(url)+
+      '" data-share-title="'+esc(title||document.title)+'">共有</button>':'')+
+    '<span class="share-path">公開サイトのURL：'+esc(path+buildQuery(
+      path.indexOf("/search/")===0?(query||{}):{}))+'</span></div>';}
+var toastTimer=null;
+function showToast(msg){
+  var t=document.getElementById("toast");
+  if(!t){t=document.createElement("div");t.id="toast";t.className="toast";
+    t.setAttribute("role","status");document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
+function copyText(text,done){
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+    document.body.removeChild(ta);done(ok);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){done(true);},fallback);
+  }else fallback();}
+function searchBackChipHTML(){
+  if(!currentContext||currentContext.from!=="search")return "";
+  return '<button class="back-search" id="backToSearch">← 検索結果に戻る'+
+    (currentContext.q?'（「'+esc(currentContext.q)+'」）':'')+'</button>';}
+function bindSearchBack(){
+  var b=document.getElementById("backToSearch");if(!b)return;
+  b.addEventListener("click",function(){
+    var params={};Object.keys(currentContext).forEach(function(k){
+      if(k==="from")return;
+      params[k==="dfrom"?"from":k]=currentContext[k];});
+    showSearch(params,{restoreScroll:true});});}
+
+/* ---- 地図フォーカス ---- */
+var flyToken=0;
+function flyTo(target){
+  var token=++flyToken;
+  var start={x:view.x,y:view.y,w:view.w,h:view.h};
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){
+    view=target;applyView();renderMarkerLayer();return;}
+  var t0=performance.now(),dur=650;
+  function frame(now){
+    if(token!==flyToken)return;
+    var k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
+    view={x:start.x+(target.x-start.x)*e,y:start.y+(target.y-start.y)*e,
+      w:Math.exp(Math.log(start.w)+(Math.log(target.w)-Math.log(start.w))*e),
+      h:Math.exp(Math.log(start.h)+(Math.log(target.h)-Math.log(start.h))*e)};
+    applyView();
+    if(k<1)requestAnimationFrame(frame);else renderMarkerLayer();
+  }
+  requestAnimationFrame(frame);}
+function bboxAround(c,lonSpan,latSpan){
+  return [c[0]-lonSpan/2,c[1]-latSpan/2,c[0]+lonSpan/2,c[1]+latSpan/2];}
+function cityBBox(pref,city){
+  var pts=[];
+  (MUNIS[pref]||[]).forEach(function(m){
+    if(m.city!==city)return;
+    m.polys.forEach(function(r){r.forEach(function(p){pts.push(p);});});});
+  if(!pts.length)return null;
+  var xs=pts.map(function(p){return p[0];}),ys=pts.map(function(p){return p[1];});
+  return [Math.min.apply(null,xs),Math.min.apply(null,ys),
+          Math.max.apply(null,xs),Math.max.apply(null,ys)];}
+function setMapLayerSilent(layer){
+  if(state.mapLayer===layer)return;
+  state.mapLayer=layer;
+  document.getElementById("layerGroups").setAttribute("aria-pressed",
+    layer==="groups"?"true":"false");
+  document.getElementById("layerEvents").setAttribute("aria-pressed",
+    layer==="events"?"true":"false");
+  document.getElementById("statusChips").classList.toggle("disabled",layer==="events");}
+function focusPrefMap(pref){
+  focusState={kind:"pref",pref:pref};
+  mapPref=pref;
+  var p=PREF_BY_NAME[pref];
+  var target=viewOf(pref==="沖縄県"?[127.5,25.98,128.42,26.98]:p.view,0.05);
+  initialView={x:target.x,y:target.y,w:target.w,h:target.h};
+  drawMap();flyTo(target);}
+function focusCityMap(pref,city,kind,label){
+  var u=unitFor(pref,city);
+  focusState={kind:kind||"city",pref:pref,city:city,
+    c:u?u.c:null,label:label||city};
+  mapPref=pref;
+  var p=PREF_BY_NAME[pref];
+  var base=viewOf(pref==="沖縄県"?[127.5,25.98,128.42,26.98]:p.view,0.05);
+  initialView={x:base.x,y:base.y,w:base.w,h:base.h};
+  var bb=cityBBox(pref,city);
+  var target;
+  if(kind==="event"&&u)target=viewOf(bboxAround(u.c,0.22,0.16),0.05);
+  else if(bb){
+    var spanX=bb[2]-bb[0],spanY=bb[3]-bb[1];
+    /* 小さい市でも周辺が見えるよう最低限の広さを持たせる */
+    var cx=(bb[0]+bb[2])/2,cy=(bb[1]+bb[3])/2;
+    target=viewOf(bboxAround([cx,cy],Math.max(spanX*1.7,0.34),
+      Math.max(spanY*1.7,0.26)),0.03);
+  }else if(u)target=viewOf(bboxAround(u.c,0.4,0.3),0.05);
+  else target=base;
+  drawMap();flyTo(target);
+  return u;}
+function focusJapanMap(points){
+  focusState=points&&points.length?{kind:"points",points:points}:null;
+  mapPref=null;
+  var target;
+  if(points&&points.length>1){
+    var xs=points.map(function(p){return p.c[0];}),
+        ys=points.map(function(p){return p.c[1];});
+    var bb=[Math.min.apply(null,xs),Math.min.apply(null,ys),
+            Math.max.apply(null,xs),Math.max.apply(null,ys)];
+    if(bb[2]-bb[0]<0.4){bb[0]-=0.2;bb[2]+=0.2;}
+    if(bb[3]-bb[1]<0.3){bb[1]-=0.15;bb[3]+=0.15;}
+    target=viewOf(bb,0.12);
+  }else if(points&&points.length===1){
+    target=viewOf(bboxAround(points[0].c,0.5,0.38),0.05);
+  }else target=viewOf(HOME_BBOX,0.01);
+  initialView={x:target.x,y:target.y,w:target.w,h:target.h};
+  drawMap();flyTo(target);}
+function groupLocation(g){
+  if(g.pref==="全国"||g.pref.indexOf("広域")===0)
+    return {kind:"national",note:"全国・広域の団体のため、地図は日本全体を表示しています。"};
+  if(g.munis&&g.munis.length){
+    for(var i=0;i<g.munis.length;i++){
+      var prefs=groupPrefs(g);
+      for(var j=0;j<prefs.length;j++){
+        var u=unitFor(prefs[j],g.munis[i]);
+        if(u)return {kind:"city",pref:prefs[j],city:g.munis[i],c:u.c,
+          note:"地図のピンは活動市区町村（"+prefs[j]+g.munis[i]+"）の中心です。団体の所在地の正確な位置ではありません。"};
+      }
+    }
+  }
+  var p=PREF_BY_NAME[groupPrefs(g)[0]];
+  if(p)return {kind:"pref",pref:p.name,c:p.c,
+    note:"市区町村が特定できていないため、地図は"+p.name+"全体を表示しています。"};
+  if(g.pref&&g.pref.indexOf("海外")===0)
+    return {kind:"national",note:"海外（"+g.pref.replace(/^海外（|）$/g,"")+"）の団体のため、地図は日本全体を表示しています。"};
+  return {kind:"national",note:"活動地域が特定できていないため、地図は日本全体を表示しています。"};}
+function focusGroupMap(g){
+  setMapLayerSilent("groups");
+  var loc=groupLocation(g);
+  if(loc.kind==="city")focusCityMap(loc.pref,loc.city,"group",g.name);
+  else if(loc.kind==="pref"){
+    focusPrefMap(loc.pref);
+    focusState={kind:"group",pref:loc.pref,c:loc.c,label:g.name};
+    renderMarkerLayer();
+  }else focusJapanMap(null);
+  return loc;}
+function eventLocation(ev){
+  var places=eventPlaces(ev);
+  if(places&&places.length){
+    var pl=places[0];
+    return {kind:"city",pref:pl.pref,city:pl.city,c:pl.c,approx:pl.approx,
+      note:pl.approx?"市区町村が未確認のため、地図は"+pl.pref+"の中心付近を表示しています。"
+        :"地図のピンは開催市区町村（"+pl.pref+pl.city+"）の中心です。会場の正確な位置ではありません。"};
+  }
+  if(ev.online===true)
+    return {kind:"online",note:"オンライン開催のため、地図は動かしていません。"};
+  return {kind:"unknown",note:"開催地が未確認のため、地図は動かしていません。"};}
+function focusEventMap(ev){
+  var loc=eventLocation(ev);
+  if(loc.kind==="city"){
+    setMapLayerSilent("events");
+    if(loc.approx){
+      focusPrefMap(loc.pref);
+      focusState={kind:"event",pref:loc.pref,c:loc.c,label:ev.event_name};
+      renderMarkerLayer();
+    }else focusCityMap(loc.pref,loc.city,"event",ev.event_name);
+  }
+  return loc;}
+
+/* ---- 検索 ---- */
+function normalizeText(s){
+  s=String(s==null?"":s).normalize("NFKC").toLowerCase();
+  /* カタカナ→ひらがな */
+  s=s.replace(/[ァ-ヶ]/g,function(c){
+    return String.fromCharCode(c.charCodeAt(0)-0x60);});
+  s=s.replace(/[ー〜～]/g,"");
+  s=s.replace(/[\s\-_・／/]/g,"");
+  return s;}
+function queryTokens(q){
+  return String(q||"").trim().split(/[\s　]+/).filter(Boolean);}
+function scoreFields(tokens,fields){
+  /* fields: [テキスト, 重み] の配列。全トークンがどこかに含まれる場合のみ得点 */
+  var total=0;
+  for(var i=0;i<tokens.length;i++){
+    var nt=normalizeText(tokens[i]),best=0;
+    if(!nt)continue;
+    for(var j=0;j<fields.length;j++){
+      var nf=normalizeText(fields[j][0]);
+      if(!nf)continue;
+      var idx=nf.indexOf(nt);
+      if(idx<0)continue;
+      var sc=fields[j][1]*(idx===0?1.6:1);
+      if(nf===nt)sc=fields[j][1]*2.2;
+      if(sc>best)best=sc;
+    }
+    if(!best)return 0;
+    total+=best;
+  }
+  return total;}
+function highlight(text,q){
+  var out=esc(text);
+  queryTokens(q).forEach(function(t){
+    if(!t)return;
+    var pat=new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+    out=out.replace(pat,"<mark>$1</mark>");});
+  return out;}
+function snippetAround(text,q,len){
+  text=String(text||"").replace(/\s+/g," ");
+  var tokens=queryTokens(q),pos=-1;
+  tokens.forEach(function(t){
+    var i=text.toLowerCase().indexOf(t.toLowerCase());
+    if(i>=0&&(pos<0||i<pos))pos=i;});
+  if(pos<0)return text.slice(0,len||110)+(text.length>(len||110)?"…":"");
+  var start=Math.max(0,pos-36);
+  return (start>0?"…":"")+text.slice(start,start+(len||130))+
+    (start+(len||130)<text.length?"…":"");}
+var allReportsLoaded=false,allReportsLoading=null;
+function loadAllReports(cb){
+  if(allReportsLoaded){cb();return;}
+  if(allReportsLoading){allReportsLoading.push(cb);return;}
+  allReportsLoading=[cb];
+  var chunks=Math.ceil(GROUPS.length/10),done=0;
+  function finish(){
+    if(++done<chunks)return;
+    allReportsLoaded=true;
+    var cbs=allReportsLoading;allReportsLoading=null;
+    cbs.forEach(function(f){f();});}
+  for(var i=0;i<chunks;i++)(function(chunk){
+    if((window.CTREPORT_CHUNKS||{})[chunk]){
+      var c=window.CTREPORT_CHUNKS[chunk];
+      Object.keys(c).forEach(function(k){reportCache[k]=c[k];});
+      finish();return;}
+    var s=document.createElement("script");
+    s.src="assets/reports-"+(chunk<10?"0":"")+chunk+".js";
+    s.onload=function(){
+      var c=(window.CTREPORT_CHUNKS||{})[chunk]||{};
+      Object.keys(c).forEach(function(k){reportCache[k]=c[k];});
+      if(s.parentNode)s.parentNode.removeChild(s);finish();};
+    s.onerror=function(){if(s.parentNode)s.parentNode.removeChild(s);finish();};
+    document.head.appendChild(s);
+  })(i);}
+function searchParamsClean(p){
+  p=p||{};
+  var out={};
+  if(p.q)out.q=p.q;
+  if(p.type&&p.type!=="all")out.type=p.type;
+  if(p.status)out.status=p.status==="paused"?"unknown":p.status;
+  if(p.cat==="normal"||p.cat==="related")out.cat=p.cat;
+  if(p.pref)out.pref=p.pref;
+  if(p.city)out.city=p.city;
+  if(p.from)out.from=p.from;
+  if(p.to)out.to=p.to;
+  if(p.sort&&p.sort!=="relevance")out.sort=p.sort;
+  if(p.view&&p.view!=="list")out.view=p.view;
+  return out;}
+function runSearch(params){
+  var q=params.q||"",tokens=queryTokens(q);
+  var prefName=params.pref?(PREFS.filter(function(p){
+    return p.code===params.pref;})[0]||{}).name:null;
+  var cityUnit=params.city?unitByCode(params.city):null;
+  var statusJa=params.status?STATUS_JA[params.status]:null;
+  function groupPass(g){
+    if(statusJa&&g.status!==statusJa)return false;
+    if(params.cat==="related"&&!isRelated(g))return false;
+    if(params.cat==="normal"&&isRelated(g))return false;
+    if(prefName&&groupPrefs(g).indexOf(prefName)<0)return false;
+    if(cityUnit&&!(groupPrefs(g).indexOf(cityUnit.pref)>=0&&
+      g.munis.indexOf(cityUnit.name)>=0&&unitFor(cityUnit.pref,cityUnit.name)))
+      return false;
+    return true;}
+  function eventPass(e){
+    if(prefName&&e.prefecture!==prefName)return false;
+    if(cityUnit&&!(e.prefecture===cityUnit.pref&&
+      String(e.city).indexOf(cityUnit.name)>=0))return false;
+    var d=String(e.start_datetime).slice(0,10);
+    if(params.from&&(/^\d{4}-\d{2}-\d{2}$/.test(d)?d<params.from:true))return false;
+    if(params.to&&(/^\d{4}-\d{2}-\d{2}$/.test(d)?d>params.to:true))return false;
+    return true;}
+  var groups=[],events=[],reports=[];
+  GROUPS.forEach(function(g){
+    if(!groupPass(g))return;
+    var sc=tokens.length?scoreFields(tokens,[
+      [g.name,10],[g.alias,8],[g.catch,6],[g.activity,5],[g.intro,4],
+      [prefLabel(g)+" "+(PREF_SLUG[g.pref]||"")+" "+(g.area||"")+" "+
+       g.munis.join(" "),7],[g.type,3],[g.basis,3],[g.note,2],
+      [isRelated(g)?"関連団体":"通常収録",3]]):1;
+    if(sc)groups.push({g:g,score:sc});
+    var rsc=0,rsnip="";
+    if(tokens.length&&reportCache[g.id]&&reportCache[g.id].report){
+      var body=reportCache[g.id].report;
+      rsc=scoreFields(tokens,[[g.name,10],[body,2]]);
+      if(rsc)rsnip=snippetAround(body.replace(/^#.*$/gm,""),q,140);
+    }else if(!tokens.length&&REPORT_META[g.id]){rsc=1;}
+    if(rsc)reports.push({g:g,score:rsc,snippet:rsnip});
+  });
+  EVENTS.forEach(function(e){
+    if(!eventPass(e))return;
+    var sc=tokens.length?scoreFields(tokens,[
+      [e.event_name,10],[e.organizer,7],[(e.co_organizers||[]).join(" "),6],
+      [e.prefecture+" "+(PREF_SLUG[e.prefecture]||"")+" "+e.city+" "+
+       e.venue,7],[e.summary,4],
+      [(e.linked_groups||[]).join(" "),6]]):1;
+    if(sc)events.push({e:e,score:sc});
+  });
+  function sortGroups(a,b){
+    if(params.sort==="name")return a.g.name.localeCompare(b.g.name,"ja");
+    return b.score-a.score||a.g.name.localeCompare(b.g.name,"ja");}
+  groups.sort(sortGroups);reports.sort(sortGroups);
+  events.sort(function(a,b){
+    if(params.sort==="name")
+      return a.e.event_name.localeCompare(b.e.event_name,"ja");
+    if(params.sort==="date"||!tokens.length)
+      return String(a.e.start_datetime).localeCompare(String(b.e.start_datetime));
+    return b.score-a.score;});
+  return {groups:groups,events:events,reports:reports,
+    prefName:prefName,cityUnit:cityUnit};}
+var searchToken=0,searchShowLimit=60;
+function showSearch(params,opts){
+  opts=opts||{};
+  params=searchParamsClean(params);
+  state.mode="search";state.panelKind="search";state.cityEvent=null;
+  state.group=null;crumb("検索");
+  searchShowLimit=60;
+  var title=params.q?"「"+params.q+"」の検索結果":"検索";
+  syncRoute("/search/",params,title,{replace:opts.replace});
+  var prefOpts='<option value="">都道府県：すべて</option>'+
+    PREFS.map(function(p){
+      return '<option value="'+p.code+'"'+
+        (params.pref===p.code?" selected":"")+'>'+esc(p.name)+'</option>';}).join("");
+  function cityOpts(prefCode){
+    var pref=PREFS.filter(function(p){return p.code===prefCode;})[0];
+    if(!pref)return '<option value="">市区町村：すべて</option>';
+    var units=UNITS.filter(function(u){return u.pref===pref.name;})
+      .sort(function(a,b){return cityCodeOf(a)<cityCodeOf(b)?-1:1;});
+    return '<option value="">市区町村：すべて</option>'+units.map(function(u){
+      var code=cityCodeOf(u);
+      return '<option value="'+code+'"'+(params.city===code?" selected":"")+
+        '>'+esc(u.name)+'</option>';}).join("");}
+  panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
+    '<h2>'+(params.q?"「"+esc(params.q)+"」の検索結果":"検索")+'</h2>'+
+    '<p class="sub">団体・イベント・団体レポートを横断検索します。'+
+    'ひらがな／カタカナ／英字の表記ゆれも拾います。</p>'+
+    shareRowHTML("/search/",params,title)+
+    '<form class="search-form" id="searchForm">'+
+    '<div class="search-main"><input id="sfQ" type="search" value="'+esc(params.q||"")+
+    '" placeholder="キーワード（例：オープンデータ、沖縄市、Code for）" aria-label="検索キーワード">'+
+    '<button type="submit">検索</button></div>'+
+    '<div class="row3"><label>活動状況（団体・レポート）<select id="sfStatus">'+
+    '<option value="">すべて</option>'+
+    '<option value="active"'+(params.status==="active"?" selected":"")+'>活動中</option>'+
+    '<option value="unknown"'+(params.status==="unknown"?" selected":"")+'>不明</option>'+
+    '<option value="ended"'+(params.status==="ended"?" selected":"")+'>終了</option></select></label>'+
+    '<label>収録区分<select id="sfCat">'+
+    '<option value="">通常＋関連</option>'+
+    '<option value="normal"'+(params.cat==="normal"?" selected":"")+'>通常収録</option>'+
+    '<option value="related"'+(params.cat==="related"?" selected":"")+'>関連団体</option></select></label>'+
+    '<label>並び順<select id="sfSort">'+
+    '<option value="relevance">関連度順</option>'+
+    '<option value="date"'+(params.sort==="date"?" selected":"")+'>日付順（イベント）</option>'+
+    '<option value="name"'+(params.sort==="name"?" selected":"")+'>名前順</option></select></label></div>'+
+    '<div class="row"><label>都道府県<select id="sfPref">'+prefOpts+'</select></label>'+
+    '<label>市区町村<select id="sfCity">'+cityOpts(params.pref)+'</select></label></div>'+
+    '<div class="row3"><label>イベント開始日（から）<input id="sfFrom" type="date" aria-label="イベント開始日（から）" value="'+
+    esc(params.from||"")+'"></label>'+
+    '<label>イベント開始日（まで）<input id="sfTo" type="date" aria-label="イベント開始日（まで）" value="'+
+    esc(params.to||"")+'"></label>'+
+    '<label>表示<select id="sfView">'+
+    '<option value="list">一覧</option>'+
+    '<option value="map"'+(params.view==="map"?" selected":"")+'>地図にヒットを表示</option>'+
+    '</select></label></div></form>'+
+    '<div id="searchResults"><p class="loading">検索しています…</p></div>';
+  document.getElementById("backHome").addEventListener("click",goHome);
+  function collect(){
+    return searchParamsClean({
+      q:document.getElementById("sfQ").value.trim(),
+      type:params.type,status:document.getElementById("sfStatus").value,
+      cat:document.getElementById("sfCat").value,
+      pref:document.getElementById("sfPref").value,
+      city:document.getElementById("sfCity").value,
+      from:document.getElementById("sfFrom").value,
+      to:document.getElementById("sfTo").value,
+      sort:document.getElementById("sfSort").value,
+      view:document.getElementById("sfView").value});}
+  document.getElementById("searchForm").addEventListener("submit",function(e){
+    e.preventDefault();showSearch(collect());});
+  ["sfStatus","sfCat","sfSort","sfView","sfFrom","sfTo","sfCity"].forEach(function(id){
+    document.getElementById(id).addEventListener("change",function(){
+      showSearch(collect());});});
+  document.getElementById("sfPref").addEventListener("change",function(){
+    var p=collect();delete p.city;showSearch(p);});
+  var token=++searchToken;
+  function render(){
+    if(token!==searchToken||state.panelKind!=="search")return;
+    var res=runSearch(params);
+    var type=params.type||"all";
+    var box=document.getElementById("searchResults");if(!box)return;
+    function tab(t,label,n){
+      return '<button class="tab" role="tab" data-search-type="'+t+
+        '" aria-selected="'+(type===t)+'">'+label+
+        ' <span class="n">'+n+'件</span></button>';}
+    var html='<div class="search-tabs" role="tablist" aria-label="検索結果の種別">'+
+      tab("all","すべて",res.groups.length+res.events.length+res.reports.length)+
+      tab("groups","団体",res.groups.length)+
+      tab("events","イベント",res.events.length)+
+      tab("reports","レポート",res.reports.length)+'</div>';
+    var q=params.q||"";
+    function groupResult(item){
+      var g=item.g;
+      return '<button class="gcard" data-search-group="'+g.id+'"><span class="t">'+
+        highlight(g.name,q)+'<span class="badge '+STATUS_CLASS[g.status]+'">'+
+        esc(g.status)+'</span>'+catBadge(g)+'</span><div class="m">'+esc(prefLabel(g))+
+        (g.area&&g.area!=="不明"?"・"+highlight(g.area,q):"")+'</div>'+
+        '<div class="result-snippet">'+
+        highlight(snippetAround(g.activity||g.intro||g.basis,q),q)+'</div></button>';}
+    function reportResult(item){
+      var g=item.g,m=REPORT_META[g.id]||[0,0,0];
+      return '<button class="gcard" data-search-report="'+g.id+'"><span class="t">'+
+        highlight(g.name,q)+'</span><div class="m">'+esc(prefLabel(g))+
+        '／レポート約'+m[0].toLocaleString()+'字</div>'+
+        (item.snippet?'<div class="result-snippet">'+highlight(item.snippet,q)+
+          '</div>':'')+'</button>';}
+    function eventResult(item){
+      var e=item.e;
+      return '<button class="gcard" data-search-event="'+esc(e.event_id)+'">'+
+        '<span class="t">'+highlight(e.event_name,q)+'</span>'+
+        '<div class="m">'+esc(e.status)+"・"+
+        esc(e.start_datetime==="未確認"?"日時未確認":e.start_datetime.slice(0,10))+
+        "・"+esc(e.prefecture)+" "+esc(e.city)+"／主催："+highlight(e.organizer,q)+
+        '</div><div class="result-snippet">'+
+        highlight(snippetAround(e.summary,q),q)+'</div></button>';}
+    var shown=0;
+    function section(label,items,fn){
+      if(!items.length)return '<h3 class="sec">'+label+'</h3>'+
+        '<p class="empty">該当するものはありません。</p>';
+      var slice=items.slice(0,searchShowLimit);shown+=slice.length;
+      return '<h3 class="sec">'+label+'（'+items.length+'件）</h3>'+
+        slice.map(fn).join("")+
+        (items.length>slice.length?'<p class="sub">ほか'+
+          (items.length-slice.length)+'件</p>':'');}
+    if(type==="all"||type==="groups")html+=section("団体",res.groups,groupResult);
+    if(type==="all"||type==="events")html+=section("イベント",res.events,eventResult);
+    if(type==="all"||type==="reports")html+=section("団体レポート",res.reports,reportResult);
+    if(res.groups.length>searchShowLimit||res.events.length>searchShowLimit||
+       res.reports.length>searchShowLimit)
+      html+='<div class="btnrow"><button class="chip" id="searchMore">さらに表示</button></div>';
+    box.innerHTML=html;
+    box.querySelectorAll("[data-search-type]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var p={};Object.keys(params).forEach(function(k){p[k]=params[k];});
+        var t=b.getAttribute("data-search-type");
+        if(t==="all")delete p.type;else p.type=t;
+        showSearch(p);});});
+    function setContext(){
+      searchSavedScroll={panel:panel.scrollTop,y:window.scrollY,
+        view:{x:view.x,y:view.y,w:view.w,h:view.h},
+        initial:initialView?{x:initialView.x,y:initialView.y,
+          w:initialView.w,h:initialView.h}:null,
+        mapPref:mapPref,focus:focusState,layer:state.mapLayer};
+      var ctx={from:"search"};
+      Object.keys(params).forEach(function(k){
+        ctx[k==="from"?"dfrom":k]=params[k];});
+      pendingContext=ctx;}
+    box.querySelectorAll("[data-search-group]").forEach(function(b){
+      b.addEventListener("click",function(){setContext();
+        showGroup(+b.getAttribute("data-search-group"));});});
+    box.querySelectorAll("[data-search-report]").forEach(function(b){
+      b.addEventListener("click",function(){setContext();
+        showGroup(+b.getAttribute("data-search-report"),"report");});});
+    box.querySelectorAll("[data-search-event]").forEach(function(b){
+      b.addEventListener("click",function(){setContext();
+        showEventDetail(EV_BY_ID[b.getAttribute("data-search-event")]);});});
+    var more=document.getElementById("searchMore");
+    if(more)more.addEventListener("click",function(){
+      searchShowLimit+=60;render();});
+    if(opts.restoreScroll&&searchSavedScroll&&searchSavedScroll.view){
+      setMapLayerSilent(searchSavedScroll.layer||"groups");
+      mapPref=searchSavedScroll.mapPref;
+      focusState=searchSavedScroll.focus;
+      initialView=searchSavedScroll.initial;
+      view={x:searchSavedScroll.view.x,y:searchSavedScroll.view.y,
+        w:searchSavedScroll.view.w,h:searchSavedScroll.view.h};
+      drawMap();applyView();renderMarkerLayer();
+    }
+    /* 地図表示：ヒット地点が収まる範囲へ */
+    else if(params.view==="map"){
+      var points=[];
+      if(type==="all"||type==="groups"||type==="reports"){
+        var seen={};
+        (type==="reports"?res.reports:res.groups).slice(0,200).forEach(function(item){
+          var loc=groupLocation(item.g);
+          if(loc.c&&!seen[item.g.id]){seen[item.g.id]=1;
+            points.push({c:loc.c,kind:"group",label:item.g.name,
+              onClick:(function(id){return function(){
+                setContext();showGroup(id);};})(item.g.id)});}});
+      }
+      if(type==="all"||type==="events"){
+        res.events.slice(0,200).forEach(function(item){
+          var loc=eventLocation(item.e);
+          if(loc.c)points.push({c:loc.c,kind:"event",label:item.e.event_name,
+            onClick:(function(ev){return function(){
+              setContext();showEventDetail(ev);};})(item.e)});});
+      }
+      setMapLayerSilent("groups");
+      focusJapanMap(points);
+    }else if(res.prefName&&!params.view){
+      /* 都道府県で絞った検索では、その県を映す */
+      focusPrefMap(res.prefName);
+    }
+    if(opts.restoreScroll&&searchSavedScroll){
+      panel.scrollTop=searchSavedScroll.panel;
+      window.scrollTo(0,searchSavedScroll.y);
+    }
+  }
+  if(params.q&&!allReportsLoaded){
+    loadAllReports(render);
+  }else render();
+  if(!opts.restoreScroll)panel.scrollTop=0;
+  if(window.innerWidth<=900&&!opts.restoreScroll)
+    panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---- 団体一覧・テーマ・イベント詳細 ---- */
+function showGroupList(opts){
+  opts=opts||{};
+  state.mode="groups";state.panelKind="groups";state.cityEvent=null;
+  state.group=null;crumb("団体一覧");
+  focusState=null;mapPref=null;
+  var q={};if(statusQuery())q.status=statusQuery();
+  if(catQuery())q.cat=catQuery();
+  if(opts.pref)q.pref=opts.pref;
+  syncRoute("/groups/",q,"団体一覧");
+  var list=GROUPS.filter(function(g){
+    if(opts.pref){
+      var pref=PREFS.filter(function(p){return p.code===opts.pref;})[0];
+      if(pref&&groupPrefs(g).indexOf(pref.name)<0)return false;}
+    return true;});
+  panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
+    '<h2>団体一覧</h2><p class="sub">全'+GROUPS.length+'件（通常収録'+
+    GROUPS.filter(function(g){return !isRelated(g);}).length+'件／関連団体'+
+    GROUPS.filter(isRelated).length+'件）'+
+    (state.status!=="all"||state.cat!=="all"?"（絞り込み中）":"")+
+    '。上部の活動状況・収録区分チップで絞り込めます。</p>'+
+    shareRowHTML("/groups/",{},"団体一覧")+
+    '<div class="btnrow"><button class="chip" id="glNational">全国・広域（'+
+    nationalGroups().length+'件）</button>'+
+    '<button class="chip" id="glTopics">テーマ別に見る</button>'+
+    '<button class="chip" id="glSearch">検索する</button></div>'+
+    '<h3 class="sec">団体（'+filtered(list).length+'件表示中）</h3>'+groupList(list);
+  document.getElementById("backHome").addEventListener("click",goHome);
+  document.getElementById("glNational").addEventListener("click",function(){
+    openNational(false);});
+  document.getElementById("glTopics").addEventListener("click",showTopicList);
+  document.getElementById("glSearch").addEventListener("click",function(){
+    showSearch({type:"groups"});});
+  bindCards();panel.scrollTop=0;
+}
+function showTopicList(){
+  state.mode="topics";state.panelKind="topics";state.cityEvent=null;
+  state.group=null;crumb("テーマ別一覧");
+  syncRoute("/topics/",{},"テーマ別一覧");
+  panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
+    '<h2>テーマ別一覧</h2><p class="sub">活動内容のキーワードから機械的に分類した一覧です。'+
+    '分類は目安で、団体の自己申告ではありません。</p>'+
+    shareRowHTML("/topics/",{},"テーマ別一覧")+
+    '<div class="topic-grid">'+TOPICS.map(function(t){
+      return '<button class="topic-card" data-topic="'+t.slug+'"><span class="t">'+
+        esc(t.name)+'</span><div class="m">'+esc(t.desc)+'</div>'+
+        '<div class="m">団体'+topicGroups(t).length+'件／イベント'+
+        topicEvents(t).length+'件</div></button>';}).join("")+'</div>';
+  document.getElementById("backHome").addEventListener("click",goHome);
+  panel.querySelectorAll("[data-topic]").forEach(function(b){
+    b.addEventListener("click",function(){showTopic(b.getAttribute("data-topic"));});});
+  bindCards();panel.scrollTop=0;
+}
+function showTopic(slug){
+  state.topicSlug=slug;
+  var t=TOPICS.filter(function(x){return x.slug===slug;})[0];
+  if(!t){showTopicList();return;}
+  state.mode="topic";state.panelKind="topic";state.cityEvent=null;
+  state.group=null;crumb("テーマ："+t.name);
+  syncRoute("/topics/"+t.slug+"/",{},"テーマ「"+t.name+"」");
+  var groups=topicGroups(t),events=topicEvents(t);
+  var points=[];
+  groups.slice(0,200).forEach(function(g){
+    var loc=groupLocation(g);
+    if(loc.c)points.push({c:loc.c,kind:"group",label:g.name,
+      onClick:(function(id){return function(){showGroup(id);};})(g.id)});});
+  setMapLayerSilent("groups");
+  focusJapanMap(points);
+  panel.innerHTML='<button class="backbtn" id="backTopics">← テーマ一覧に戻る</button>'+
+    '<h2>'+esc(t.name)+'</h2><p class="sub">'+esc(t.desc)+
+    '。キーワードによる機械的な分類です。</p>'+
+    shareRowHTML("/topics/"+t.slug+"/",{},"テーマ「"+t.name+"」")+
+    '<h3 class="sec">団体（'+filtered(groups).length+'件表示中／全'+groups.length+'件）</h3>'+
+    groupList(groups)+
+    '<h3 class="sec">イベント（'+events.length+'件）</h3>'+
+    (events.length?eventCardsHTML(events)
+      :'<p class="empty">該当するイベントはありません。</p>');
+  document.getElementById("backTopics").addEventListener("click",showTopicList);
+  bindCards();panel.scrollTop=0;
+  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showEventDetail(ev){
+  if(!ev)return;
+  state.mode="event";state.panelKind="event";state.cityEvent=null;
+  state.group=null;state.eventDetailId=ev.event_id;crumb(ev.event_name);
+  var loc=focusEventMap(ev);
+  syncRoute(eventPath(ev),{},ev.event_name,{keepContext:!!currentContext&&
+    !pendingContext});
+  panel.innerHTML=searchBackChipHTML()+
+    '<button class="backbtn" id="backEvents">← イベント一覧に戻る</button>'+
+    '<h2>'+esc(ev.event_name)+'</h2>'+
+    '<p class="sub">'+esc(ev.status)+"・"+esc(fmtEventDT(ev))+"・"+esc(evPlace(ev))+'</p>'+
+    shareRowHTML(eventPath(ev),{},ev.event_name)+
+    (loc.kind==="online"?'<p class="online-banner">オンライン開催です。'+
+      '地図は動かしていません。</p>':'')+
+    '<p class="focus-note">'+esc(loc.note)+'</p>'+
+    eventCard(ev)+
+    ((ev.linked_groups||[]).length
+      ?'<h3 class="sec">関連団体のページ</h3>'+ev.linked_groups.map(function(n){
+          var g=GROUP_BY_NAME[n];
+          return g?groupCard(g):"";}).join(""):"");
+  bindSearchBack();
+  document.getElementById("backEvents").addEventListener("click",function(){
+    showEventList({view:"list",returnTo:null});});
+  bindCards();panel.scrollTop=0;
+  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---- ルート適用 ---- */
+function parseRoute(){
+  var hash=location.hash||"";
+  if(hash.indexOf("#/")===0){
+    var rest=hash.slice(1),section=null;
+    var second=rest.indexOf("#");
+    if(second>=0){section=rest.slice(second+1);rest=rest.slice(0,second);}
+    var qi=rest.indexOf("?");
+    var path=qi>=0?rest.slice(0,qi):rest;
+    var query={};
+    if(qi>=0)new URLSearchParams(rest.slice(qi+1)).forEach(function(v,k){
+      query[k]=v;});
+    return {path:path,query:query,section:section};
+  }
+  /* 実パスで配信される環境向け：末尾の既知セグメントから解釈する */
+  var m=location.pathname.match(
+    /\/(groups|pref|events|search|topics|reports)(\/.*)?$/);
+  if(m){
+    var query2={};
+    new URLSearchParams(location.search).forEach(function(v,k){query2[k]=v;});
+    return {path:"/"+m[1]+(m[2]||"/"),query:query2,
+      section:hash?hash.slice(1):null};
+  }
+  var q3={};
+  new URLSearchParams(location.search).forEach(function(v,k){q3[k]=v;});
+  if(q3.q!=null)return {path:"/search/",query:q3,section:null};
+  return {path:"/",query:q3,section:null};}
+function applyRoute(route,opts){
+  opts=opts||{};
+  var path=decodeURIComponent(route.path||"/");
+  if(path.length>1&&path.charAt(path.length-1)!=="/")path+="/";
+  var q=route.query||{};
+  pendingSection=route.section||null;
+  /* 検索文脈 */
+  if(q.from==="search"){
+    var ctx={from:"search"};
+    ["q","type","status","cat","pref","city","dfrom","to","sort","view"].forEach(function(k){
+      if(q[k]!=null&&k!=="from")ctx[k]=q[k];});
+    if(q.q!=null)ctx.q=q.q;
+    pendingContext=ctx;
+  }
+  routeSuppress=true;
+  try{
+    if(q.status&&STATUS_JA[q.status]&&path.indexOf("/search/")!==0)
+      setStatusFilter(STATUS_JA[q.status]);
+    if(path.indexOf("/search/")!==0)setCatFilter(q.cat);
+    if(q.layer==="events")setMapLayerSilent("events");
+    else if(q.layer==="groups")setMapLayerSilent("groups");
+    var seg=path.split("/").filter(Boolean);
+    if(path==="/"){renderHome();}
+    else if(seg[0]==="groups"&&seg.length===1){
+      showGroupList({pref:q.pref});}
+    else if(seg[0]==="groups"&&seg[1]==="national"){openNational(false);}
+    else if(seg[0]==="groups"&&seg[1]){
+      var g=GROUP_BY_SLUG[seg[1]];
+      if(g)showGroup(g.id,seg[2]==="report"?"report":
+        seg[2]==="events"?"events":"overview");
+      else showGroupList({});
+    }
+    else if(seg[0]==="pref"&&seg[1]){
+      var code=seg[1].slice(0,2);
+      var pref=PREFS.filter(function(p){return p.code===code;})[0];
+      if(!pref)renderHome();
+      else if(seg[2]==="cities"&&seg[3]){
+        var unit=unitByCode(seg[3].slice(0,5));
+        if(unit&&unit.pref===pref.name){
+          if(seg[4]==="events"){setMapLayerSilent("events");
+            showCityEvents(pref.name,unit.name);}
+          else selectMuni(pref.name,unit.name);
+        }else selectPref(pref.name);
+      }
+      else selectPref(pref.name);
+    }
+    else if(seg[0]==="events"&&seg.length===1){
+      showEventList({q:q.q||"",pref:q.pref?
+        ((PREFS.filter(function(p){return p.code===q.pref;})[0]||{}).name||"all"):"all",
+        status:q.status==="past"?"開催済み":q.status==="cancelled"?"中止":
+          q.status==="all"?"all":"開催予定",
+        online:q.online||"all",view:"list",returnTo:null});}
+    else if(seg[0]==="events"&&seg[1]==="calendar"){
+      if(q.month&&/^\d{4}-\d{2}$/.test(q.month)){
+        state.calY=+q.month.slice(0,4);state.calM=+q.month.slice(5,7);
+        state.calDay=q.day&&/^\d{4}-\d{2}-\d{2}$/.test(q.day)
+          ?q.day:q.month+"-01";}
+      showEventList({view:"calendar",returnTo:null});}
+    else if(seg[0]==="events"&&seg[1]){
+      var ev=EVENT_BY_SLUG[seg[1]]||
+        EV_BY_ID["ev"+String(parseInt((seg[1].match(/^e(\d+)/)||[])[1],10))
+          .padStart(3,"0")];
+      if(ev)showEventDetail(ev);else showEventList({view:"list"});
+    }
+    else if(seg[0]==="search"){
+      showSearch(q,{restoreScroll:!!opts.fromHistory});}
+    else if(seg[0]==="topics"&&seg.length===1){showTopicList();}
+    else if(seg[0]==="topics"&&seg[1]){showTopic(seg[1]);}
+    else if(seg[0]==="reports"){
+      state.reportFilters={
+        q:q.q||"",
+        pref:q.pref?((PREFS.filter(function(p){
+          return p.code===q.pref;})[0]||{}).name||"all"):"all",
+        status:q.status&&STATUS_JA[q.status]?STATUS_JA[q.status]:"all"};
+      showReportList();}
+    else renderHome();
+  }finally{routeSuppress=false;}
+  /* 現在ルートを実URLに合わせて記録し直す（pushはしない） */
+  currentRoute={path:path,query:q,title:document.title};
+  applyMapQuery(q);
+}
+
+/* panel rendering */
+function groupCard(g){
+  var desc=g.activity||g.intro||g.basis||"";
+  if(desc.length>110)desc=desc.slice(0,110)+"…";
+  return '<button class="gcard" data-group="'+g.id+'"><span class="t">'+esc(g.name)+
+    '<span class="badge '+STATUS_CLASS[g.status]+'">'+esc(g.status)+'</span>'+catBadge(g)+'</span>'+
+    '<div class="m">'+esc(prefLabel(g))+esc(areaLabel(g))+(g.type&&g.type!=="不明"?"／"+esc(g.type):"")+'</div>'+
+    (desc?'<div class="m">'+esc(desc)+'</div>':"")+'</button>';}
+function groupList(list){
+  list=filtered(list).slice().sort(function(a,b){
+    var o={"活動中":0,"不明":1,"終了":2};return o[a.status]-o[b.status]||a.name.localeCompare(b.name,"ja");});
+  if(!list.length)return '<p class="empty">この条件に当てはまる団体はありません。絞り込みを変えてみてください。</p>';
+  return list.map(groupCard).join("");}
+function bindCards(){
+  panel.scrollTop=0;
+  panel.querySelectorAll("[data-group]").forEach(function(b){
+    b.addEventListener("click",function(){showGroup(+b.getAttribute("data-group"));});});
+  panel.querySelectorAll("[data-report-group]").forEach(function(b){
+    b.addEventListener("click",function(){showGroup(+b.getAttribute("data-report-group"),"report");});});
+  panel.querySelectorAll("tr[data-pref]").forEach(function(tr){
+    tr.addEventListener("click",function(){selectPref(tr.getAttribute("data-pref"));});});
+}
+/* ---- イベント ---- */
+var EV_BASE=EVD.generated_at; /* 調査基準日（直近判定に使う） */
+function parseDT(s){
+  if(!s||s==="未確認")return null;
+  var m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/);
+  if(!m)return null;
+  var hh=m[4]!=null?+m[4]:null,mm=m[5]!=null?+m[5]:null;
+  if(hh===0&&mm===0){hh=null;mm=null;} /* 00:00は時刻未定の扱い */
+  return {y:+m[1],mo:+m[2],d:+m[3],hh:hh,mm:mm,
+    dateKey:m[1]+"-"+m[2]+"-"+m[3],
+    days:Date.UTC(+m[1],+m[2]-1,+m[3])/86400000};
+}
+var WD="日月火水木金土";
+function fmtDatePart(p,withYear){
+  var wd=WD[new Date(Date.UTC(p.y,p.mo-1,p.d)).getUTCDay()];
+  return (withYear?p.y+"年":"")+p.mo+"月"+p.d+"日（"+wd+"）";}
+function fmtTime(p){return p.hh==null?"":p.hh+":"+(p.mm<10?"0":"")+p.mm;}
+function fmtEventDT(ev){
+  var s=parseDT(ev.start_datetime),e=parseDT(ev.end_datetime);
+  if(!s)return "未確認";
+  var baseYear=parseDT(EV_BASE).y;
+  var out=fmtDatePart(s,s.y!==baseYear)+(fmtTime(s)?" "+fmtTime(s):"");
+  if(!e)return out+"（終了未確認）";
+  if(e.dateKey===s.dateKey){
+    if(fmtTime(e)&&fmtTime(e)!==fmtTime(s))out+="〜"+fmtTime(e);
+  }else{
+    out+=" 〜 "+fmtDatePart(e,e.y!==s.y)+(fmtTime(e)?" "+fmtTime(e):"");
+  }
+  return out;
+}
+function evOngoing(ev){ /* 基準日時点で開催中・受付中（複数日・応募期間） */
+  if(ev.status!=="開催予定")return false;
+  var per=evPeriod(ev);
+  if(per)return per.s.dateKey<=EV_BASE&&per.e.dateKey>=EV_BASE;
+  var s=parseDT(ev.start_datetime),e=parseDT(ev.end_datetime);
+  return !!(s&&e&&s.dateKey<EV_BASE&&e.dateKey>=EV_BASE);}
+function evSoon(ev){ /* 基準日から2週間以内に始まる開催予定（開催中含む） */
+  if(ev.status!=="開催予定")return false;
+  if(evOngoing(ev))return true;
+  var s=parseDT(ev.start_datetime),b=parseDT(EV_BASE);
+  return !!s&&s.days>=b.days&&s.days-b.days<=14;}
+
+/* ---- 期間イベントと締切 ----
+   複数日にわたるもの（開催期間・応募期間・複数回）は見出しのバッジと
+   日付欄の「開始〜終了」で単日と見分けられるようにする。
+   応募・申込の締切は、イベント名が締切そのもの／注記の応募期間の終了日／
+   注記の「申込締切○月○日」から取り、見出しに「締切 ○/○・あと○日」と出す。
+   締切が確認できない応募系は「締切未確認」と明記する（推測で補わない）。 */
+function makeP(y,mo,d,hh,mm){
+  function z(n){return (n<10?"0":"")+n;}
+  return {y:y,mo:mo,d:d,hh:hh==null?null:hh,mm:mm==null?null:mm,
+    dateKey:y+"-"+z(mo)+"-"+z(d),days:Date.UTC(y,mo-1,d)/86400000};}
+function mdText(p){return p.mo+"/"+p.d;}
+function notesPeriod(ev){ /* 注記の「応募期間2026-09-01〜2027-01-05」等 */
+  var m=String(ev.notes||"").match(
+    /(応募期間|募集期間|受付期間|申込期間)[は：:]?\s*(\d{4})-(\d{2})-(\d{2})(?:\s*(\d{1,2}):(\d{2}))?\s*[〜~]\s*(\d{4})-(\d{2})-(\d{2})(?:\s*(\d{1,2}):(\d{2}))?/);
+  if(!m)return null;
+  return {s:makeP(+m[2],+m[3],+m[4],m[5]!=null?+m[5]:null,m[6]!=null?+m[6]:null),
+          e:makeP(+m[7],+m[8],+m[9],m[10]!=null?+m[10]:null,m[11]!=null?+m[11]:null)};
+}
+function evPeriod(ev){
+  var np=notesPeriod(ev);
+  if(np&&np.e.dateKey>np.s.dateKey)
+    return {s:np.s,e:np.e,days:np.e.days-np.s.days+1,kind:"応募期間",fromNotes:true};
+  var s=parseDT(ev.start_datetime),e=parseDT(ev.end_datetime);
+  if(!s||!e||e.dateKey<=s.dateKey)return null;
+  /* 21:00〜翌0:00のような深夜またぎは複数日扱いしない */
+  if(e.days-s.days===1&&/T00:00/.test(String(ev.end_datetime)))return null;
+  var kind=/応募期間|作品募集|募集（/.test(ev.event_name)?"応募期間":"期間";
+  return {s:s,e:e,days:e.days-s.days+1,kind:kind,fromNotes:false};
+}
+function periodRangeText(per){return mdText(per.s)+"〜"+mdText(per.e);}
+function periodBadgeText(ev,per){
+  var head=per.kind==="応募期間"?"応募期間":
+    per.days<=4?per.days+"日間":"期間";
+  return head+" "+periodRangeText(per);
+}
+function evDeadline(ev){
+  var name=ev.event_name,notes=String(ev.notes||"");
+  if(name.indexOf("締切")>=0){ /* イベント自体が締切日 */
+    var s=parseDT(ev.start_datetime);
+    var label=name.indexOf("応募")>=0?"応募締切":"締切";
+    return s?{p:s,label:label}:{label:label,unconfirmed:true};
+  }
+  var np=notesPeriod(ev);
+  if(np)return {p:np.e,label:"応募締切"};
+  /* 注記・概要の中の締切表記を拾う。「申込締切2026-12-14」「申込期限12/11」
+     「申込期限は12月18日17時」「申込は12/14 23:59まで」
+     「申込期間は2026年11月27日12:00〜12月15日17:00」（終了日が締切）など。
+     「作品本応募締切は…」「概要エントリー締切…」のように別イベントの締切に
+     触れた記述は拾わないよう、締切の語の直前が文頭・句読点・空白のものだけを対象にする */
+  var st=parseDT(ev.start_datetime);
+  function inferYear(mo,d,hh,mm){
+    var y=st?st.y:parseDT(EV_BASE).y;
+    var p=makeP(y,mo,d,hh,mm);
+    if(st&&p.days>st.days)p=makeP(y-1,mo,d,hh,mm);
+    return p;
+  }
+  var texts=[notes,String(ev.summary||"")];
+  for(var ti=0;ti<texts.length;ti++){
+    var tx=texts[ti],m;
+    m=tx.match(/(?:^|[。、／\s])(申込期間|応募期間|募集期間|受付期間)[は：:]?\s*(\d{4})年(\d{1,2})月(\d{1,2})日(?:\s*(\d{1,2}):(\d{2}))?\s*[〜~]\s*(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日(?:\s*(\d{1,2}):(\d{2}))?/);
+    if(m)return {p:makeP(m[7]!=null?+m[7]:+m[2],+m[8],+m[9],
+        m[10]!=null?+m[10]:null,m[11]!=null?+m[11]:null),
+      label:m[1].indexOf("申込")===0?"申込締切":"応募締切"};
+    m=tx.match(/(?:^|[。、／\s])(懇親会申込締切|参加申込締切|申込締切|応募締切|エントリー締切|申込期限|応募期限)[は：:]?\s*(\d{4})-(\d{2})-(\d{2})(?:\s*(\d{1,2}):(\d{2}))?/);
+    if(m)return {p:makeP(+m[2],+m[3],+m[4],m[5]!=null?+m[5]:null,m[6]!=null?+m[6]:null),
+      label:m[1].replace("期限","締切")};
+    m=tx.match(/(?:^|[。、／\s])(懇親会申込締切|参加申込締切|申込締切|応募締切|エントリー締切|申込期限|応募期限)[は：:]?\s*(\d{4})年(\d{1,2})月(\d{1,2})日(?:\s*(\d{1,2})(?::(\d{2})|時))?/);
+    if(m)return {p:makeP(+m[2],+m[3],+m[4],m[5]!=null?+m[5]:null,m[6]!=null?+m[6]:(m[5]!=null?0:null)),
+      label:m[1].replace("期限","締切")};
+    m=tx.match(/(?:^|[。、／\s])(懇親会申込締切|参加申込締切|申込締切|応募締切|申込期限|応募期限)[は：:]?\s*(\d{1,2})月(\d{1,2})日(?:\s*(\d{1,2})(?::(\d{2})|時))?/);
+    if(m)return {p:inferYear(+m[2],+m[3],m[4]!=null?+m[4]:null,m[5]!=null?+m[5]:(m[4]!=null?0:null)),
+      label:m[1].replace("期限","締切")};
+    m=tx.match(/(?:^|[。、／\s])(懇親会申込締切|参加申込締切|申込締切|応募締切|申込期限|応募期限)[は：:]?\s*(\d{1,2})\/(\d{1,2})(?:\s*(\d{1,2}):(\d{2}))?/);
+    if(m)return {p:inferYear(+m[2],+m[3],m[4]!=null?+m[4]:null,m[5]!=null?+m[5]:null),
+      label:m[1].replace("期限","締切")};
+    m=tx.match(/(?:^|[。、／\s])(申込|応募)は\s*(\d{1,2})\/(\d{1,2})(?:\s*(\d{1,2}):(\d{2}))?\s*まで/);
+    if(m)return {p:inferYear(+m[2],+m[3],m[4]!=null?+m[4]:null,m[5]!=null?+m[5]:null),
+      label:m[1]+"締切"};
+    m=tx.match(/(?:^|[。、／\s])(申込|応募)は\s*(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日(?:\s*(\d{1,2})(?::(\d{2})|時))?\s*まで/);
+    if(m)return {p:m[2]!=null?makeP(+m[2],+m[3],+m[4],m[5]!=null?+m[5]:null,m[6]!=null?+m[6]:(m[5]!=null?0:null))
+        :inferYear(+m[3],+m[4],m[5]!=null?+m[5]:null,m[6]!=null?+m[6]:(m[5]!=null?0:null)),
+      label:m[1]+"締切"};
+  }
+  if(/(?:^|[。、／\s])申込は終了/.test(notes)||/(?:^|[。、／\s])受付終了/.test(notes))
+    return {label:"申込",closed:true};
+  if(/応募|募集|エントリー/.test(name)&&name.indexOf("相談会")<0){
+    var per=evPeriod(ev);
+    if(per)return {p:per.e,label:"応募締切"}; /* 期間の終了日を締切として扱う */
+    return {label:"応募締切",unconfirmed:true};
+  }
+  return null;
+}
+function deadlineLeft(dl){ /* 基準日から締切までの日数 */
+  return dl&&dl.p?dl.p.days-parseDT(EV_BASE).days:null;}
+function deadlineLeftText(dl){
+  var left=deadlineLeft(dl);
+  if(left==null)return "";
+  if(left<0)return "締切済み";
+  if(left===0)return "本日締切";
+  return "あと"+left+"日";
+}
+function deadlineBadgeText(dl){
+  if(dl.closed)return dl.label+"終了";
+  if(dl.unconfirmed)return dl.label+"未確認";
+  var t=dl.label+" "+mdText(dl.p)+(fmtTime(dl.p)?" "+fmtTime(dl.p):"");
+  var left=deadlineLeftText(dl);
+  return left?t+"・"+left:t;
+}
+function sortEvents(list){
+  var rank={"開催予定":0,"中止":1,"開催済み":2};
+  return list.slice().sort(function(a,b){
+    if(rank[a.status]!==rank[b.status])return rank[a.status]-rank[b.status];
+    var ka=a.start_datetime==="未確認"?"9999":a.start_datetime;
+    var kb=b.start_datetime==="未確認"?"9999":b.start_datetime;
+    return a.status==="開催済み"?(ka<kb?1:ka>kb?-1:0):(ka<kb?-1:ka>kb?1:0);});
+}
+function evPlace(ev){
+  var known=[],missing=[];
+  [["都道府県",ev.prefecture],["市区町村",ev.city],["会場",ev.venue]].forEach(function(pair){
+    if(pair[1]&&pair[1]!=="未確認"){
+      if(known.indexOf(pair[1])<0)known.push(pair[1]);
+    }else missing.push(pair[0]);
+  });
+  var out=known.length?known.join(" "):"未確認";
+  if(known.length&&missing.length)out+="（"+missing.join("・")+"未確認）";
+  if(ev.online==="未確認")out+="（オンライン可否：未確認）";
+  return out;
+}
+function evBadges(ev){
+  var b="",per=evPeriod(ev),dl=evDeadline(ev);
+  if(ev.status==="中止")b+='<span class="evbadge cancel">中止</span>';
+  else if(ev.status==="開催済み")b+='<span class="evbadge past">開催済み</span>';
+  if(per)b+='<span class="evbadge period">'+esc(periodBadgeText(ev,per))+'</span>';
+  if(dl){
+    var left=deadlineLeft(dl);
+    var cls=dl.closed?"deadline past":dl.unconfirmed?"deadline far":
+      left!=null&&left<0?"deadline past":
+      left!=null&&left<=14?"deadline":"deadline far";
+    b+='<span class="evbadge '+cls+'">'+esc(deadlineBadgeText(dl))+'</span>';
+  }
+  if(evOngoing(ev))b+='<span class="evbadge soon">'+
+    (per&&per.kind==="応募期間"?"受付中":"開催中")+'</span>';
+  if(ev.online===true)b+='<span class="evbadge online">オンライン</span>';
+  return '<span class="evbadges">'+b+'</span>';
+}
+function eventCard(ev,currentGroupName){
+  var s=parseDT(ev.start_datetime),per=evPeriod(ev),dl=evDeadline(ev);
+  var dateBox;
+  if(per){ /* 期間ものは日付欄でも開始〜終了を見せる */
+    var wdS=WD[new Date(Date.UTC(per.s.y,per.s.mo-1,per.s.d)).getUTCDay()];
+    var wdE=WD[new Date(Date.UTC(per.e.y,per.e.mo-1,per.e.d)).getUTCDay()];
+    dateBox='<div class="evdate'+(ev.status==="開催予定"?"":" past")+'">'+
+      '<div class="yr">'+per.s.y+'年</div><div class="md">'+mdText(per.s)+'</div>'+
+      '<div class="range">〜'+mdText(per.e)+'</div>'+
+      '<div class="wd">'+wdS+"曜〜"+wdE+'曜</div></div>';
+  }else if(s){
+    var wd=WD[new Date(Date.UTC(s.y,s.mo-1,s.d)).getUTCDay()];
+    dateBox='<div class="evdate'+(ev.status==="開催予定"?"":" past")+'">'+
+      '<div class="yr">'+s.y+'年</div><div class="md">'+s.mo+"/"+s.d+'</div>'+
+      '<div class="wd">'+wd+"曜"+(fmtTime(s)?" "+fmtTime(s):"")+'</div></div>';
+  }else{
+    dateBox='<div class="evdate unknown"><div class="md">未確認</div>'+
+      '<div class="wd">日時</div></div>';
+  }
+  var org=ev.organizer||"未確認";
+  if((ev.co_organizers||[]).length)org+="（共催："+ev.co_organizers.join("、")+"）";
+  if(ev.is_new_group_candidate&&!(ev.linked_groups||[]).length)
+    org+="（主催はリスト未収録）";
+  var apply=/^https?:\/\//.test(ev.application_url||"")
+    ?'<a class="evapply" href="'+esc(ev.application_url)+'" target="_blank" rel="noopener">申込・詳細ページ</a>'
+    :'<span>申込：未確認</span>';
+  var srcs=(ev.source_urls||[]).map(function(u){
+    var host=u.replace(/^https?:\/\//,"").split("/")[0];
+    return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(host)+'</a>';}).join("／");
+  var groups="";
+  if((ev.linked_groups||[]).length){
+    groups='<div class="evgroups"><span>関連団体：</span>'+ev.linked_groups.map(function(n){
+      return n===currentGroupName
+        ?'<span class="self">'+esc(n)+'</span>'
+        :'<button data-ev-group="'+esc(n)+'">'+esc(n)+'</button>';}).join("")+'</div>';
+  }
+  var dlLeft=deadlineLeft(dl);
+  var dlSoon=ev.status==="開催予定"&&dlLeft!=null&&dlLeft>=0&&dlLeft<=7;
+  var dtLabel=per?per.kind:"日時";
+  var dtText=per&&per.fromNotes&&(!s||per.s.dateKey!==s.dateKey)
+    ?fmtDatePart(per.s,per.s.y!==parseDT(EV_BASE).y)+" 〜 "+
+     fmtDatePart(per.e,per.e.y!==per.s.y)+(fmtTime(per.e)?" "+fmtTime(per.e):"")
+    :fmtEventDT(ev);
+  /* 締切日・残り日数は見出しバッジに出すので、詳細行は未確認・終了のときだけ */
+  var dlRow="";
+  if(dl&&dl.closed){
+    dlRow='<dt>'+esc(dl.label)+'</dt><dd class="deadline">申込は終了しています（締切日は未確認）</dd>';
+  }else if(dl&&dl.unconfirmed){
+    dlRow='<dt>'+esc(dl.label)+'</dt><dd class="deadline">締切未確認（申込・出典リンク先で確認してください）</dd>';
+  }
+  /* 日時は日付欄とバッジで分かるので、終了時刻など追加情報があるときだけ行を出す */
+  var eDT=parseDT(ev.end_datetime);
+  var showDT=!s||!!(eDT&&(fmtTime(eDT)||(!per&&s&&eDT.dateKey!==s.dateKey)));
+  var feeCap=(ev.fee||"未確認")==="未確認"&&(ev.capacity||"未確認")==="未確認"
+    ?'<dt>参加費・定員</dt><dd>未確認</dd>'
+    :'<dt>参加費</dt><dd>'+esc(ev.fee||"未確認")+'</dd>'+
+     '<dt>定員</dt><dd>'+esc(ev.capacity||"未確認")+'</dd>';
+  return '<article class="evcard'+(evSoon(ev)?" soon":"")+(dlSoon?" deadline-soon":"")+
+    '" data-event-id="'+esc(ev.event_id)+'">'+dateBox+
+    '<div class="evmain"><div class="t"><button class="evtitle-btn" data-event-open="'+
+    esc(ev.event_id)+'" title="イベント詳細ページを開く">'+esc(ev.event_name)+
+    '</button>'+evBadges(ev)+'</div>'+
+    '<dl class="evmeta">'+
+    (showDT?'<dt>'+esc(dtLabel)+'</dt><dd>'+esc(dtText)+'</dd>':'')+dlRow+
+    '<dt>会場</dt><dd>'+esc(evPlace(ev))+'</dd>'+
+    '<dt>主催</dt><dd>'+esc(org)+'</dd>'+feeCap+
+    '</dl>'+
+    (ev.summary?'<p class="evsummary">'+esc(ev.summary)+'</p>':'')+
+    (ev.notes?'<p class="evnote">注記：'+esc(ev.notes)+'</p>':'')+
+    groups+
+    '<div class="evfoot"><button class="evdetail-btn" data-event-open="'+
+    esc(ev.event_id)+'">詳細ページ</button>'+apply+
+    (srcs?'<span class="evsrc">出典：'+srcs+'</span>':'')+'</div>'+
+    '</div></article>';
+}
+function eventCardsHTML(list,currentGroupName){
+  return sortEvents(list).map(function(ev){return eventCard(ev,currentGroupName);}).join("");
+}
+/* イベントカード内の関連団体ボタンは描画箇所によらずここで受ける */
+panel.addEventListener("click",function(e){
+  var cp=e.target.closest("[data-copy-link]");
+  if(cp){copyText(cp.getAttribute("data-copy-link"),function(ok){
+    showToast(ok?"公開サイトのリンクをコピーしました":"コピーできませんでした。URLを長押し／選択してコピーしてください");});
+    return;}
+  var sh=e.target.closest("[data-share-link]");
+  if(sh){
+    var url=sh.getAttribute("data-share-link");
+    if(navigator.share){
+      navigator.share({title:sh.getAttribute("data-share-title")||document.title,
+        url:url}).catch(function(){});
+    }else copyText(url,function(ok){
+      showToast(ok?"リンクをコピーしました":"コピーできませんでした");});
+    return;}
+  var eo=e.target.closest("[data-event-open]");
+  if(eo){var ev=EV_BY_ID[eo.getAttribute("data-event-open")];
+    if(ev)showEventDetail(ev);return;}
+  var b=e.target.closest("[data-ev-group]");if(!b)return;
+  var g=GROUP_BY_NAME[b.getAttribute("data-ev-group")];
+  if(g)showGroup(g.id);
+});
+function crumb(t){document.getElementById("crumb").textContent=t;syncNationalBtn();}
+function nationalGroups(){
+  return GROUPS.filter(function(g){return g.pref==="全国"||g.pref.indexOf("広域")===0;});}
+function syncNationalBtn(){
+  document.getElementById("nationalMapBtn").setAttribute("aria-pressed",
+    state.panelKind==="national"?"true":"false");}
+function renderHome(keepView){
+  state.mode="home";state.panelKind="home";state.cityEvent=null;
+  state.pref=null;state.muni=null;state.group=null;crumb("日本全国");
+  focusState=null;mapPref=null;
+  var hq={};if(statusQuery())hq.status=statusQuery();
+  if(catQuery())hq.cat=catQuery();
+  if(state.mapLayer==="events")hq.layer="events";
+  syncRoute("/",hq,null,{replace:!!keepView});
+  if(!keepView||!initialView)setView(HOME_BBOX,0.01);
+  drawMap();
+  var nat=nationalGroups();
+  var rows=PREFS.map(function(p){var l=byPref(p.name);return {name:p.name,c:counts(l),n:l.length};})
+    .sort(function(a,b){return b.n-a.n;});
+  var hc=counts(GROUPS);
+  var others=GROUPS.filter(function(g){
+    return !groupPrefs(g).some(function(p){return PREF_BY_NAME[p];})&&
+      g.pref!=="全国"&&g.pref.indexOf("広域")!==0;}).length;
+  panel.innerHTML='<h2>日本全国の概要</h2><p class="sub">47都道府県すべてに1件以上。ほかに全国・広域の団体が'+nat.length+'件、活動地域未確認・海外の団体が'+others+'件あります（全'+GROUPS.length+'件、うち関連団体'+GROUPS.filter(isRelated).length+'件）。</p>'+
+    barHTML(GROUPS)+
+    '<p class="overview">都道府県をタップすると、市区町村ごとに団体をたどれます。地図上部の「イベント」で開催予定イベントの開催地に切り替わります。</p>'+
+    '<div class="btnrow"><button class="chip" id="natBtn2">全国・広域の団体 '+nat.length+'件を見る</button>'+
+    '<button class="chip" id="groupsBtn2">団体一覧（'+GROUPS.length+'件）</button>'+
+    '<button class="chip" id="searchBtn2">検索ページ</button>'+
+    '<button class="chip" id="topicsBtn2">テーマ別一覧</button>'+
+    '<button class="chip" id="repBtn2">団体レポート一覧（'+Object.keys(REPORT_META).length+'件）</button></div>'+
+    '<h3 class="sec">直近の開催予定イベント</h3>'+
+    '<p class="sub">'+EV_BASE.replace(/-/g,"/")+'以降に始まる直近5件。</p>'+
+    eventCardsHTML(sortEvents(EVENTS.filter(function(e){
+      return e.status==="開催予定"&&e.start_datetime!=="未確認"&&
+        e.start_datetime.slice(0,10)>=EV_BASE;})).slice(0,5))+
+    '<div class="btnrow"><button class="chip" id="evBtn2">イベント一覧をすべて見る（'+EVENTS.length+'件）</button>'+
+    '<button class="chip" id="calBtn2">カレンダーで見る</button></div>'+
+    '<h3 class="sec">都道府県別 件数</h3><table class="rank"><tr><th>都道府県</th><th>計</th><th>活動中</th><th>不明</th><th>終了</th></tr>'+
+    rows.map(function(r){return '<tr data-pref="'+esc(r.name)+'"><td>'+esc(r.name)+'</td><td><b>'+r.n+'</b></td><td>'+r.c["活動中"]+'</td><td>'+r.c["不明"]+'</td><td>'+r.c["終了"]+'</td></tr>';}).join("")+
+    '</table>';
+  document.getElementById("natBtn2").addEventListener("click",function(){openNational(true);});
+  document.getElementById("groupsBtn2").addEventListener("click",function(){showGroupList({});});
+  document.getElementById("searchBtn2").addEventListener("click",function(){showSearch({});});
+  document.getElementById("topicsBtn2").addEventListener("click",showTopicList);
+  document.getElementById("repBtn2").addEventListener("click",showReportList);
+  document.getElementById("evBtn2").addEventListener("click",function(){showEventList({view:"list"});});
+  document.getElementById("calBtn2").addEventListener("click",function(){showEventList({view:"calendar"});});
+  bindCards();
+}
+function goHome(){renderHome();}
+function selectPref(name){
+  state.mode="pref";state.panelKind="pref";state.cityEvent=null;
+  state.pref=name;state.muni=null;state.group=null;crumb(name);
+  focusPrefMap(name);
+  renderPref();
+  /* 地図にとどまり、そのまま市区町村をクリックできるようにする（概要は右／下ペイン） */
+}
+function renderPref(){
+  var name=state.pref,list=byPref(name),s=SUM[name];
+  var muniNames={};list.forEach(function(g){g.munis.forEach(function(m){
+    if(unitFor(name,m))muniNames[m]=1;});});
+  var unassigned=list.filter(function(g){
+    return !g.munis.some(function(m){return unitFor(name,m);});});
+  var prefEvents=EVENTS.filter(function(e){return e.prefecture===name;});
+  var prefUpcoming=sortEvents(prefEvents.filter(function(e){return e.status==="開催予定";}));
+  var evSection='';
+  if(prefEvents.length){
+    evSection='<h3 class="sec">'+esc(name)+'のイベント（開催予定'+prefUpcoming.length+'件／全'+prefEvents.length+'件）</h3>'+
+      (prefUpcoming.length
+        ?eventCardsHTML(prefUpcoming.slice(0,5))
+        :'<p class="empty">開催予定のイベントは収録されていません。</p>')+
+      '<div class="btnrow"><button class="chip" id="prefEvBtn">'+esc(name)+
+      'のイベントをすべて見る（'+prefEvents.length+'件）</button></div>';
+  }else{
+    evSection='<h3 class="sec">'+esc(name)+'のイベント</h3>'+
+      '<p class="empty">この都道府県のイベントは収録されていません。</p>';
+  }
+  var groupSection='<h3 class="sec">'+esc(name)+'の団体（'+filtered(list).length+'件表示中）</h3>'+
+    groupList(list)+
+    (unassigned.length?'<p class="sub">うち'+unassigned.length+'件は市区町村未特定（県単位で表示）。</p>':'');
+  /* 表示モードで出し分ける：団体表示では団体一覧だけ、イベント表示ではイベントだけ */
+  var pq={};if(statusQuery())pq.status=statusQuery();
+  if(catQuery())pq.cat=catQuery();
+  if(state.mapLayer==="events")pq.layer="events";
+  syncRoute(prefPath(name),pq,name);
+  var cityChips=Object.keys(muniNames).sort().map(function(m){
+    return '<button data-city="'+esc(m)+'">'+esc(m)+'（'+byMuni(name,m).length+'）</button>';
+  }).join("");
+  panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
+    '<h2>'+esc(name)+'</h2><p class="sub">団体 '+list.length+'件（'+Object.keys(muniNames).length+'市区町村）</p>'+
+    shareRowHTML(prefPath(name),{},name)+
+    countsHTML(list)+
+    (cityChips?'<div class="city-chips" aria-label="市区町村へ移動">'+cityChips+'</div>':'')+
+    (s?'<p class="overview">'+esc(s["概要文"])+'</p>':'')+
+    (state.mapLayer==="events"?evSection:groupSection);
+  document.getElementById("backHome").addEventListener("click",goHome);
+  panel.querySelectorAll("[data-city]").forEach(function(b){
+    b.addEventListener("click",function(){selectMuni(name,b.getAttribute("data-city"));});});
+  var peb=document.getElementById("prefEvBtn");
+  if(peb)peb.addEventListener("click",function(){
+    showEventList({pref:name,status:"all",returnTo:{mode:"pref",pref:name}});});
+  bindCards();
+}
+function selectMuni(pref,muni){
+  state.mode="pref";state.panelKind="muni";state.cityEvent=null;state.pref=pref;
+  state.muni=muni;state.group=null;crumb(pref+" "+muni);
+  setMapLayerSilent("groups");
+  focusCityMap(pref,muni,"city",muni);
+  var list=byMuni(pref,muni);
+  var cityEvents=EVENTS.filter(function(e){
+    return e.prefecture===pref&&String(e.city).indexOf(muni)>=0;});
+  var mq={};if(statusQuery())mq.status=statusQuery();
+  if(catQuery())mq.cat=catQuery();
+  syncRoute(cityPath(pref,muni),mq,pref+muni);
+  panel.innerHTML=searchBackChipHTML()+
+    '<button class="backbtn" id="backPref">← '+esc(pref)+'の概要に戻る</button>'+
+    '<h2>'+esc(pref)+' '+esc(muni)+'</h2><p class="sub">団体 '+list.length+'件'+
+    (list.length?'':'（収録団体なし）')+'／イベント '+cityEvents.length+'件</p>'+
+    shareRowHTML(cityPath(pref,muni),{},pref+muni)+
+    (list.length?countsHTML(list):'')+
+    '<h3 class="sec">団体一覧（'+filtered(list).length+'件表示中）</h3>'+groupList(list)+
+    '<h3 class="sec">'+esc(muni)+'のイベント（'+cityEvents.length+'件）</h3>'+
+    (cityEvents.length?eventCardsHTML(cityEvents)
+      :'<p class="empty">この市区町村のイベントは収録されていません。</p>');
+  bindSearchBack();
+  document.getElementById("backPref").addEventListener("click",function(){selectPref(pref);});
+  bindCards();
+  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* イベント表示で市区町村（○マーカーや境界）をタップしたときの詳細。
+   日時・会場・主催・申込リンクはイベントカードで表示する。 */
+function showCityEvents(pref,city){
+  state.mode="pref";state.panelKind="cityEvents";
+  state.cityEvent={pref:pref,city:city};
+  state.pref=pref;state.muni=city==="市区町村未確認"?null:city;state.group=null;
+  crumb(pref+" "+city+"のイベント");
+  setMapLayerSilent("events");
+  if(city==="市区町村未確認"){focusPrefMap(pref);}
+  else focusCityMap(pref,city,"event",city);
+  syncRoute(city==="市区町村未確認"?prefPath(pref):cityPath(pref,city)+"events/",
+    {layer:"events"},pref+city+"のイベント");
+  var list=upcomingInCity(pref,city);
+  var prefAll=EVENTS.filter(function(e){return e.prefecture===pref;});
+  panel.innerHTML='<button class="backbtn" id="backPref">← '+esc(pref)+'の概要に戻る</button>'+
+    '<h2>'+esc(pref)+' '+esc(city)+'の開催予定イベント</h2>'+
+    '<p class="sub">開催予定 '+list.length+'件（'+EV_BASE.replace(/-/g,"/")+
+    '時点。地図の○は市区町村の中心）</p>'+
+    (city!=="市区町村未確認"
+      ?shareRowHTML(cityPath(pref,city)+"events/",{},pref+city+"のイベント"):'')+
+    (list.length?eventCardsHTML(list)
+      :'<p class="empty">この市区町村の開催予定イベントは収録されていません。</p>')+
+    '<div class="btnrow"><button class="chip" id="cityEvAllBtn">'+esc(pref)+
+    'のイベントをすべて見る（'+prefAll.length+'件）</button></div>';
+  document.getElementById("backPref").addEventListener("click",function(){
+    selectPref(pref);});
+  document.getElementById("cityEvAllBtn").addEventListener("click",function(){
+    showEventList({pref:pref,status:"all",returnTo:{mode:"pref",pref:pref}});});
+  panel.scrollTop=0;
+  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showNational(keepView){
+  state.mode="national";state.panelKind="national";state.cityEvent=null;
+  state.group=null;state.muni=null;state.pref=null;crumb("全国・広域");
+  /* 全国・広域の団体は地図上の県に属さないので、地図は全国表示に戻す。
+     絞り込み変更や団体詳細からの戻りでは、今の地図の位置・倍率を保つ。 */
+  if(!keepView){focusJapanMap(null);}
+  else{focusState=null;drawMap();}
+  var nq={};if(statusQuery())nq.status=statusQuery();
+  if(catQuery())nq.cat=catQuery();
+  syncRoute("/groups/national/",nq,"全国・広域の団体",{replace:!!keepView});
+  var list=nationalGroups();
+  var s=SUM["全国"];
+  panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
+    '<h2>全国・広域の団体</h2><p class="sub">特定の都道府県に割り当てない団体 '+list.length+'件（広域（北陸）1件を含む）</p>'+
+    shareRowHTML("/groups/national/",{},"全国・広域の団体")+
+    countsHTML(list)+(s?'<p class="overview">'+esc(s["概要文"])+'</p>':'')+
+    '<h3 class="sec">団体一覧（'+filtered(list).length+'件表示中）</h3>'+groupList(list);
+  document.getElementById("backHome").addEventListener("click",goHome);
+  bindCards();
+  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function openNational(keepView){
+  if(state.mapLayer!=="groups")setMapLayer("groups");
+  showNational(keepView);
+}
+/* URLリンク化：「；」「;」「、」や空白で区切られた複数URLは1つずつ分割して
+   個別のリンクにする。文末の句読点や閉じ括弧はURLに含めない。 */
+function linkify(text){
+  var parts=String(text==null?"":text).split(/(https?:\/\/[^\s；;、，（）「」【】〈〉《》、。：]+)/g);
+  return parts.map(function(part){
+    if(!/^https?:\/\//.test(part))return esc(part);
+    var trail="";
+    /* 「https://example.jp/が使われた」のように助詞から始まる日本語が
+       そのまま続く場合は、URLではなく本文として切り離す */
+    var pm=part.match(/^(https?:\/\/[^\/]+\/)([がではをにへとも][ぁ-んァ-ヶ一-龠々ー]*)$/);
+    if(pm){part=pm[1];trail=pm[2];}
+    while(part.length>8){
+      var last=part.charAt(part.length-1);
+      if("。．.,:：".indexOf(last)>=0||"）】」』]".indexOf(last)>=0||
+         (last===")"&&part.indexOf("(")<0)){
+        trail=last+trail;part=part.slice(0,-1);
+      }else break;
+    }
+    return '<a href="'+esc(part)+'" target="_blank" rel="noopener">'+esc(part)+'</a>'+esc(trail);
+  }).join("");
+}
+function field(label,val){
+  if(!val||val==="なし"&&label!=="キャッチコピー")return "";
+  return '<dt>'+esc(label)+'</dt><dd>'+linkify(val)+'</dd>';}
+function linesField(label,val){ /* ；区切りの列挙は改行して1行ずつ読めるように */
+  return field(label,val?String(val).replace(/；/g,"\n"):"");}
+/* 団体レポート本文は10団体ごとの分割ファイルに置き、開いたときにだけ読み込む。
+   分割ファイルの中身は {団体id:{report:本文}} のみで、文字数・出典数・短めフラグは
+   reports-meta.js（REPORT_META[id]=[文字数,出典数,短め])側にある。 */
+var reportCache={},reportToken=0,reportRetryCount=0;
+function loadReport(id,cb){
+  if(reportCache[id]){cb(reportCache[id]);return;}
+  var chunk=Math.floor(id/10);
+  function take(){
+    var c=(window.CTREPORT_CHUNKS||{})[chunk]||{};
+    Object.keys(c).forEach(function(k){reportCache[k]=c[k];});
+    cb(reportCache[id]||null);
+  }
+  if((window.CTREPORT_CHUNKS||{})[chunk]){take();return;}
+  var done=false;
+  var s=document.createElement("script");
+  /* 再試行時はクエリを付けて、古いキャッシュを掴んだままにならないようにする */
+  s.src="assets/reports-"+(chunk<10?"0":"")+chunk+".js"+
+    (reportRetryCount?"?r="+reportRetryCount+"-"+Date.now():"");
+  var timer=setTimeout(function(){finish(null);},20000);
+  function finish(r){
+    if(done)return;done=true;clearTimeout(timer);
+    if(s.parentNode)s.parentNode.removeChild(s);
+    if(r===undefined)take();else cb(r);
+  }
+  s.onload=function(){finish(undefined);};
+  s.onerror=function(){finish(null);};
+  document.head.appendChild(s);
+}
+function inlineMd(text){
+  return linkify(text)
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/`([^`]+)`/g,"<code>$1</code>");
+}
+var SECTION_IDS={"概要":"overview","成り立ち・沿革":"history",
+"主な活動と代表事例":"activities","主な活動":"activities","近年の動き":"recent",
+"キーパーソンと運営体制":"people","キーパーソン":"people",
+"地域における位置づけ・他団体との関係":"position",
+"現状と課題・今後の見通し":"outlook","出典":"sources"};
+function renderMarkdown(md){
+  var html="",para=[],list=null;
+  function flushPara(){if(para.length){html+="<p>"+inlineMd(para.join(""))+"</p>";para=[];}}
+  function flushList(){if(list){html+="<ul>"+list.map(function(i){
+    return "<li>"+inlineMd(i)+"</li>";}).join("")+"</ul>";list=null;}}
+  String(md||"").split(/\r?\n/).forEach(function(line){
+    var m;
+    if(/^#\s+/.test(line)){flushPara();flushList();} /* 団体名の見出しはタイトルと重複するので出さない */
+    else if((m=line.match(/^###\s+(.*)/))){flushPara();flushList();html+="<h4>"+inlineMd(m[1])+"</h4>";}
+    else if((m=line.match(/^##\s+(.*)/))){flushPara();flushList();
+      var sid=SECTION_IDS[m[1].trim()];
+      html+="<h3"+(sid?' id="sec-'+sid+'"':"")+">"+inlineMd(m[1])+"</h3>";}
+    else if((m=line.match(/^\s*[-*]\s+(.*)/))){flushPara();(list=list||[]).push(m[1]);}
+    else if(!line.trim()){flushPara();flushList();}
+    else{flushList();para.push(line.trim());}
+  });
+  flushPara();flushList();
+  return html;
+}
+function renderGroupTab(g){
+  var box=document.getElementById("groupContent");if(!box)return;
+  panel.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected",t.getAttribute("data-tab")===state.groupTab?"true":"false");});
+  if(state.groupTab==="events"){
+    var evs=(EV_BY_GROUP[g.name]||[]).map(function(id){return EV_BY_ID[id];})
+      .filter(Boolean);
+    var up=evs.filter(function(e){return e.status==="開催予定";}).length;
+    box.innerHTML='<p class="report-meta">紐付いたイベント '+evs.length+
+      '件（開催予定'+up+'件）。2026年9月15日〜2027年3月開催分、'+
+      EV_BASE.replace(/-/g,"/")+'時点。</p>'+
+      (evs.length?eventCardsHTML(evs,g.name)
+        :'<p class="empty">この団体に紐付いたイベントは収録されていません。</p>');
+    return;
+  }
+  if(state.groupTab!=="report"){
+    var srcs=[g.src,g.src2].filter(Boolean).join("\n").replace(/；/g,"\n");
+    var lead="";
+    if(!g.intro){
+      var where=g.pref==="全国"?"全国を活動範囲とする":
+        g.pref?esc(g.pref)+(g.area&&g.area!=="不明"?"・"+esc(g.area):"")+"を活動地域とする":
+        "活動地域が未確認の";
+      lead='<p class="overview">'+where+
+        (g.type&&g.type!=="不明"?esc(g.type):"団体・コミュニティ")+
+        'です。活動状況は「'+esc(g.status)+'」と判定しています。'+
+        '判定根拠と出典は以下に示します。</p>';
+    }
+    box.innerHTML=lead+'<dl class="report">'+
+      field("紹介文",g.intro)+
+      field("主な活動内容",g.activity)+
+      field("近年の活動報告",g.report)+
+      field("活動状況の判定根拠",g.basis)+
+      field("活動期間・最終確認年",g.period)+
+      field("キーパーソン",g.key)+
+      linesField("連絡先",g.contact)+
+      linesField("SNS状況",g.sns)+
+      linesField("公式URL・SNS",g.url)+
+      field("出典URL",srcs)+
+      field("備考",g.note)+
+      field("収録区分",g.cat)+
+      '</dl>';
+    return;
+  }
+  if(!REPORT_META[g.id]){
+    box.innerHTML='<p class="empty">この団体の団体レポートはまだ作成していません。'+
+      '概要タブに活動状況の判定根拠と出典URLを示しています。</p>';
+    return;
+  }
+  var token=++reportToken;
+  box.innerHTML='<p class="loading">団体レポートを読み込んでいます…</p>';
+  loadReport(g.id,function(r){
+    if(token!==reportToken||state.group!==g.id||state.groupTab!=="report")return;
+    function fail(){
+      box.innerHTML='<p class="loading">レポートを読み込めませんでした。通信環境を確認して、もう一度お試しください。</p>'+
+        '<button class="chip" id="reportRetry">再読み込み</button>';
+      document.getElementById("reportRetry").addEventListener("click",function(){
+        reportRetryCount++;delete reportCache[g.id];renderGroupTab(g);});
+    }
+    if(!r||typeof r.report!=="string"||!r.report){fail();return;}
+    try{
+      var meta=REPORT_META[g.id]||[];
+      var charCount=r.char_count||meta[0]||r.report.length;
+      var srcCount=r.sources?r.sources.length:(meta[1]||0);
+      var short=r.short_reason||meta[2];
+      box.innerHTML=
+        '<p class="report-meta">約'+Number(charCount).toLocaleString()+'字／出典 '+srcCount+'件</p>'+
+        (short?'<p class="report-note">この団体は公開情報が限られるため、レポートは短めです。'+
+          (r.short_reason?esc(r.short_reason):"理由は本文の冒頭に明記しています。")+'</p>':'')+
+        '<div class="report-body">'+renderMarkdown(r.report)+'</div>';
+      if(pendingSection){
+        var secEl=document.getElementById("sec-"+pendingSection);
+        if(secEl)setTimeout(function(){
+          secEl.scrollIntoView({block:"start"});},60);
+        pendingSection=null;}
+    }catch(e){fail();}
+  });
+}
+function showGroup(id,tab){
+  var g=GROUPS[id];if(!g)return;
+  if(state.group==null)
+    state.back={mode:state.mode,pref:state.pref,muni:state.muni,
+      eventId:state.eventDetailId};
+  state.group=id;state.panelKind="group";syncNationalBtn();
+  state.groupTab=(tab==="report"||tab==="events")?tab:"overview";
+  var loc=focusGroupMap(g);
+  syncRoute(groupPath(g,state.groupTab),{},
+    g.name+(state.groupTab==="report"?" 団体レポート":
+      state.groupTab==="events"?" イベント":""));
+  var meta=REPORT_META[id];
+  var evCount=(EV_BY_GROUP[g.name]||[]).length;
+  panel.innerHTML=searchBackChipHTML()+
+    '<button class="backbtn" id="backBtn">← 一覧に戻る</button>'+
+    '<h2>'+esc(g.name)+'<span class="badge '+STATUS_CLASS[g.status]+'">'+esc(g.status)+'</span>'+catBadge(g)+'</h2>'+
+    '<p class="sub">'+esc(prefLabel(g))+esc(areaLabel(g))+(g.type&&g.type!=="不明"?"／"+esc(g.type):"")+
+    (g.alias?"<br>別名・旧名："+esc(g.alias):"")+'</p>'+
+    (g.catch&&g.catch!=="なし"?'<p class="catch">'+esc(g.catch)+'</p>':'')+
+    '<div id="groupShare">'+shareRowHTML(groupPath(g,state.groupTab),{},g.name)+'</div>'+
+    '<p class="focus-note">'+esc(loc.note)+'</p>'+
+    '<div class="tabs" role="tablist" aria-label="団体情報の切り替え">'+
+    '<button class="tab" role="tab" data-tab="overview">概要</button>'+
+    '<button class="tab" role="tab" data-tab="report">団体レポート'+
+    (meta?' <span class="n">約'+meta[0].toLocaleString()+'字</span>':' <span class="n">未作成</span>')+'</button>'+
+    '<button class="tab" role="tab" data-tab="events">イベント'+
+    ' <span class="n">'+evCount+'件</span></button></div>'+
+    '<div id="groupContent"></div>';
+  bindSearchBack();
+  document.getElementById("backBtn").addEventListener("click",function(){
+    var prev=state.back||{mode:"home"};
+    state.group=null;
+    if(prev.mode==="search"&&currentContext){
+      var sp={};Object.keys(currentContext).forEach(function(k){
+        if(k==="from")return;sp[k==="dfrom"?"from":k]=currentContext[k];});
+      showSearch(sp,{restoreScroll:true});}
+    else if(prev.mode==="groups")showGroupList({});
+    else if(prev.mode==="topics"||prev.mode==="topic")showTopicList();
+    else if(prev.mode==="event"&&prev.eventId&&EV_BY_ID[prev.eventId])
+      showEventDetail(EV_BY_ID[prev.eventId]);
+    else if(prev.mode==="reports")showReportList();
+    else if(prev.mode==="events")showEventList();
+    else if(prev.mode==="pref"&&prev.muni&&state.mapLayer==="events")
+      showCityEvents(prev.pref,prev.muni);
+    else if(prev.mode==="pref"&&prev.muni)selectMuni(prev.pref,prev.muni);
+    else if(prev.mode==="pref")selectPref(prev.pref);
+    else if(prev.mode==="national")openNational(true);
+    else renderHome();});
+  panel.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click",function(){
+      state.groupTab=t.getAttribute("data-tab");
+      syncRoute(groupPath(g,state.groupTab),{},
+        g.name+(state.groupTab==="report"?" 団体レポート":
+          state.groupTab==="events"?" イベント":""),{keepContext:true});
+      var gs=document.getElementById("groupShare");
+      if(gs)gs.innerHTML=shareRowHTML(groupPath(g,state.groupTab),{},g.name);
+      renderGroupTab(g);panel.scrollTop=0;});});
+  renderGroupTab(g);
+  panel.scrollTop=0;
+  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* 団体レポート一覧：検索・都道府県・活動状況で絞り込んで読む導線 */
+function reportCard(g){
+  var m=REPORT_META[g.id]||[0,0,0];
+  return '<button class="gcard" data-report-group="'+g.id+'"><span class="t">'+esc(g.name)+
+    '<span class="badge '+STATUS_CLASS[g.status]+'">'+esc(g.status)+'</span></span>'+
+    '<div class="m">'+esc(prefLabel(g))+esc(areaLabel(g))+'</div>'+
+    '<div class="m">レポート約'+m[0].toLocaleString()+'字／出典'+m[1]+'件'+
+    (m[2]?'（公開情報が限られるため短め）':'')+'</div></button>';
+}
+function renderReportCards(){
+  var f=state.reportFilters,q=f.q.trim().toLowerCase();
+  var list=GROUPS.filter(function(g){
+    if(!REPORT_META[g.id])return false;
+    if(f.status!=="all"&&g.status!==f.status)return false;
+    if(f.pref==="全国・広域"){if(!(g.pref==="全国"||g.pref.indexOf("広域")===0))return false;}
+    else if(f.pref!=="all"&&groupPrefs(g).indexOf(f.pref)<0)return false;
+    if(q&&(g.name+" "+(g.alias||"")+" "+g.pref+" "+(g.area||"")).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  var count=document.getElementById("rfCount"),box=document.getElementById("rfList");
+  if(!box)return;
+  var rq2={};if(f.q)rq2.q=f.q;
+  if(f.pref&&f.pref!=="all"&&PREF_BY_NAME[f.pref])rq2.pref=PREF_BY_NAME[f.pref].code;
+  if(f.status&&f.status!=="all")rq2.status=STATUS_EN[f.status];
+  replaceRouteQuery({q:rq2.q||null,pref:rq2.pref||null,status:rq2.status||null});
+  count.textContent=Object.keys(REPORT_META).length+"件中 "+list.length+"件を表示";
+  box.innerHTML=list.length?list.map(reportCard).join(""):
+    '<p class="empty">条件に当てはまる団体はありません。絞り込みを変えてみてください。</p>';
+  box.querySelectorAll("[data-report-group]").forEach(function(b){
+    b.addEventListener("click",function(){showGroup(+b.getAttribute("data-report-group"),"report");});});
+}
+function showReportList(){
+  state.mode="reports";state.panelKind="reports";state.cityEvent=null;
+  state.group=null;crumb("団体レポート一覧");
+  var f=state.reportFilters;
+  var rq={};if(f.q)rq.q=f.q;
+  if(f.pref&&f.pref!=="all"&&PREF_BY_NAME[f.pref])rq.pref=PREF_BY_NAME[f.pref].code;
+  if(f.status&&f.status!=="all")rq.status=STATUS_EN[f.status];
+  syncRoute("/reports/",rq,"団体レポート一覧");
+  var prefOpts='<option value="all">都道府県：すべて</option>'+
+    '<option value="全国・広域">全国・広域</option>'+
+    PREFS.map(function(p){return '<option value="'+esc(p.name)+'">'+esc(p.name)+'</option>';}).join("");
+  panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
+    '<h2>団体レポート一覧</h2>'+
+    '<p class="sub">全'+GROUPS.length+'件すべてに団体レポートがあります（平均約2,730字。v5収録の280件は平均約3,100字で公開情報が限られる36件は短め、v7追加の87件は平均約1,649字）。</p>'+
+    shareRowHTML("/reports/",{},"団体レポート一覧")+
+    '<div class="filters">'+
+    '<input id="rfQ" type="search" placeholder="団体名・地域で絞り込み" aria-label="レポートを絞り込む検索" value="'+esc(f.q)+'">'+
+    '<div class="row"><select id="rfPref" aria-label="都道府県で絞り込み">'+prefOpts+'</select>'+
+    '<select id="rfStatus" aria-label="活動状況で絞り込み">'+
+    '<option value="all">活動状況：すべて</option><option value="活動中">活動中</option>'+
+    '<option value="不明">不明</option><option value="終了">終了</option></select></div></div>'+
+    '<p class="sub" id="rfCount"></p><div id="rfList"></div>';
+  document.getElementById("backHome").addEventListener("click",goHome);
+  var qEl=document.getElementById("rfQ"),pEl=document.getElementById("rfPref"),sEl=document.getElementById("rfStatus");
+  pEl.value=f.pref;sEl.value=f.status;
+  qEl.addEventListener("input",function(){f.q=qEl.value;renderReportCards();});
+  pEl.addEventListener("change",function(){f.pref=pEl.value;renderReportCards();});
+  sEl.addEventListener("change",function(){f.status=sEl.value;renderReportCards();});
+  renderReportCards();
+  panel.scrollTop=0;
+  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---- イベントカレンダー（月表示） ----
+   単日は薄橙、複数日は橙の帯、締切日は赤で区別する。14日を超える長期の
+   期間（応募期間・複数回講座など）は毎日帯を引くと埋まるため、月上部に
+   まとめて出し、日付を選んだときの一覧には「期間中」として含める。
+   締切は開催日とは別に締切日にも置く。 */
+var CAL_MIN={y:2026,m:9},CAL_MAX={y:2027,m:3};
+function dateKeyOf(y,mo,d){return makeP(y,mo,d,null,null).dateKey;}
+function filteredEvents(){
+  var f=state.eventFilters,q=f.q.trim().toLowerCase();
+  return EVENTS.filter(function(e){
+    if(f.status!=="all"&&e.status!==f.status)return false;
+    if(f.pref!=="all"&&e.prefecture!==f.pref)return false;
+    if(f.online==="online"&&e.online!==true)return false;
+    if(f.online==="offline"&&e.online!==false)return false;
+    if(f.online==="unknown"&&e.online!=="未確認")return false;
+    if(q){
+      var hay=(e.event_name+" "+e.organizer+" "+(e.co_organizers||[]).join(" ")+" "+
+        e.prefecture+" "+e.city+" "+e.venue+" "+(e.linked_groups||[]).join(" ")+" "+
+        e.summary).toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+}
+function calMonthRange(){
+  var first=makeP(state.calY,state.calM,1,null,null);
+  var lastDay=new Date(Date.UTC(state.calY,state.calM,0)).getUTCDate();
+  return {first:first,last:makeP(state.calY,state.calM,lastDay,null,null),lastDay:lastDay};
+}
+function renderCalendar(list,box,count){
+  var range=calMonthRange(),first=range.first,last=range.last;
+  var byDay={},longPeriods=[],inMonth={};
+  function add(key,entry){(byDay[key]=byDay[key]||[]).push(entry);inMonth[entry.ev.event_id]=1;}
+  list.forEach(function(ev){
+    var per=evPeriod(ev),dl=evDeadline(ev),s=parseDT(ev.start_datetime);
+    var dlKey=dl&&dl.p?dl.p.dateKey:null;
+    if(per&&per.days>14){
+      if(per.s.dateKey<=last.dateKey&&per.e.dateKey>=first.dateKey){
+        longPeriods.push({ev:ev,per:per,dl:dl});inMonth[ev.event_id]=1;}
+    }else if(per){
+      for(var dnum=per.s.days;dnum<=per.e.days;dnum++){
+        var dt=new Date(dnum*86400000);
+        var key=dateKeyOf(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate());
+        if(key<first.dateKey||key>last.dateKey)continue;
+        add(key,{ev:ev,kind:"period",per:per,
+          seg:dnum===per.s.days?"start":dnum===per.e.days?"end":"mid"});
+      }
+    }else if(s&&s.dateKey>=first.dateKey&&s.dateKey<=last.dateKey){
+      /* イベント自体が締切日のものは赤い締切印として1つだけ置く */
+      add(s.dateKey,{ev:ev,kind:dlKey===s.dateKey?"deadline":"event",dl:dl});
+    }
+    if(dlKey&&dlKey>=first.dateKey&&dlKey<=last.dateKey&&
+       !(s&&!per&&dlKey===s.dateKey))
+      add(dlKey,{ev:ev,kind:"deadline",dl:dl});
+  });
+  count.textContent=state.calY+"年"+state.calM+"月（この月にかかるもの"+
+    Object.keys(inMonth).length+"件／絞り込み後"+list.length+"件）";
+  var html="";
+  if(longPeriods.length){
+    html+='<div class="cal-long"><b>長期の期間（15日以上）</b>'+
+      longPeriods.map(function(it){
+        return '<button data-cal-long="'+esc(it.ev.event_id)+'">'+
+          esc(periodBadgeText(it.ev,it.per))+"　"+esc(it.ev.event_name)+
+          (it.dl&&it.dl.p?'　<span class="dl">'+esc(deadlineBadgeText(it.dl))+"</span>":"")+
+          "</button>";}).join("")+"</div>";
+  }
+  html+='<div class="cal-head">'+
+    '<button id="calPrev" aria-label="前の月"'+
+      (state.calY===CAL_MIN.y&&state.calM===CAL_MIN.m?" disabled":"")+'>‹ 前月</button>'+
+    '<span class="cal-title">'+state.calY+"年"+state.calM+'月</span>'+
+    '<button id="calBase">基準月</button>'+
+    '<button id="calNext" aria-label="次の月"'+
+      (state.calY===CAL_MAX.y&&state.calM===CAL_MAX.m?" disabled":"")+'>次月 ›</button></div>';
+  html+='<div class="cal-grid" role="grid" aria-label="'+state.calY+"年"+state.calM+'月のイベントカレンダー">'+
+    WD.split("").map(function(w,i){
+      return '<div class="cal-dow'+(i===0?" sun":i===6?" sat":"")+'">'+w+"</div>";}).join("");
+  var startDow=new Date(Date.UTC(state.calY,state.calM-1,1)).getUTCDay();
+  var cells=Math.ceil((startDow+range.lastDay)/7)*7;
+  for(var i=0;i<cells;i++){
+    var dayNum=i-startDow+1;
+    var dt2=new Date(Date.UTC(state.calY,state.calM-1,dayNum));
+    var y=dt2.getUTCFullYear(),mo=dt2.getUTCMonth()+1,d=dt2.getUTCDate(),dow=dt2.getUTCDay();
+    var key=dateKeyOf(y,mo,d),other=mo!==state.calM;
+    var entries=(byDay[key]||[]).slice().sort(function(a,b){
+      var rank={deadline:0,period:1,event:2};
+      return rank[a.kind]-rank[b.kind]||
+        String(a.ev.start_datetime).localeCompare(String(b.ev.start_datetime));});
+    html+='<div class="cal-cell'+(other?" other":"")+(dow===0?" sun":dow===6?" sat":"")+
+      (key===EV_BASE?" base":"")+(key===state.calDay?" sel":"")+
+      '" data-cal-day="'+key+'" role="button" tabindex="0" aria-label="'+
+      mo+"月"+d+"日、イベント"+entries.length+'件">'+
+      '<div class="cal-daynum"><span>'+d+"</span>"+
+      (key===EV_BASE?'<span class="base-tag">基準日</span>':"")+"</div>";
+    entries.slice(0,3).forEach(function(en){
+      var label,title=en.ev.event_name;
+      if(en.kind==="deadline"){
+        label="締切 "+en.ev.event_name;
+        title=deadlineBadgeText(en.dl)+"："+en.ev.event_name;
+      }else if(en.kind==="period"){
+        label=(en.seg==="start"||dow===0)?en.ev.event_name:"〜";
+        title=periodBadgeText(en.ev,en.per)+"："+en.ev.event_name;
+      }else{
+        var st=parseDT(en.ev.start_datetime);
+        label=(st&&fmtTime(st)?fmtTime(st)+" ":"")+en.ev.event_name;
+      }
+      html+='<button class="cal-chip '+en.kind+
+        (en.kind==="period"?(en.seg==="start"?" seg-start":en.seg==="end"?" seg-end":" cont"):"")+
+        (en.ev.status!=="開催予定"?" past":"")+
+        '" data-cal-ev="'+esc(en.ev.event_id)+'" data-cal-ev-day="'+key+
+        '" title="'+esc(title)+'">'+esc(label)+"</button>";
+    });
+    if(entries.length>3)html+='<div class="cal-more">ほか'+(entries.length-3)+"件</div>";
+    html+="</div>";
+  }
+  html+="</div>";
+  html+='<p class="sub" style="margin-top:8px">薄橙＝単日／橙＝期間／赤＝締切日。日付タップで下に表示。</p>';
+  /* 選択日の一覧（期間中・締切日も含める） */
+  var sel=parseDT(state.calDay);
+  var dayList=list.filter(function(ev){
+    var per=evPeriod(ev),dl=evDeadline(ev),s=parseDT(ev.start_datetime);
+    if(per&&state.calDay>=per.s.dateKey&&state.calDay<=per.e.dateKey)return true;
+    if(!per&&s&&s.dateKey===state.calDay)return true;
+    return !!(dl&&dl.p&&dl.p.dateKey===state.calDay);
+  }).sort(function(a,b){
+    function dlFirst(ev){var dl=evDeadline(ev);
+      return dl&&dl.p&&dl.p.dateKey===state.calDay?0:1;}
+    return dlFirst(a)-dlFirst(b)||
+      String(a.start_datetime).localeCompare(String(b.start_datetime));});
+  html+='<h3 class="sec">'+(sel?fmtDatePart(sel,sel.y!==parseDT(EV_BASE).y):state.calDay)+
+    "のイベント（"+dayList.length+"件）</h3>";
+  if(!dayList.length)
+    html+='<p class="empty">この日のイベントはありません。</p>';
+  else html+=dayList.map(function(ev){
+    var per=evPeriod(ev),dl=evDeadline(ev),note="";
+    if(dl&&dl.p&&dl.p.dateKey===state.calDay&&
+       !(per&&state.calDay>=per.s.dateKey&&state.calDay<=per.e.dateKey)&&
+       !(parseDT(ev.start_datetime)&&parseDT(ev.start_datetime).dateKey===state.calDay))
+      note='<p class="cal-day-note">この日が'+esc(dl.label)+"（開催："+
+        esc(fmtEventDT(ev))+"）</p>";
+    else if(per&&state.calDay>per.s.dateKey)
+      note='<p class="cal-day-note period">期間中（'+esc(periodRangeText(per))+"）</p>";
+    return note+eventCard(ev);
+  }).join("");
+  box.innerHTML=html;
+  function moveMonth(delta){
+    var m=state.calM+delta,y=state.calY;
+    if(m<1){m=12;y--;}if(m>12){m=1;y++;}
+    state.calY=y;state.calM=m;
+    state.calDay=(y===parseDT(EV_BASE).y&&m===parseDT(EV_BASE).mo)
+      ?EV_BASE:dateKeyOf(y,m,1);
+    renderEventCards();
+    syncRoute("/events/calendar/",
+      {month:y+"-"+(m<10?"0":"")+m,day:state.calDay},"イベントカレンダー");
+  }
+  var prev=document.getElementById("calPrev"),next=document.getElementById("calNext");
+  if(prev)prev.addEventListener("click",function(){moveMonth(-1);});
+  if(next)next.addEventListener("click",function(){moveMonth(1);});
+  document.getElementById("calBase").addEventListener("click",function(){
+    var b=parseDT(EV_BASE);state.calY=b.y;state.calM=b.mo;state.calDay=EV_BASE;
+    renderEventCards();});
+  function selectDay(key,flashId){
+    state.calDay=key;
+    replaceRouteQuery({day:key});
+    var p=parseDT(key);
+    if(p&&(p.y!==state.calY||p.mo!==state.calM)){state.calY=p.y;state.calM=p.mo;}
+    var st=panel.scrollTop;
+    renderEventCards();panel.scrollTop=st;
+    if(flashId){
+      var card=box.querySelector('[data-event-id="'+flashId+'"]');
+      if(card){card.classList.add("flash");
+        card.scrollIntoView({behavior:"smooth",block:"nearest"});}
+    }
+  }
+  box.querySelectorAll("[data-cal-day]").forEach(function(cell){
+    cell.addEventListener("click",function(){selectDay(cell.getAttribute("data-cal-day"));});
+    cell.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();
+        selectDay(cell.getAttribute("data-cal-day"));}});
+  });
+  box.querySelectorAll("[data-cal-ev]").forEach(function(chip){
+    chip.addEventListener("click",function(e){
+      e.stopPropagation();
+      selectDay(chip.getAttribute("data-cal-ev-day"),chip.getAttribute("data-cal-ev"));});
+  });
+  box.querySelectorAll("[data-cal-long]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var ev=EV_BY_ID[btn.getAttribute("data-cal-long")],per=ev&&evPeriod(ev);
+      if(!per)return;
+      var key=EV_BASE>=per.s.dateKey&&EV_BASE<=per.e.dateKey?EV_BASE:
+        per.s.dateKey>=first.dateKey?per.s.dateKey:first.dateKey;
+      selectDay(key,ev.event_id);});
+  });
+}
+/* イベント一覧：開催予定を日時順に、都道府県・キーワード・オンライン・状態で絞り込む。カレンダー表示と切替可 */
+function renderEventCards(){
+  var f=state.eventFilters;
+  var list=filteredEvents();
+  var count=document.getElementById("evCount"),box=document.getElementById("evList");
+  if(!box)return;
+  if(state.eventView==="calendar"){renderCalendar(list,box,count);return;}
+  replaceRouteQuery({q:f.q||null,
+    pref:(f.pref&&f.pref!=="all"&&PREF_BY_NAME[f.pref])
+      ?PREF_BY_NAME[f.pref].code:null,
+    status:f.status==="開催予定"?null:f.status==="開催済み"?"past":
+      f.status==="中止"?"cancelled":"all",
+    online:(f.online&&f.online!=="all")?f.online:null});
+  count.textContent=EVENTS.length+"件中 "+list.length+"件を表示";
+  box.innerHTML=list.length?eventCardsHTML(list):
+    '<p class="empty">条件に当てはまるイベントはありません。絞り込みを変えてみてください。</p>';
+}
+function showEventList(opts){
+  opts=opts||{};
+  var f=state.eventFilters;
+  if(opts.q!=null)f.q=opts.q;
+  if(opts.pref!=null)f.pref=opts.pref;
+  if(opts.status!=null)f.status=opts.status;
+  if(opts.online!=null)f.online=opts.online;
+  if(opts.view!=null)state.eventView=opts.view;
+  if(opts.returnTo!==undefined)state.eventBack=opts.returnTo;
+  state.mode="events";state.panelKind="events";state.cityEvent=null;
+  state.group=null;crumb(state.eventView==="calendar"?"イベントカレンダー":"イベント一覧");
+  if(state.eventView==="calendar"){
+    syncRoute("/events/calendar/",
+      {month:state.calY+"-"+(state.calM<10?"0":"")+state.calM,
+       day:state.calDay},"イベントカレンダー");
+  }else{
+    var eq={};if(f.q)eq.q=f.q;
+    if(f.pref&&f.pref!=="all"&&PREF_BY_NAME[f.pref])eq.pref=PREF_BY_NAME[f.pref].code;
+    eq.status=f.status==="開催予定"?null:f.status==="開催済み"?"past":
+      f.status==="中止"?"cancelled":"all";
+    if(f.online&&f.online!=="all")eq.online=f.online;
+    syncRoute("/events/",eq,"イベント一覧");
+  }
+  var up=EVENTS.filter(function(e){return e.status==="開催予定";}).length;
+  var past=EVENTS.filter(function(e){return e.status==="開催済み";}).length;
+  var cancel=EVENTS.filter(function(e){return e.status==="中止";}).length;
+  var linked=EVENTS.filter(function(e){return (e.linked_groups||[]).length;}).length;
+  var prefOpts='<option value="all">都道府県：すべて</option>'+
+    PREFS.map(function(p){return '<option value="'+esc(p.name)+'">'+esc(p.name)+'</option>';}).join("")+
+    '<option value="未確認">都道府県：未確認</option>';
+  var backLabel=state.eventBack&&state.eventBack.mode==="pref"
+    ?"← "+esc(state.eventBack.pref)+"に戻る":"← 全国に戻る";
+  panel.innerHTML='<button class="backbtn" id="evBack">'+backLabel+'</button>'+
+    '<h2>'+(state.eventView==="calendar"?"イベントカレンダー":"イベント一覧")+'</h2>'+
+    shareRowHTML(state.eventView==="calendar"?"/events/calendar/":"/events/",
+      state.eventView==="calendar"
+        ?{month:state.calY+"-"+(state.calM<10?"0":"")+state.calM}:{},
+      state.eventView==="calendar"?"イベントカレンダー":"イベント一覧")+
+    '<p class="sub">'+EVENTS.length+'件（開催予定'+up+'／開催済み'+past+'／中止'+cancel+
+    '）。2026年9月15日〜2027年3月開催分、'+EV_BASE.replace(/-/g,"/")+'時点。'+
+    'うち'+linked+'件は収録団体に紐付け。期間と締切は見出しに表示します。</p>'+
+    '<div class="btnrow"><span class="viewseg" role="group" aria-label="イベントの表示方法">'+
+    '<button id="evViewList" aria-pressed="'+(state.eventView==="list")+'">一覧</button>'+
+    '<button id="evViewCal" aria-pressed="'+(state.eventView==="calendar")+'">カレンダー</button>'+
+    '</span></div>'+
+    '<div class="filters">'+
+    '<input id="evQ" type="search" placeholder="イベント名・主催・会場で絞り込み" aria-label="イベントを絞り込む検索" value="'+esc(f.q)+'">'+
+    '<div class="row"><select id="evStatus" aria-label="開催状態で絞り込み">'+
+    '<option value="開催予定">開催予定</option><option value="開催済み">開催済み</option>'+
+    '<option value="中止">中止</option><option value="all">状態：すべて</option></select>'+
+    '<select id="evPref" aria-label="都道府県で絞り込み">'+prefOpts+'</select></div>'+
+    '<div class="row"><select id="evOnline" aria-label="オンライン可否で絞り込み">'+
+    '<option value="all">オンライン可否：すべて</option>'+
+    '<option value="online">オンラインあり</option>'+
+    '<option value="offline">対面のみ</option>'+
+    '<option value="unknown">オンライン可否：未確認</option></select>'+
+    '<button class="chip" id="evReset">絞り込みをリセット</button></div></div>'+
+    '<p class="sub" id="evCount"></p><div id="evList"></div>';
+  document.getElementById("evBack").addEventListener("click",function(){
+    if(state.eventBack&&state.eventBack.mode==="pref")selectPref(state.eventBack.pref);
+    else goHome();});
+  var qEl=document.getElementById("evQ"),sEl=document.getElementById("evStatus"),
+      pEl=document.getElementById("evPref"),oEl=document.getElementById("evOnline");
+  sEl.value=f.status;pEl.value=f.pref;oEl.value=f.online;
+  qEl.addEventListener("input",function(){f.q=qEl.value;renderEventCards();});
+  sEl.addEventListener("change",function(){f.status=sEl.value;renderEventCards();});
+  pEl.addEventListener("change",function(){f.pref=pEl.value;renderEventCards();});
+  oEl.addEventListener("change",function(){f.online=oEl.value;renderEventCards();});
+  document.getElementById("evReset").addEventListener("click",function(){
+    showEventList({q:"",pref:"all",status:"開催予定",online:"all"});});
+  document.getElementById("evViewList").addEventListener("click",function(){
+    if(state.eventView!=="list")showEventList({view:"list"});});
+  document.getElementById("evViewCal").addEventListener("click",function(){
+    if(state.eventView!=="calendar")showEventList({view:"calendar"});});
+  renderEventCards();
+  panel.scrollTop=0;
+  if(window.innerWidth<=900)panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* controls */
+function refreshAfterFilter(){
+  drawMap();
+  if(state.group!=null||state.mode==="search"||state.mode==="topic"||
+     state.mode==="groups"||state.mode==="event"){
+    replaceRouteQuery({status:statusQuery(),cat:catQuery()});
+    if(state.mode==="groups")showGroupList({});
+    else if(state.mode==="topic"&&state.topicSlug)showTopic(state.topicSlug);
+  }
+  else if(state.mode==="events"){/* イベント一覧は団体の絞り込み対象外 */}
+  else if(state.mode==="reports"){
+    state.reportFilters.status=state.status;showReportList();}
+  else if(state.mode==="pref"&&state.muni)selectMuni(state.pref,state.muni);
+  else if(state.mode==="pref")renderPref();
+  else if(state.mode==="national")showNational(true);
+  else renderHome(true); /* 絞り込みでは地図の位置・倍率を変えない */
+}
+document.getElementById("statusChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-status]");if(!b)return;
+  setStatusFilter(b.getAttribute("data-status")==="all"?null:
+    b.getAttribute("data-status"));
+  refreshAfterFilter();
+});
+document.getElementById("catChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cat]");if(!b)return;
+  setCatFilter(b.getAttribute("data-cat"));
+  refreshAfterFilter();
+});
+document.getElementById("nationalMapBtn").addEventListener("click",function(){
+  openNational(false);
+});
+document.getElementById("searchPageBtn").addEventListener("click",function(){
+  showSearch({q:document.getElementById("search").value.trim()});});
+document.getElementById("groupsBtn").addEventListener("click",function(){
+  showGroupList({});});
+document.getElementById("reportsBtn").addEventListener("click",showReportList);
+document.getElementById("eventsBtn").addEventListener("click",function(){
+  showEventList({view:"list",returnTo:null});});
+document.getElementById("calendarBtn").addEventListener("click",function(){
+  showEventList({view:"calendar",returnTo:null});});
+/* search */
+var input=document.getElementById("search"),suggest=document.getElementById("suggest");
+function doSearch(q){
+  q=q.trim();if(!q){suggest.style.display="none";return;}
+  var nq=normalizeText(q),out=[];
+  function hit(text){return normalizeText(text).indexOf(nq)>=0;}
+  function setCtx(){pendingContext={from:"search",q:q};}
+  PREFS.forEach(function(p){if(hit(p.name)||hit(PREF_SLUG[p.name]||""))
+    out.push({kind:"都道府県",label:p.name,meta:byPref(p.name).length+"件",
+      act:function(){setCtx();selectPref(p.name);}});});
+  UNITS.forEach(function(u){if(hit(u.name)){
+    var n=byMuni(u.pref,u.name).length;
+    out.push({kind:"市区町村",label:u.pref+" "+u.name,meta:n+"件",
+      act:function(){setCtx();selectMuni(u.pref,u.name);}});}});
+  GROUPS.forEach(function(g){
+    if(hit(g.name)||hit(g.alias)||hit(g.area)||hit(g.type))
+      out.push({kind:"団体",label:g.name,
+        meta:prefLabel(g)+"・"+g.status+(isRelated(g)?"・関連団体":""),
+        act:function(){setCtx();showGroup(g.id);}});});
+  sortEvents(EVENTS).forEach(function(ev){
+    if(hit(ev.event_name)||hit(ev.organizer)){
+      var perS=evPeriod(ev),dlS=evDeadline(ev);
+      out.push({kind:"イベント",label:ev.event_name,
+        meta:ev.status+"・"+(perS?periodBadgeText(ev,perS):
+            ev.start_datetime==="未確認"?"日時未確認":ev.start_datetime.slice(0,10))+
+          (dlS?"・"+deadlineBadgeText(dlS):"")+"・"+ev.prefecture,
+        act:function(){setCtx();showEventDetail(ev);}});}});
+  out=out.slice(0,20);
+  suggest.innerHTML='<button class="suggest-all" data-all="1">「'+esc(q)+
+    '」の検索結果をすべて見る（団体・イベント・レポート）</button>'+
+    (out.length?out.map(function(o,i){
+      return '<button data-i="'+i+'"><span class="kind">'+o.kind+'</span><span>'+
+        esc(o.label)+' <span class="meta">'+esc(o.meta)+'</span></span></button>';
+    }).join(""):'<button disabled>候補なし</button>');
+  suggest.style.display="block";
+  suggest.querySelector("[data-all]").addEventListener("click",function(){
+    suggest.style.display="none";showSearch({q:q});});
+  suggest.querySelectorAll("[data-i]").forEach(function(b){
+    b.addEventListener("click",function(){suggest.style.display="none";
+      out[+b.getAttribute("data-i")].act();});});
+}
+input.addEventListener("input",function(){doSearch(input.value);});
+input.addEventListener("focus",function(){doSearch(input.value);});
+input.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();suggest.style.display="none";
+    showSearch({q:input.value.trim()});}
+  if(e.key==="Escape")suggest.style.display="none";});
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".searchwrap"))suggest.style.display="none";});
+/* 全国・広域ボタンの件数はデータから数える */
+(function(){
+  var n=nationalGroups().length,b=document.getElementById("nationalMapBtn");
+  b.querySelector(".nat-count").textContent=n;
+  b.setAttribute("aria-label","全国・広域の団体"+n+"件の一覧を表示");
+})();
+/* header stats */
+var c=counts(GROUPS);
+document.getElementById("stats").innerHTML=
+  '<span class="stat">団体 <b>'+GROUPS.length+'</b>件（活動中'+c["活動中"]+
+  '／不明'+c["不明"]+'／終了'+c["終了"]+'）</span>'+
+  '<span class="stat">うち関連団体 <b>'+GROUPS.filter(isRelated).length+'</b>件</span>'+
+  '<span class="stat">イベント <b>'+EVENTS.length+'</b>件（開催予定'+
+  EVENTS.filter(function(e){return e.status==="開催予定";}).length+'）</span>';
+/* 右ペインの高さを地図カードに合わせ、内容はペイン内スクロールに収める（デスクトップ） */
+var mapcard=document.querySelector(".mapcard");
+function syncPanelHeight(){
+  if(window.innerWidth<=900){panel.style.height="";return;}
+  panel.style.height=mapcard.offsetHeight+"px";
+}
+window.addEventListener("resize",function(){
+  syncPanelHeight();scheduleMarkerRedraw();});
+if(window.ResizeObserver)new ResizeObserver(syncPanelHeight).observe(mapcard);
+/* 固有URLで直接開かれた場合はその画面＋関連地図ビューで起動する */
+window.addEventListener("popstate",function(){
+  applyRoute(parseRoute(),{fromHistory:true});});
+window.addEventListener("hashchange",function(){
+  var r=parseRoute();
+  var cur=hashFor(currentRoute.path,currentRoute.query);
+  var lh=location.hash;try{lh=decodeURIComponent(lh);}catch(e){}
+  if(location.hash&&lh!==cur)
+    applyRoute(r,{fromHistory:true});});
+applyRoute(parseRoute(),{initial:true});
+if(!location.hash){
+  try{history.replaceState({path:currentRoute.path},"",
+    hashFor(currentRoute.path,currentRoute.query));}catch(e){}}
+syncPanelHeight();
+})();
+</script>
+</body>
+</html>
