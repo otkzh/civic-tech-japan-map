@@ -25,6 +25,101 @@
 <meta name="twitter:title" content="全国シビックテック・コミュニティマップ">
 <meta name="twitter:description" content="日本全国のシビックテック・コミュニティ367件（法人格の有無を問わず、団体・プロジェクト・過去の活動も含む。うち関連コミュニティ64件）とイベント184件を、都道府県・市区町村の地図とカレンダーで探せる。レポート付き。">
 <meta name="twitter:image" content="https://otkzh.github.io/civic-tech-japan-map/ogp.png">
+<script>
+/* ---- アクセス解析（Google Analytics 4） ----
+   公開サイト（otkzh.github.io/civic-tech-japan-map/ 配下）でのみ
+   gtag.jsを読み込む。スペースのプレビューやローカルではスクリプト
+   自体を読み込まず、送信もしない。configはsend_page_view:falseとし、
+   SPA遷移ごとのpage_viewは本体のsyncRouteから、サイト内検索の
+   searchイベントはshowSearchから手動で送る（同一パスの連続遷移と
+   同一検索語の連続実行は重複送信しない）。
+   自分のアクセス除外：公開URLに ?noanalytics=1 を付けて一度開くと
+   そのブラウザでは以後読み込まない（?noanalytics=0 で解除）。
+   パラメータは処理後にURLから取り除くので、そのまま共有しても
+   相手が除外状態になることはない。 */
+(function(){
+"use strict";
+var GA_ID="G-KXB4D6C5HD";
+var BASE="https://otkzh.github.io/civic-tech-japan-map";
+var OPT_OUT_KEY="ct-noanalytics";
+function queryOf(s){
+  try{return new URLSearchParams(s||"");}catch(e){return null;}}
+function hashQuery(){
+  var h=location.hash||"",i=h.indexOf("?");
+  if(i<0)return null;
+  var rest=h.slice(i+1),j=rest.indexOf("#");
+  return queryOf(j>=0?rest.slice(0,j):rest);}
+var searchParams=queryOf(location.search);
+var hashParams=hashQuery();
+function paramOf(key){
+  if(searchParams&&searchParams.has(key))return searchParams.get(key);
+  if(hashParams&&hashParams.has(key))return hashParams.get(key);
+  return null;}
+/* 流入元（UTM等）は初回page_viewのpage_locationにだけ引き継ぐ。
+   固有パスでpage_locationを上書きするとキャンペーン判定が落ちるため。
+   2回目以降はセッションに紐づくので付けない */
+var campaign=[];
+["utm_source","utm_medium","utm_campaign","utm_term","utm_content",
+ "utm_id","gclid","gbraid","wbraid","dclid"].forEach(function(k){
+  var v=paramOf(k);
+  if(v)campaign.push(k+"="+encodeURIComponent(v));});
+var campaignQuery=campaign.join("&");
+/* 除外フラグの処理（?noanalytics=1で保存、=0で解除） */
+var noanalytics=paramOf("noanalytics");
+var optedOut=false;
+try{
+  if(noanalytics==="1")localStorage.setItem(OPT_OUT_KEY,"1");
+  else if(noanalytics==="0")localStorage.removeItem(OPT_OUT_KEY);
+  optedOut=localStorage.getItem(OPT_OUT_KEY)==="1";
+}catch(e){optedOut=noanalytics==="1";}
+if(noanalytics!=null){
+  /* 処理済みパラメータをURLから取り除く（ルートや他のクエリは保持） */
+  try{
+    var sp=queryOf(location.search);
+    if(sp)sp.delete("noanalytics");
+    var newSearch=sp&&sp.toString()?"?"+sp.toString():"";
+    var h=location.hash||"",qi=h.indexOf("?"),newHash=h;
+    if(qi>=0){
+      var rest=h.slice(qi+1),si=rest.indexOf("#");
+      var hp=queryOf(si>=0?rest.slice(0,si):rest);
+      if(hp)hp.delete("noanalytics");
+      newHash=h.slice(0,qi)+(hp&&hp.toString()?"?"+hp.toString():"")+
+        (si>=0?rest.slice(si):"");}
+    history.replaceState(null,"",location.pathname+newSearch+newHash);
+  }catch(e){}
+}
+var enabled=location.hostname==="otkzh.github.io"&&
+  location.pathname.indexOf("/civic-tech-japan-map/")===0&&!optedOut;
+var lastPath=null,lastSearchTerm=null,firstPageView=true;
+function gtag(){(window.dataLayer=window.dataLayer||[]).push(arguments);}
+if(enabled){
+  window.gtag=gtag;
+  gtag("js",new Date());
+  gtag("config",GA_ID,{send_page_view:false});
+  var s=document.createElement("script");
+  s.async=true;
+  s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;
+  document.head.appendChild(s);
+}
+window.__ctAnalytics={
+  enabled:enabled,
+  pageView:function(path,title){
+    if(!enabled||!path||path===lastPath)return;
+    lastPath=path;
+    var loc=BASE+path;
+    if(firstPageView&&campaignQuery)loc+="?"+campaignQuery;
+    firstPageView=false;
+    gtag("event","page_view",{page_location:loc,
+      page_title:title||document.title});},
+  search:function(term){
+    term=String(term==null?"":term).trim();
+    if(!term){lastSearchTerm=null;return;}
+    if(!enabled||term===lastSearchTerm)return;
+    lastSearchTerm=term;
+    gtag("event","search",{search_term:term});}
+};
+})();
+</script>
 <style>
 :root{
   --bg:#eef2f1; --panel:#ffffff; --ink:#17242b; --sub:#5b6b73; --line:#d7e0de;
@@ -651,7 +746,8 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
   境界データ：「国土数値情報（行政区域データ）」（国土交通省）を加工して作成（geolonia/japanese-admins 経由、2026年1月1日時点の行政区域、形状を間引き・軽量化）。地図は境界ポリゴンのみで描画しており、位置は概略です。<br>
   コミュニティデータ：全国シビックテック・コミュニティリスト v9（2026-12-16、367件。活動中188／不明83／終了96。通常収録303件＋関連コミュニティ64件）。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件を追加し、追加分の活動状況・公式URL・活動地域を調査済みです。名前に「Code for」「Civictech／Civic Tech」「シビックテック」を含むものはシビックテック団体として通常収録し、団体かプロジェクトか判断が微妙なものは「関連コミュニティ」として収録しています（上部の収録区分チップで切り替えられます）。活動状況はWeb・ニュース・ブログ・SNSの発信をもとに判定したもので、「不明」は発信が確認できないコミュニティ、「終了」には最終確認が古いため終了と判定したコミュニティ（存続の可能性を否定するものではありません）を含みます。市区町村は活動地域の記載から特定できたコミュニティのみ割り当てています（推測では割り当てていません）。各コミュニティの出典は概要とレポート内に、ページタイトルとドメインで記載しています。個人名は、代表者・理事・発起人や登壇者など公開情報で氏名と役割が明記されている人のみを掲載し、一般参加者・未成年・個人の連絡先・家族など私的事情は載せない基準で全件を点検し、v8でキーパーソン・連絡先欄とレポート本文を修正しました（活動名義がある人は活動名義で表記）。<br>
   レポート：全367件に作成（平均約2,730字）。v5収録の280件は平均約3,066字で、公開情報が限られる36件は水増しせず短めにし、理由をレポート冒頭に明記しています。構成は概要／成り立ち・沿革／主な活動と代表事例／近年の動き／キーパーソンと運営体制／地域における位置づけ・他団体との関係／現状と課題・今後の見通し／出典です。v7で追加した87件は平均約1,649字で、概要／成り立ち・沿革／主な活動／近年の動き／キーパーソン／出典の構成とし、確認できていない事項は推測で埋めず本文に明記しています。追加87件は概要タブにも出典と活動状況の判定根拠を示しています。<br>
-  イベントデータ：各地のシビックテック関連イベント184件（開催予定73件／開催済み110件／中止1件、2026年9月15日〜2027年3月開催分、2026年12月15日時点の調査）。うち94件は収録コミュニティ50件に紐付け、残り90件は自治体・大学などリスト外主催の関連イベントです。日時・会場・参加費など確認できなかった項目は「未確認」と表示しています。申込方法や最新の開催可否は、申込・出典リンク先で確認してください。地図の「イベント」表示では開催予定のみを市区町村の中心に橙の○で示し（会場の正確な位置ではありません）、オンラインのみの開催予定は地図に出さず件数を凡例に注記しています。複数日のイベントは見出しに「○日間 開始〜終了」、応募・申込の締切が分かるものは「締切 ○/○・あと○日」（基準日2026年12月15日時点）を表示し、カレンダーでは締切日にも赤い印を置いています。締切が確認できない応募系は「締切未確認」と明記します。
+  イベントデータ：各地のシビックテック関連イベント184件（開催予定73件／開催済み110件／中止1件、2026年9月15日〜2027年3月開催分、2026年12月15日時点の調査）。うち94件は収録コミュニティ50件に紐付け、残り90件は自治体・大学などリスト外主催の関連イベントです。日時・会場・参加費など確認できなかった項目は「未確認」と表示しています。申込方法や最新の開催可否は、申込・出典リンク先で確認してください。地図の「イベント」表示では開催予定のみを市区町村の中心に橙の○で示し（会場の正確な位置ではありません）、オンラインのみの開催予定は地図に出さず件数を凡例に注記しています。複数日のイベントは見出しに「○日間 開始〜終了」、応募・申込の締切が分かるものは「締切 ○/○・あと○日」（基準日2026年12月15日時点）を表示し、カレンダーでは締切日にも赤い印を置いています。締切が確認できない応募系は「締切未確認」と明記します。<br>
+  アクセス解析：本サイトでは、アクセス状況の把握のためGoogle Analytics（GA4）を利用しています。Google AnalyticsはCookieを使用して、閲覧したページや参照元などの情報を収集します。収集されたデータは<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>に基づいて扱われ、個人を特定する目的では利用しません。ブラウザの設定でCookieを無効にすることで、収集を拒否できます。
 </div></details>
 <div class="footer-brand">
 <video class="neotora-video" width="46" height="46" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="ネオトラ（待機中アニメーション）" title="ネオトラ">
@@ -1516,6 +1612,11 @@ function syncRoute(path,query,title,opts){
   canon.setAttribute("href",canonicalURL(path,q));
   var og=document.querySelector('meta[property="og:title"]');
   if(og)og.setAttribute("content",document.title);
+  /* アクセス解析：画面遷移ごとにpage_viewを送る（公開サイトのみ。
+     初期表示・戻る操作でも送るためrouteSuppress判定より前に置く。
+     同一パスの連続遷移＝フィルタや月送り等は解析側で除外する） */
+  if(window.__ctAnalytics)
+    window.__ctAnalytics.pageView(path,document.title);
   if(routeSuppress)return;
   var hash=hashFor(path,q,opts.section);
   var curHash=location.hash;
@@ -1968,6 +2069,9 @@ function showSearch(params,opts){
   searchShowLimit=60;
   var title=params.q?"「"+params.q+"」の検索結果":"検索";
   syncRoute("/search/",params,title,{replace:opts.replace});
+  /* アクセス解析：検索語をsearchイベントで送る（空・同一語の連続は除外。
+     絞り込み変更や検索結果への復帰で重複しないよう解析側で判定する） */
+  if(window.__ctAnalytics)window.__ctAnalytics.search(params.q);
   var prefOpts='<option value="">都道府県：すべて</option>'+
     PREFS.map(function(p){
       return '<option value="'+p.code+'"'+
