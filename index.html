@@ -5,25 +5,25 @@
 <base href="/civic-tech-japan-map/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>全国シビックテック団体マップ</title>
-<meta name="description" content="日本全国のシビックテック団体367件（うち関連団体64件）とイベント184件を、都道府県・市区町村の地図とカレンダーで探せる。団体レポート付き。">
+<title>全国シビックテック・コミュニティマップ</title>
+<meta name="description" content="日本全国のシビックテック・コミュニティ367件（法人格の有無を問わず、団体・プロジェクト・過去の活動も含む。うち関連コミュニティ64件）とイベント184件を、都道府県・市区町村の地図とカレンダーで探せる。レポート付き。">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <!-- スペース確認用（assets/配下のみ配信される環境向けに同じ画像を併記） -->
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="全国シビックテック団体マップ">
-<meta property="og:description" content="日本全国のシビックテック団体367件（うち関連団体64件）とイベント184件を、都道府県・市区町村の地図とカレンダーで探せる。団体レポート付き。">
+<meta property="og:title" content="全国シビックテック・コミュニティマップ">
+<meta property="og:description" content="日本全国のシビックテック・コミュニティ367件（法人格の有無を問わず、団体・プロジェクト・過去の活動も含む。うち関連コミュニティ64件）とイベント184件を、都道府県・市区町村の地図とカレンダーで探せる。レポート付き。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://otkzh.github.io/civic-tech-japan-map/">
 <meta property="og:image" content="https://otkzh.github.io/civic-tech-japan-map/ogp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="全国シビックテック団体マップ。団体もイベントも、地図とカレンダーで。">
+<meta property="og:image:alt" content="全国シビックテック・コミュニティマップ。コミュニティもイベントも、地図とカレンダーで。コミュニティ367件、イベント184件。">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="全国シビックテック団体マップ">
-<meta name="twitter:description" content="日本全国のシビックテック団体367件（うち関連団体64件）とイベント184件を、都道府県・市区町村の地図とカレンダーで探せる。団体レポート付き。">
+<meta name="twitter:title" content="全国シビックテック・コミュニティマップ">
+<meta name="twitter:description" content="日本全国のシビックテック・コミュニティ367件（法人格の有無を問わず、団体・プロジェクト・過去の活動も含む。うち関連コミュニティ64件）とイベント184件を、都道府県・市区町村の地図とカレンダーで探せる。レポート付き。">
 <meta name="twitter:image" content="https://otkzh.github.io/civic-tech-japan-map/ogp.png">
 <style>
 :root{
@@ -504,6 +504,7 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
   .layout.map-small svg#map{height:34vh}
   .inset{width:84px;left:8px;top:8px}.inset svg{height:58px}
   .mapctl{right:8px;bottom:8px}
+  header h1{font-size:clamp(18px,4.7vw,30px)}
   .maptools .crumb{font-size:14px}
   .layerseg button{padding:3px 10px}
   .maptools button{padding:3px 8px}
@@ -513,14 +514,14 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
 </head>
 <body>
 <header>
-  <h1><button type="button" class="site-title" id="siteTitleBtn" title="トップページに戻る" aria-label="全国シビックテック団体マップ（トップページに戻る）">全国シビックテック団体マップ</button></h1>
-  <p>実質的にシビックテックをしている団体・コミュニティ367件（うち「関連団体」64件）と、関連イベント184件の地図です。都道府県・市区町村をタップするか検索して、地域の概要と各団体のレポートが読めます。</p>
-  <details class="about"><summary>このマップについて</summary><div class="about-body">名称を問わず、実質的にシビックテックをしていると思われる団体・コミュニティを網羅的に調査したリスト（2026年12月16日・v9）の地図です。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件（通常収録23件＋「関連団体」64件）を追加し、追加分の活動状況・公式URL・活動地域を調査しました。各団体には概要のタブと「団体レポート」があり、全367件分を作成しています（v5収録の280件は平均約3,100字、追加87件は平均約1,650字。追加87件は概要タブにも出典と判定根拠を示します）。「終了」や活動状況が「不明」の団体も含みます。各地の関連イベント184件（開催予定73件、2026年9月15日〜2027年3月開催分）も収録し、団体・都道府県に紐付けています。地図上部の「団体／イベント」で、団体の数と開催予定イベントの開催地を切り替えて表示できます。イベントは一覧のほか月表示のカレンダーでも見られ、複数日にわたる期間イベントと応募・申込の締切は見出しに明示しています。地図はドラッグで移動、ピンチやホイールで拡大縮小できます。判定基準や出典などの詳細はページ下部の「データについて」にまとめています。</div></details>
+  <h1><button type="button" class="site-title" id="siteTitleBtn" title="トップページに戻る" aria-label="全国シビックテック・コミュニティマップ（トップページに戻る）">全国シビックテック・コミュニティマップ</button></h1>
+  <p>実質的にシビックテックをしているコミュニティ367件（法人格の有無を問わず、団体・プロジェクト・過去の活動も含む。うち関連コミュニティ64件）と、関連イベント184件の地図です。都道府県・市区町村をタップするか検索して、地域の概要と各コミュニティのレポートが読めます。</p>
+  <details class="about"><summary>このマップについて</summary><div class="about-body">名称や法人格の有無を問わず、実質的にシビックテックをしていると思われる団体・コミュニティを網羅的に調査したリスト（2026年12月16日・v9）の地図です。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件（通常収録23件＋「関連コミュニティ」64件）を追加し、追加分の活動状況・公式URL・活動地域を調査しました。各コミュニティには概要のタブと「レポート」があり、全367件分を作成しています（v5収録の280件は平均約3,100字、追加87件は平均約1,650字。追加87件は概要タブにも出典と判定根拠を示します）。「終了」や活動状況が「不明」のコミュニティも含みます。各地の関連イベント184件（開催予定73件、2026年9月15日〜2027年3月開催分）も収録し、コミュニティ・都道府県に紐付けています。地図上部の「コミュニティ／イベント」で、コミュニティの数と開催予定イベントの開催地を切り替えて表示できます。イベントは一覧のほか月表示のカレンダーでも見られ、複数日にわたる期間イベントと応募・申込の締切は見出しに明示しています。地図はドラッグで移動、ピンチやホイールで拡大縮小できます。判定基準や出典などの詳細はページ下部の「データについて」にまとめています。</div></details>
   <div class="stats" id="stats"></div>
 </header>
 <div class="controls">
   <div class="searchwrap">
-    <input id="search" type="search" placeholder="団体・イベント・地域を検索（例：沖縄市、オープンデータ）" aria-label="検索" autocomplete="off">
+    <input id="search" type="search" placeholder="コミュニティ・イベント・地域を検索" aria-label="検索" autocomplete="off">
     <div id="suggest" role="listbox"></div>
   </div>
   <div class="chips" id="statusChips" role="group" aria-label="活動状況で絞り込み">
@@ -532,10 +533,10 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
   <div class="chips" id="catChips" role="group" aria-label="収録区分で絞り込み">
     <button class="chip" data-cat="all" aria-pressed="true">通常＋関連</button>
     <button class="chip" data-cat="normal" aria-pressed="false">通常収録</button>
-    <button class="chip" data-cat="related" aria-pressed="false">関連団体</button>
+    <button class="chip" data-cat="related" aria-pressed="false">関連コミュニティ</button>
   </div>
   <button class="chip" id="searchPageBtn">検索ページ</button>
-  <button class="chip" id="groupsBtn">団体一覧</button>
+  <button class="chip" id="groupsBtn">コミュニティ一覧</button>
   <button class="chip" id="reportsBtn">レポート一覧</button>
   <button class="chip" id="eventsBtn">イベント一覧</button>
   <button class="chip" id="calendarBtn">カレンダー</button>
@@ -545,12 +546,12 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
     <div class="maptools">
       <span class="crumb" id="crumb">日本全国</span>
       <span class="layerseg" role="group" aria-label="地図に表示するもの">
-        <button id="layerGroups" aria-pressed="true" title="団体の数を地図に表示します">団体</button>
+        <button id="layerGroups" aria-pressed="true" title="コミュニティの数を地図に表示します">コミュニティ</button>
         <button id="layerEvents" aria-pressed="false" title="開催予定イベントの開催地を地図に表示します">イベント</button>
       </span>
       <button id="nationalMapBtn" aria-pressed="false"
-        aria-label="全国・広域の団体46件の一覧を表示"
-        title="特定の都道府県に割り当てない全国・広域の団体（Code for CATなど）の一覧を表示します">全国・広域<span class="nat-count" aria-hidden="true">46</span></button>
+        aria-label="全国・広域のコミュニティ46件の一覧を表示"
+        title="特定の都道府県に割り当てない全国・広域のコミュニティ（Code for CATなど）の一覧を表示します">全国・広域<span class="nat-count" aria-hidden="true">46</span></button>
       <button id="mapSizeBtn" aria-pressed="false" aria-label="地図を小さくする" title="概要を読むときに地図を小さくして右ペインを広げます">小さく</button>
     </div>
     <div class="mapwrap">
@@ -582,11 +583,11 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
 })();
 </script>
 <footer>
-<details class="about"><summary>データについて（判定基準・出典・注記）— 団体リスト v9（2026-12-16、367件）／イベント184件</summary><div class="about-body">
+<details class="about"><summary>データについて（判定基準・出典・注記）— コミュニティリスト v9（2026-12-16、367件）／イベント184件</summary><div class="about-body">
   境界データ：「国土数値情報（行政区域データ）」（国土交通省）を加工して作成（geolonia/japanese-admins 経由、2026年1月1日時点の行政区域、形状を間引き・軽量化）。地図は境界ポリゴンのみで描画しており、位置は概略です。<br>
-  団体データ：全国シビックテック団体リスト v9（2026-12-16、367件。活動中188／不明83／終了96。通常収録303件＋関連団体64件）。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件を追加し、追加分の活動状況・公式URL・活動地域を調査済みです。名前に「Code for」「Civictech／Civic Tech」「シビックテック」を含むものはシビックテック団体として通常収録し、団体かプロジェクトか判断が微妙なものは「関連団体」として収録しています（上部の収録区分チップで切り替えられます）。活動状況はWeb・ニュース・ブログ・SNSの発信をもとに判定したもので、「不明」は発信が確認できない団体、「終了」には最終確認が古いため終了と判定した団体（存続の可能性を否定するものではありません）を含みます。市区町村は活動地域の記載から特定できた団体のみ割り当てています（推測では割り当てていません）。各団体の出典は概要とレポート内に、ページタイトルとドメインで記載しています。個人名は、代表者・理事・発起人や登壇者など公開情報で氏名と役割が明記されている人のみを掲載し、一般参加者・未成年・個人の連絡先・家族など私的事情は載せない基準で全件を点検し、v8でキーパーソン・連絡先欄とレポート本文を修正しました（活動名義がある人は活動名義で表記）。<br>
-  団体レポート：全367件に作成（平均約2,730字）。v5収録の280件は平均約3,066字で、公開情報が限られる36件は水増しせず短めにし、理由をレポート冒頭に明記しています。構成は概要／成り立ち・沿革／主な活動と代表事例／近年の動き／キーパーソンと運営体制／地域における位置づけ・他団体との関係／現状と課題・今後の見通し／出典です。v7で追加した87件は平均約1,649字で、概要／成り立ち・沿革／主な活動／近年の動き／キーパーソン／出典の構成とし、確認できていない事項は推測で埋めず本文に明記しています。追加87件は概要タブにも出典と活動状況の判定根拠を示しています。<br>
-  イベントデータ：各地のシビックテック関連イベント184件（開催予定73件／開催済み110件／中止1件、2026年9月15日〜2027年3月開催分、2026年12月15日時点の調査）。うち94件は収録団体50件に紐付け、残り90件は自治体・大学などリスト外主催の関連イベントです。日時・会場・参加費など確認できなかった項目は「未確認」と表示しています。申込方法や最新の開催可否は、申込・出典リンク先で確認してください。地図の「イベント」表示では開催予定のみを市区町村の中心に橙の○で示し（会場の正確な位置ではありません）、オンラインのみの開催予定は地図に出さず件数を凡例に注記しています。複数日のイベントは見出しに「○日間 開始〜終了」、応募・申込の締切が分かるものは「締切 ○/○・あと○日」（基準日2026年12月15日時点）を表示し、カレンダーでは締切日にも赤い印を置いています。締切が確認できない応募系は「締切未確認」と明記します。
+  コミュニティデータ：全国シビックテック・コミュニティリスト v9（2026-12-16、367件。活動中188／不明83／終了96。通常収録303件＋関連コミュニティ64件）。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件を追加し、追加分の活動状況・公式URL・活動地域を調査済みです。名前に「Code for」「Civictech／Civic Tech」「シビックテック」を含むものはシビックテック団体として通常収録し、団体かプロジェクトか判断が微妙なものは「関連コミュニティ」として収録しています（上部の収録区分チップで切り替えられます）。活動状況はWeb・ニュース・ブログ・SNSの発信をもとに判定したもので、「不明」は発信が確認できないコミュニティ、「終了」には最終確認が古いため終了と判定したコミュニティ（存続の可能性を否定するものではありません）を含みます。市区町村は活動地域の記載から特定できたコミュニティのみ割り当てています（推測では割り当てていません）。各コミュニティの出典は概要とレポート内に、ページタイトルとドメインで記載しています。個人名は、代表者・理事・発起人や登壇者など公開情報で氏名と役割が明記されている人のみを掲載し、一般参加者・未成年・個人の連絡先・家族など私的事情は載せない基準で全件を点検し、v8でキーパーソン・連絡先欄とレポート本文を修正しました（活動名義がある人は活動名義で表記）。<br>
+  レポート：全367件に作成（平均約2,730字）。v5収録の280件は平均約3,066字で、公開情報が限られる36件は水増しせず短めにし、理由をレポート冒頭に明記しています。構成は概要／成り立ち・沿革／主な活動と代表事例／近年の動き／キーパーソンと運営体制／地域における位置づけ・他団体との関係／現状と課題・今後の見通し／出典です。v7で追加した87件は平均約1,649字で、概要／成り立ち・沿革／主な活動／近年の動き／キーパーソン／出典の構成とし、確認できていない事項は推測で埋めず本文に明記しています。追加87件は概要タブにも出典と活動状況の判定根拠を示しています。<br>
+  イベントデータ：各地のシビックテック関連イベント184件（開催予定73件／開催済み110件／中止1件、2026年9月15日〜2027年3月開催分、2026年12月15日時点の調査）。うち94件は収録コミュニティ50件に紐付け、残り90件は自治体・大学などリスト外主催の関連イベントです。日時・会場・参加費など確認できなかった項目は「未確認」と表示しています。申込方法や最新の開催可否は、申込・出典リンク先で確認してください。地図の「イベント」表示では開催予定のみを市区町村の中心に橙の○で示し（会場の正確な位置ではありません）、オンラインのみの開催予定は地図に出さず件数を凡例に注記しています。複数日のイベントは見出しに「○日間 開始〜終了」、応募・申込の締切が分かるものは「締切 ○/○・あと○日」（基準日2026年12月15日時点）を表示し、カレンダーでは締切日にも赤い印を置いています。締切が確認できない応募系は「締切未確認」と明記します。
 </div></details>
 <div class="footer-brand">
 <video class="neotora-video" width="72" height="72" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="ネオトラ（待機中アニメーション）" title="ネオトラ">
@@ -625,7 +626,7 @@ var NS="http://www.w3.org/2000/svg";
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function isRelated(g){return g.cat==="関連団体";}
-function catBadge(g){return isRelated(g)?'<span class="badge related">関連団体</span>':"";}
+function catBadge(g){return isRelated(g)?'<span class="badge related">関連コミュニティ</span>':"";}
 function prefLabel(g){return g.pref||"活動地域未確認";}
 function areaLabel(g){return g.area&&g.area!=="不明"?"・"+g.area:"";}
 function groupPrefs(g){return g.pref?g.pref.split("・"):[];}
@@ -945,7 +946,7 @@ function drawMap(){
       document.getElementById("legendOnlineBtn").addEventListener("click",function(){
         showEventList({q:"",pref:"all",status:"開催予定",online:"online",view:"list",returnTo:null});});
     }else{
-      legend.innerHTML='<span>○＝団体数、色の濃さ＝活動中の割合。県をタップで市区町村へ。</span>'+statusLegendHTML();
+      legend.innerHTML='<span>○＝コミュニティ数、色の濃さ＝活動中の割合。県をタップで市区町村へ。</span>'+statusLegendHTML();
     }
   }else{
     var sel=mapPref;
@@ -1003,7 +1004,7 @@ function drawMap(){
         currentMarkers.push(markerItem(X(u.c[0]),Y(u.c[1]),list.length,
           dominantCls(list),u.name,function(){selectMuni(sel,u.name);},u.name));
       });
-      legend.innerHTML='<span>○＝市区町村の団体数。</span>'+statusLegendHTML();
+      legend.innerHTML='<span>○＝市区町村のコミュニティ数。</span>'+statusLegendHTML();
     }
   }
   renderMarkerLayer();
@@ -1037,8 +1038,8 @@ function drawInset(){
     '<span class="inset-marker" style="background:'+markerFill+
     '" aria-hidden="true"><i>'+n+'</i></span>'+
     '<span class="inset-label">沖縄県</span>';
-  box.setAttribute("aria-label","沖縄県を表示（"+(evMode?"開催予定イベント":"団体")+n+"件）");
-  box.title="沖縄県を表示（"+(evMode?"開催予定イベント":"団体")+n+"件）";
+  box.setAttribute("aria-label","沖縄県を表示（"+(evMode?"開催予定イベント":"コミュニティ")+n+"件）");
+  box.title="沖縄県を表示（"+(evMode?"開催予定イベント":"コミュニティ")+n+"件）";
 }
 document.getElementById("okinawaInset").addEventListener("click",function(){selectPref("沖縄県");});
 /* ---- 地図の操作：ドラッグで移動、ピンチ／ホイール／ボタンで拡大縮小 ----
@@ -1278,15 +1279,15 @@ function cityPath(pref,city){
   if(!p||!u)return prefPath(pref);
   return "/pref/"+p.code+"/cities/"+cityCodeOf(u)+"-"+city+"/";}
 var TOPICS=[
- {slug:"open-data",name:"オープンデータ",desc:"オープンデータの公開・活用に取り組む団体とイベント",
+ {slug:"open-data",name:"オープンデータ",desc:"オープンデータの公開・活用に取り組むコミュニティとイベント",
   re:/オープンデータ|open\s?data|\bLOD\b/i},
- {slug:"mapping",name:"地図・マッピング",desc:"OpenStreetMapや地域の地図づくりに関わる団体とイベント",
+ {slug:"mapping",name:"地図・マッピング",desc:"OpenStreetMapや地域の地図づくりに関わるコミュニティとイベント",
   re:/地図|マップ|mapping|openstreetmap|\bGIS\b|地理/i},
  {slug:"code-for",name:"Code for／ブリゲード",desc:"Code for Japanのブリゲードとその周辺コミュニティ",
   re:/code for|コード・?フォー|ブリゲード/i},
- {slug:"disaster",name:"防災・災害",desc:"防災・災害対応・復興支援に関わる団体とイベント",
+ {slug:"disaster",name:"防災・災害",desc:"防災・災害対応・復興支援に関わるコミュニティとイベント",
   re:/防災|災害|避難|復興/i},
- {slug:"education",name:"教育・子ども",desc:"プログラミング教育や子どもの学びに関わる団体とイベント",
+ {slug:"education",name:"教育・子ども",desc:"プログラミング教育や子どもの学びに関わるコミュニティとイベント",
   re:/coderdojo|プログラミング教育|教育|子ども|学校|学習/i},
  {slug:"smart-city",name:"行政・スマートシティ",desc:"自治体と連携する取り組みやスマートシティ関連",
   re:/行政|自治体|スマートシティ|デジタル庁/i}
@@ -1299,7 +1300,7 @@ function topicEvents(t){
     return t.re.test(e.event_name+" "+e.summary+" "+e.organizer);});}
 
 /* ---- ルート状態 ---- */
-var currentRoute={path:"/",query:{},title:"全国シビックテック団体マップ"};
+var currentRoute={path:"/",query:{},title:"全国シビックテック・コミュニティマップ"};
 var routeSuppress=false;      /* popstate/初期表示で適用中はpushしない */
 var pendingContext=null;      /* 検索から遷移した文脈（?from=search&...） */
 var currentContext=null;      /* 表示中画面の検索文脈 */
@@ -1441,9 +1442,9 @@ function syncRoute(path,query,title,opts){
      位置復元）を適用する前に切り替えるので、復元位置は遷移先の
      レイアウト（地図の大きさ）で合う */
   applyMapSizeForRoute(path);
-  currentRoute={path:path,query:q,title:title||"全国シビックテック団体マップ"};
-  document.title=title?title+" | 全国シビックテック団体マップ"
-    :"全国シビックテック団体マップ";
+  currentRoute={path:path,query:q,title:title||"全国シビックテック・コミュニティマップ"};
+  document.title=title?title+" | 全国シビックテック・コミュニティマップ"
+    :"全国シビックテック・コミュニティマップ";
   var canon=document.querySelector('link[rel="canonical"]');
   if(!canon){canon=document.createElement("link");
     canon.setAttribute("rel","canonical");document.head.appendChild(canon);}
@@ -1692,22 +1693,22 @@ function focusJapanMap(points){
   drawMap();maybeFlyTo(target,"japan");}
 function groupLocation(g){
   if(g.pref==="全国"||g.pref.indexOf("広域")===0)
-    return {kind:"national",note:"全国・広域の団体のため、地図は日本全体を表示しています。"};
+    return {kind:"national",note:"全国・広域のコミュニティのため、地図は日本全体を表示しています。"};
   if(g.munis&&g.munis.length){
     for(var i=0;i<g.munis.length;i++){
       var prefs=groupPrefs(g);
       for(var j=0;j<prefs.length;j++){
         var u=unitFor(prefs[j],g.munis[i]);
         if(u)return {kind:"city",pref:prefs[j],city:g.munis[i],c:u.c,
-          note:"地図のピンは活動市区町村（"+prefs[j]+g.munis[i]+"）の中心です。団体の所在地の正確な位置ではありません。"};
+          note:"地図のピンは活動市区町村（"+prefs[j]+g.munis[i]+"）の中心です。コミュニティの所在地の正確な位置ではありません。"};
       }
     }
   }
   var p=PREF_BY_NAME[groupPrefs(g)[0]];
   if(p)return {kind:"pref",pref:p.name,c:p.c,
-    note:"市区町村が特定できていないため、地図のピンは"+p.name+"の中心です。団体の所在地の正確な位置ではありません。"};
+    note:"市区町村が特定できていないため、地図のピンは"+p.name+"の中心です。コミュニティの所在地の正確な位置ではありません。"};
   if(g.pref&&g.pref.indexOf("海外")===0)
-    return {kind:"national",note:"海外（"+g.pref.replace(/^海外（|）$/g,"")+"）の団体のため、地図は日本全体を表示しています。"};
+    return {kind:"national",note:"海外（"+g.pref.replace(/^海外（|）$/g,"")+"）のコミュニティのため、地図は日本全体を表示しています。"};
   return {kind:"national",note:"活動地域が特定できていないため、地図は日本全体を表示しています。"};}
 function focusGroupMap(g){
   setMapLayerSilent("groups");
@@ -1860,7 +1861,7 @@ function runSearch(params){
       [(tagIndex.byGroup[g.id]||[]).join(" "),6],
       [prefLabel(g)+" "+(PREF_SLUG[g.pref]||"")+" "+(g.area||"")+" "+
        g.munis.join(" "),7],[g.type,3],[g.basis,3],[g.note,2],
-      [isRelated(g)?"関連団体":"通常収録",3]]):1;
+      [isRelated(g)?"関連団体 関連コミュニティ":"通常収録",3]]):1;
     if(sc)groups.push({g:g,score:sc});
     var rsc=0,rsnip="";
     if(tokens.length&&reportCache[g.id]&&reportCache[g.id].report){
@@ -1917,14 +1918,14 @@ function showSearch(params,opts){
         '>'+esc(u.name)+'</option>';}).join("");}
   panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
     '<h2>'+(params.q?"「"+esc(params.q)+"」の検索結果":"検索")+'</h2>'+
-    '<p class="sub">団体・イベント・団体レポートを横断検索します。'+
+    '<p class="sub">コミュニティ・イベント・レポートを横断検索します。'+
     'ひらがな／カタカナ／英字の表記ゆれも拾います。</p>'+
     shareRowHTML("/search/",params,title)+
     '<form class="search-form" id="searchForm">'+
     '<div class="search-main"><input id="sfQ" type="search" value="'+esc(params.q||"")+
     '" placeholder="キーワード（例：オープンデータ、沖縄市、Code for）" aria-label="検索キーワード">'+
     '<button type="submit">検索</button></div>'+
-    '<div class="row3"><label>活動状況（団体・レポート）<select id="sfStatus">'+
+    '<div class="row3"><label>活動状況（コミュニティ・レポート）<select id="sfStatus">'+
     '<option value="">すべて</option>'+
     '<option value="active"'+(params.status==="active"?" selected":"")+'>活動中</option>'+
     '<option value="unknown"'+(params.status==="unknown"?" selected":"")+'>不明</option>'+
@@ -1932,7 +1933,7 @@ function showSearch(params,opts){
     '<label>収録区分<select id="sfCat">'+
     '<option value="">通常＋関連</option>'+
     '<option value="normal"'+(params.cat==="normal"?" selected":"")+'>通常収録</option>'+
-    '<option value="related"'+(params.cat==="related"?" selected":"")+'>関連団体</option></select></label>'+
+    '<option value="related"'+(params.cat==="related"?" selected":"")+'>関連コミュニティ</option></select></label>'+
     '<label>並び順<select id="sfSort">'+
     '<option value="relevance">関連度順</option>'+
     '<option value="date"'+(params.sort==="date"?" selected":"")+'>日付順（イベント）</option>'+
@@ -1979,7 +1980,7 @@ function showSearch(params,opts){
         ' <span class="n">'+n+'件</span></button>';}
     var html='<div class="search-tabs" role="tablist" aria-label="検索結果の種別">'+
       tab("all","すべて",res.groups.length+res.events.length+res.reports.length)+
-      tab("groups","団体",res.groups.length)+
+      tab("groups","コミュニティ",res.groups.length)+
       tab("events","イベント",res.events.length)+
       tab("reports","レポート",res.reports.length)+'</div>';
     var q=params.q||"";
@@ -2016,9 +2017,9 @@ function showSearch(params,opts){
         slice.map(fn).join("")+
         (items.length>slice.length?'<p class="sub">ほか'+
           (items.length-slice.length)+'件</p>':'');}
-    if(type==="all"||type==="groups")html+=section("団体",res.groups,groupResult);
+    if(type==="all"||type==="groups")html+=section("コミュニティ",res.groups,groupResult);
     if(type==="all"||type==="events")html+=section("イベント",res.events,eventResult);
-    if(type==="all"||type==="reports")html+=section("団体レポート",res.reports,reportResult);
+    if(type==="all"||type==="reports")html+=section("レポート",res.reports,reportResult);
     if(res.groups.length>searchShowLimit||res.events.length>searchShowLimit||
        res.reports.length>searchShowLimit)
       html+='<div class="btnrow"><button class="chip" id="searchMore">さらに表示</button></div>';
@@ -2110,7 +2111,7 @@ function showSearch(params,opts){
 function showGroupList(opts){
   opts=opts||{};
   state.mode="groups";state.panelKind="groups";state.cityEvent=null;
-  state.group=null;crumb("団体一覧");
+  state.group=null;crumb("コミュニティ一覧");
   focusState=null;
   /* 地図は今の表示範囲・倍率のまま文脈として残す（他の一覧と同じ）。
      以前はmapPrefだけ全国に切り替えて描き直さなかったため、絞り込み
@@ -2123,25 +2124,25 @@ function showGroupList(opts){
   var q={};if(statusQuery())q.status=statusQuery();
   if(catQuery())q.cat=catQuery();
   if(opts.pref)q.pref=opts.pref;
-  syncRoute("/groups/",q,"団体一覧");
+  syncRoute("/groups/",q,"コミュニティ一覧");
   var list=GROUPS.filter(function(g){
     if(opts.pref){
       var pref=PREFS.filter(function(p){return p.code===opts.pref;})[0];
       if(pref&&groupPrefs(g).indexOf(pref.name)<0)return false;}
     return true;});
   panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
-    '<h2>団体一覧</h2><p class="sub">全'+GROUPS.length+'件（通常収録'+
-    GROUPS.filter(function(g){return !isRelated(g);}).length+'件／関連団体'+
+    '<h2>コミュニティ一覧</h2><p class="sub">全'+GROUPS.length+'件（通常収録'+
+    GROUPS.filter(function(g){return !isRelated(g);}).length+'件／関連コミュニティ'+
     GROUPS.filter(isRelated).length+'件）'+
     (state.status!=="all"||state.cat!=="all"?"（絞り込み中）":"")+
     '。上部の活動状況・収録区分チップで絞り込めます。</p>'+
-    shareRowHTML("/groups/",{},"団体一覧")+
+    shareRowHTML("/groups/",{},"コミュニティ一覧")+
     '<div class="btnrow"><button class="chip" id="glNational">全国・広域（'+
     nationalGroups().length+'件）</button>'+
     '<button class="chip" id="glTopics">テーマ別に見る</button>'+
     '<button class="chip" id="glTags">タグで見る</button>'+
     '<button class="chip" id="glSearch">検索する</button></div>'+
-    '<h3 class="sec">団体（'+filtered(list).length+'件表示中）</h3>'+groupList(list);
+    '<h3 class="sec">コミュニティ（'+filtered(list).length+'件表示中）</h3>'+groupList(list);
   document.getElementById("backHome").addEventListener("click",goHome);
   document.getElementById("glNational").addEventListener("click",function(){
     openNational(false);});
@@ -2157,12 +2158,12 @@ function showTopicList(){
   syncRoute("/topics/",{},"テーマ別一覧");
   panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
     '<h2>テーマ別一覧</h2><p class="sub">活動内容のキーワードから機械的に分類した一覧です。'+
-    '分類は目安で、団体の自己申告ではありません。</p>'+
+    '分類は目安で、コミュニティの自己申告ではありません。</p>'+
     shareRowHTML("/topics/",{},"テーマ別一覧")+
     '<div class="topic-grid">'+TOPICS.map(function(t){
       return '<button class="topic-card" data-topic="'+t.slug+'"><span class="t">'+
         esc(t.name)+'</span><div class="m">'+esc(t.desc)+'</div>'+
-        '<div class="m">団体'+topicGroups(t).length+'件／イベント'+
+        '<div class="m">コミュニティ'+topicGroups(t).length+'件／イベント'+
         topicEvents(t).length+'件</div></button>';}).join("")+'</div>';
   document.getElementById("backHome").addEventListener("click",goHome);
   panel.querySelectorAll("[data-topic]").forEach(function(b){
@@ -2188,7 +2189,7 @@ function showTopic(slug){
     '<h2>'+esc(t.name)+'</h2><p class="sub">'+esc(t.desc)+
     '。キーワードによる機械的な分類です。</p>'+
     shareRowHTML("/topics/"+t.slug+"/",{},"テーマ「"+t.name+"」")+
-    '<h3 class="sec">団体（'+filtered(groups).length+'件表示中／全'+groups.length+'件）</h3>'+
+    '<h3 class="sec">コミュニティ（'+filtered(groups).length+'件表示中／全'+groups.length+'件）</h3>'+
     groupList(groups)+
     '<h3 class="sec">イベント（'+events.length+'件）</h3>'+
     (events.length?eventCardsHTML(events)
@@ -2205,14 +2206,14 @@ function showTagList(){
   var list=recTagIndex().list;
   panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
     '<h2>タグ一覧</h2><p class="sub">テーマ・活動内容のタグ'+list.length+
-    '種類を、分類ごとに表示しています。文字の大きさは団体の数です。'+
-    'タグをタップすると、そのタグの団体一覧へ進みます。タグは活動内容の'+
-    'キーワードから機械的に付けた目安で、団体の自己申告ではありません。</p>'+
+    '種類を、分類ごとに表示しています。文字の大きさはコミュニティの数です。'+
+    'タグをタップすると、そのタグのコミュニティ一覧へ進みます。タグは活動内容の'+
+    'キーワードから機械的に付けた目安で、コミュニティの自己申告ではありません。</p>'+
     shareRowHTML("/tags/",{},"タグ一覧")+
     '<div class="tag-tools"><input id="tagFilter" type="search" '+
     'placeholder="タグ名で絞り込み（例：保育、バス、猫）" aria-label="タグ名で絞り込み">'+
     '<select id="tagSort" aria-label="タグの並び順">'+
-    '<option value="count">団体の多い順</option>'+
+    '<option value="count">コミュニティの多い順</option>'+
     '<option value="name">名前順</option></select></div>'+
     '<p class="sub" id="tagFilterCount"></p><div id="tagCats"></div>';
   document.getElementById("backHome").addEventListener("click",goHome);
@@ -2266,7 +2267,7 @@ function showTag(name){
   var coList=Object.keys(co).sort(function(x,y){
     return co[y]-co[x]||x.localeCompare(y,"ja");}).slice(0,14);
   panel.innerHTML='<button class="backbtn" id="backTags">← タグ一覧に戻る</button>'+
-    '<h2>#'+esc(name)+'</h2><p class="sub">「'+esc(name)+'」タグの団体'+
+    '<h2>#'+esc(name)+'</h2><p class="sub">「'+esc(name)+'」タグのコミュニティ'+
     groups.length+'件'+(function(){
       var t=index.list.filter(function(x){return x.name===name;})[0];
       var cat=t?TAG_CATS.filter(function(c){return c.id===t.cat;})[0]:null;
@@ -2275,7 +2276,7 @@ function showTag(name){
     shareRowHTML(tagPath(name),{},"タグ「"+name+"」")+
     '<div class="btnrow"><button class="chip" id="tagSearch">「'+esc(name)+
     '」を検索で見る</button></div>'+
-    '<h3 class="sec">団体（'+filtered(groups).length+'件表示中／全'+
+    '<h3 class="sec">コミュニティ（'+filtered(groups).length+'件表示中／全'+
     groups.length+'件）</h3>'+groupList(groups)+
     (coList.length?'<h3 class="sec">あわせて持つタグ</h3>'+
       '<div class="group-tags">'+coList.map(function(other){
@@ -2305,7 +2306,7 @@ function showEventDetail(ev){
     '<p class="focus-note">'+esc(loc.note)+'</p>'+
     eventCard(ev)+
     ((ev.linked_groups||[]).length
-      ?'<h3 class="sec">関連団体のページ</h3>'+ev.linked_groups.map(function(n){
+      ?'<h3 class="sec">関連コミュニティのページ</h3>'+ev.linked_groups.map(function(n){
           var g=GROUP_BY_NAME[n];
           return g?groupCard(g):"";}).join(""):"");
   bindSearchBack();
@@ -2447,7 +2448,7 @@ function groupCard(g){
 function groupList(list){
   list=filtered(list).slice().sort(function(a,b){
     var o={"活動中":0,"不明":1,"終了":2};return o[a.status]-o[b.status]||a.name.localeCompare(b.name,"ja");});
-  if(!list.length)return '<p class="empty">この条件に当てはまる団体はありません。絞り込みを変えてみてください。</p>';
+  if(!list.length)return '<p class="empty">この条件に当てはまるコミュニティはありません。絞り込みを変えてみてください。</p>';
   return list.map(groupCard).join("");}
 function bindCards(){
   panel.scrollTop=0;
@@ -2676,7 +2677,7 @@ function eventCard(ev,currentGroupName){
     return sourceLinkHTML(u);}).join("／");
   var groups="";
   if((ev.linked_groups||[]).length){
-    groups='<div class="evgroups"><span>関連団体：</span>'+ev.linked_groups.map(function(n){
+    groups='<div class="evgroups"><span>関連コミュニティ：</span>'+ev.linked_groups.map(function(n){
       return n===currentGroupName
         ?'<span class="self">'+esc(n)+'</span>'
         :'<button data-ev-group="'+esc(n)+'">'+esc(n)+'</button>';}).join("")+'</div>';
@@ -2768,19 +2769,19 @@ function renderHome(keepView){
   var others=GROUPS.filter(function(g){
     return !groupPrefs(g).some(function(p){return PREF_BY_NAME[p];})&&
       g.pref!=="全国"&&g.pref.indexOf("広域")!==0;}).length;
-  panel.innerHTML='<h2>日本全国の概要</h2><p class="sub">47都道府県すべてに1件以上。ほかに全国・広域の団体が'+nat.length+'件、活動地域未確認・海外の団体が'+others+'件あります（全'+GROUPS.length+'件、うち関連団体'+GROUPS.filter(isRelated).length+'件）。</p>'+
+  panel.innerHTML='<h2>日本全国の概要</h2><p class="sub">47都道府県すべてに1件以上。ほかに全国・広域のコミュニティが'+nat.length+'件、活動地域未確認・海外のコミュニティが'+others+'件あります（全'+GROUPS.length+'件、うち関連コミュニティ'+GROUPS.filter(isRelated).length+'件）。</p>'+
     barHTML(GROUPS)+
-    '<p class="overview">都道府県をタップすると、市区町村ごとに団体をたどれます。地図上部の「イベント」で開催予定イベントの開催地に切り替わります。</p>'+
-    '<div class="btnrow"><button class="chip" id="natBtn2">全国・広域の団体 '+nat.length+'件を見る</button>'+
-    '<button class="chip" id="groupsBtn2">団体一覧（'+GROUPS.length+'件）</button>'+
+    '<p class="overview">都道府県をタップすると、市区町村ごとにコミュニティをたどれます。地図上部の「イベント」で開催予定イベントの開催地に切り替わります。</p>'+
+    '<div class="btnrow"><button class="chip" id="natBtn2">全国・広域のコミュニティ '+nat.length+'件を見る</button>'+
+    '<button class="chip" id="groupsBtn2">コミュニティ一覧（'+GROUPS.length+'件）</button>'+
     '<button class="chip" id="searchBtn2">検索ページ</button>'+
     '<button class="chip" id="topicsBtn2">テーマ別一覧</button>'+
     '<button class="chip" id="tagsBtn2">タグ一覧</button>'+
-    '<button class="chip" id="repBtn2">団体レポート一覧（'+Object.keys(REPORT_META).length+'件）</button></div>'+
+    '<button class="chip" id="repBtn2">レポート一覧（'+Object.keys(REPORT_META).length+'件）</button></div>'+
     '<h3 class="sec">タグで探す</h3>'+
     '<p class="sub">テーマ・活動内容のタグ'+recTagIndex().list.length+
-    '種類から、分類ごとに団体の多いものを表示しています。文字の大きさは'+
-    '団体の数です。タップするとそのタグの団体一覧へ進みます。</p>'+
+    '種類から、分類ごとにコミュニティの多いものを表示しています。文字の大きさは'+
+    'コミュニティの数です。タップするとそのタグのコミュニティ一覧へ進みます。</p>'+
     tagHomeHTML()+
     '<div class="btnrow"><button class="chip" id="tagsAllBtn">タグ一覧をすべて見る（'+
     recTagIndex().list.length+'種類）</button></div>'+
@@ -2845,7 +2846,7 @@ function renderPref(){
     evSection='<h3 class="sec">'+esc(name)+'のイベント</h3>'+
       '<p class="empty">この都道府県のイベントは収録されていません。</p>';
   }
-  var groupSection='<h3 class="sec">'+esc(name)+'の団体（'+filtered(list).length+'件表示中）</h3>'+
+  var groupSection='<h3 class="sec">'+esc(name)+'のコミュニティ（'+filtered(list).length+'件表示中）</h3>'+
     groupList(list)+
     (unassigned.length?'<p class="sub">うち'+unassigned.length+'件は市区町村未特定（県単位で表示）。</p>':'');
   /* 表示モードで出し分ける：団体表示では団体一覧だけ、イベント表示ではイベントだけ */
@@ -2857,7 +2858,7 @@ function renderPref(){
     return '<button data-city="'+esc(m)+'">'+esc(m)+'（'+byMuni(name,m).length+'）</button>';
   }).join("");
   panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
-    '<h2>'+esc(name)+'</h2><p class="sub">団体 '+list.length+'件（'+Object.keys(muniNames).length+'市区町村）</p>'+
+    '<h2>'+esc(name)+'</h2><p class="sub">コミュニティ '+list.length+'件（'+Object.keys(muniNames).length+'市区町村）</p>'+
     shareRowHTML(prefPath(name),{},name)+
     countsHTML(list)+
     (cityChips?'<div class="city-chips" aria-label="市区町村へ移動">'+cityChips+'</div>':'')+
@@ -2884,11 +2885,11 @@ function selectMuni(pref,muni){
   syncRoute(cityPath(pref,muni),mq,pref+muni);
   panel.innerHTML=searchBackChipHTML()+
     '<button class="backbtn" id="backPref">← '+esc(pref)+'の概要に戻る</button>'+
-    '<h2>'+esc(pref)+' '+esc(muni)+'</h2><p class="sub">団体 '+list.length+'件'+
-    (list.length?'':'（収録団体なし）')+'／イベント '+cityEvents.length+'件</p>'+
+    '<h2>'+esc(pref)+' '+esc(muni)+'</h2><p class="sub">コミュニティ '+list.length+'件'+
+    (list.length?'':'（収録コミュニティなし）')+'／イベント '+cityEvents.length+'件</p>'+
     shareRowHTML(cityPath(pref,muni),{},pref+muni)+
     (list.length?countsHTML(list):'')+
-    '<h3 class="sec">団体一覧（'+filtered(list).length+'件表示中）</h3>'+groupList(list)+
+    '<h3 class="sec">コミュニティ一覧（'+filtered(list).length+'件表示中）</h3>'+groupList(list)+
     '<h3 class="sec">'+esc(muni)+'のイベント（'+cityEvents.length+'件）</h3>'+
     (cityEvents.length?eventCardsHTML(cityEvents)
       :'<p class="empty">この市区町村のイベントは収録されていません。</p>');
@@ -2936,14 +2937,14 @@ function showNational(keepView){
   else{focusState=null;drawMap();}
   var nq={};if(statusQuery())nq.status=statusQuery();
   if(catQuery())nq.cat=catQuery();
-  syncRoute("/groups/national/",nq,"全国・広域の団体",{replace:!!keepView});
+  syncRoute("/groups/national/",nq,"全国・広域のコミュニティ",{replace:!!keepView});
   var list=nationalGroups();
   var s=SUM["全国"];
   panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
-    '<h2>全国・広域の団体</h2><p class="sub">特定の都道府県に割り当てない団体 '+list.length+'件（広域（北陸）1件を含む）</p>'+
-    shareRowHTML("/groups/national/",{},"全国・広域の団体")+
+    '<h2>全国・広域のコミュニティ</h2><p class="sub">特定の都道府県に割り当てないコミュニティ '+list.length+'件（広域（北陸）1件を含む）</p>'+
+    shareRowHTML("/groups/national/",{},"全国・広域のコミュニティ")+
     countsHTML(list)+(s?'<p class="overview">'+esc(s["概要文"])+'</p>':'')+
-    '<h3 class="sec">団体一覧（'+filtered(list).length+'件表示中）</h3>'+groupList(list);
+    '<h3 class="sec">コミュニティ一覧（'+filtered(list).length+'件表示中）</h3>'+groupList(list);
   document.getElementById("backHome").addEventListener("click",goHome);
   bindCards();scrollPanelToTop();
 }
@@ -3519,8 +3520,8 @@ function groupTagsHTML(g){
   var head=tags.slice(0,14),rest=tags.slice(14);
   function chip(name){
     return '<button data-tag="'+esc(name)+'" aria-label="タグ「'+
-      esc(name)+'」の団体一覧へ">#'+esc(name)+'</button>';}
-  return '<div class="group-tags" aria-label="この団体のタグ（'+tags.length+'件）">'+
+      esc(name)+'」のコミュニティ一覧へ">#'+esc(name)+'</button>';}
+  return '<div class="group-tags" aria-label="このコミュニティのタグ（'+tags.length+'件）">'+
     head.map(chip).join("")+
     (rest.length?'<span class="tag-extra" hidden>'+rest.map(chip).join("")+
       '</span><button class="tag-more" data-tag-more aria-expanded="false">'+
@@ -3535,7 +3536,7 @@ function tagCloudHTML(list){
   return '<div class="tag-cloud">'+list.map(function(t){
     var size=(12.5+13*Math.sqrt(t.count/max)).toFixed(1);
     return '<button data-tag="'+esc(t.name)+'" style="font-size:'+size+
-      'px" aria-label="タグ「'+esc(t.name)+'」の団体'+t.count+'件一覧へ">#'+
+      'px" aria-label="タグ「'+esc(t.name)+'」のコミュニティ'+t.count+'件一覧へ">#'+
       esc(t.name)+'<span class="tag-count">'+t.count+'</span></button>';
   }).join("")+'</div>';
 }
@@ -3761,7 +3762,7 @@ function recScore(a,b){
   score+=vocabScore;
   /* 活動状況（活動中／不明／終了）では比較しない。 */
   if(isRelated(ga)&&isRelated(gb)){
-    score+=3;reason("ともに関連団体として収録",8,3);}
+    score+=3;reason("ともに関連コミュニティとして収録",8,3);}
   var unreadBonus=readReports[gb.id]?-24:(seenGroups[gb.id]?2:9);
   score+=unreadBonus;
   /* 理由の先頭は一番強い「つながり」を1つ示す（距離は出さない） */
@@ -3841,16 +3842,16 @@ function recSameRegion(g,cands){
   if(prefs.length){
     list=GROUPS.filter(function(other){
       return other.id!==g.id&&recIntersect(groupPrefs(other),prefs).length;});
-    label="同じ"+prefs[0]+"の団体";morePref=prefs[0];
+    label="同じ"+prefs[0]+"のコミュニティ";morePref=prefs[0];
   }else if(g.pref==="全国"||String(g.pref||"").indexOf("広域")===0){
     list=GROUPS.filter(function(other){
       return other.id!==g.id&&(other.pref==="全国"||
         String(other.pref||"").indexOf("広域")===0);});
-    label="全国・広域の団体";
+    label="全国・広域のコミュニティ";
   }else{
     list=GROUPS.filter(function(other){
       return other.id!==g.id&&other.pref===g.pref;});
-    label="同じ活動地域区分の団体";
+    label="同じ活動地域区分のコミュニティ";
   }
   list.sort(function(x,y){
     var xm=recIntersect(x.munis||[],g.munis||[]).length?0:1;
@@ -3996,14 +3997,14 @@ function recContrast(a,b){
   var pairs=[
     [a.kind.admin,b.kind.citizen,"こちらは行政発、あちらは市民有志という対比"],
     [a.kind.citizen,b.kind.admin,"こちらは市民有志、あちらは行政発という対比"],
-    [a.kind.national,b.kind.local,"全国規模と、地域に根ざした団体の対比"],
-    [a.kind.local,b.kind.national,"地域の団体と、全国規模の団体の対比"],
+    [a.kind.national,b.kind.local,"全国規模と、地域に根ざしたコミュニティの対比"],
+    [a.kind.local,b.kind.national,"地域のコミュニティと、全国規模のコミュニティの対比"],
     [a.kind.univ,b.kind.citizen,"大学発と市民有志の対比"],
     [a.kind.citizen,b.kind.univ,"市民有志と大学発の対比"],
     [a.kind.company,b.kind.citizen||/NPO|任意団体/.test(b.g.type||""),
-      "企業と市民側の団体の対比"],
+      "企業と市民側のコミュニティの対比"],
     [a.kind.citizen||/NPO|任意団体/.test(a.g.type||""),b.kind.company,
-      "市民側の団体と企業の対比"]];
+      "市民側のコミュニティと企業の対比"]];
   for(var i=0;i<pairs.length;i++){
     if(pairs[i][0]&&pairs[i][1]){pts+=7;texts.push(pairs[i][2]);break;}
   }
@@ -4113,15 +4114,15 @@ function recCardHTML(c,rank,surprise){
 function recFooterHTML(g,tab,shuffle){
   var data=recDiscoveryData(g,tab,shuffle);
   var evCount=(EV_BY_GROUP[g.name]||[]).length;
-  var dest=tab==="report"?"候補の団体レポートへ":"候補の団体概要へ";
+  var dest=tab==="report"?"候補のレポートへ":"候補の概要へ";
   var html='<section class="rec-footer" id="discoveryFooter" '+
     'aria-label="次に読む候補（似ている候補2件と意外なつながり1件）">'+
     '<div class="rec-head"><h3>次に読む</h3><span class="rec-dest">'+dest+
     '・地図も連動します</span>'+
     '<button class="rec-shuffle" data-rec-shuffle>候補をシャッフル</button></div>'+
     '<div class="rec-progress-box">'+recProgressHTML()+'</div>'+
-    '<p class="rec-note">テーマや共通語の近さで選び、読んだ団体は'+
-    '避けました。同じ地域の団体は下の「同じ地域」からもどうぞ。</p>'+
+    '<p class="rec-note">テーマや共通語の近さで選び、読んだコミュニティは'+
+    '避けました。同じ地域のコミュニティは下の「同じ地域」からもどうぞ。</p>'+
     '<p class="rec-legend"><span><i class="lg-rec" aria-hidden="true"></i>'+
     '似ているから読みやすい候補</span>'+
     '<span><i class="lg-sur" aria-hidden="true"></i>'+
@@ -4131,7 +4132,7 @@ function recFooterHTML(g,tab,shuffle){
   var sr=data.sameRegion;
   if(sr.list.length){
     html+='<div class="rec-region"><h4>'+esc(sr.label)+'</h4>'+
-      '<p>近隣探索用です。同じ地域の他団体 '+sr.total+'件'+
+      '<p>近隣探索用です。同じ地域の他のコミュニティ '+sr.total+'件'+
       (sr.total>sr.list.length?"のうち、未読を優先して"+sr.list.length+"件":"")+
       '。横にスクロールできます。</p><div class="rec-chips">'+
       sr.list.map(function(other){
@@ -4144,11 +4145,11 @@ function recFooterHTML(g,tab,shuffle){
           '</button>';}).join("")+
       (sr.total>sr.list.length&&sr.morePref
         ?'<button class="rec-chip" data-rec-pref="'+esc(sr.morePref)+'">'+
-          esc(sr.morePref)+'の団体一覧へ →</button>':"")+
+          esc(sr.morePref)+'のコミュニティ一覧へ →</button>':"")+
       '</div></div>';
   }
   html+='<div class="rec-actions">'+recRandomButtonHTML()+recScopeHTML()+
-    '<button class="rec-action" data-rec-events>この団体のイベント（'+evCount+
+    '<button class="rec-action" data-rec-events>このコミュニティのイベント（'+evCount+
     '件）</button><button class="rec-action" data-rec-map>地図で見る</button></div>'+
     '</section>';
   return html;
@@ -4262,7 +4263,7 @@ function renderGroupTab(g){
       '件（開催予定'+up+'件）。2026年9月15日〜2027年3月開催分、'+
       EV_BASE.replace(/-/g,"/")+'時点。</p>'+
       (evs.length?eventCardsHTML(evs,g.name)
-        :'<p class="empty">この団体に紐付いたイベントは収録されていません。</p>');
+        :'<p class="empty">このコミュニティに紐付いたイベントは収録されていません。</p>');
     return;
   }
   if(state.groupTab!=="report"){
@@ -4274,7 +4275,7 @@ function renderGroupTab(g){
         g.pref?esc(g.pref)+(g.area&&g.area!=="不明"?"・"+esc(g.area):"")+"を活動地域とする":
         "活動地域が未確認の";
       lead='<p class="overview">'+where+
-        (g.type&&g.type!=="不明"?esc(g.type):"団体・コミュニティ")+
+        (g.type&&g.type!=="不明"?esc(g.type):"コミュニティ")+
         'です。活動状況は「'+esc(g.status)+'」と判定しています。'+
         '判定根拠と出典は以下に示します。</p>';
     }
@@ -4290,20 +4291,20 @@ function renderGroupTab(g){
       linesField("公式URL・SNS",g.url)+
       sourcesField("出典",srcs)+
       field("備考",g.note)+
-      field("収録区分",g.cat)+
+      field("収録区分",isRelated(g)?"関連コミュニティ":g.cat)+
       '</dl>'+recFooterHTML(g,"overview",false);
     bindDiscovery(box,g,"overview");
     return;
   }
   if(!REPORT_META[g.id]){
-    box.innerHTML='<p class="empty">この団体の団体レポートはまだ作成していません。'+
+    box.innerHTML='<p class="empty">このコミュニティのレポートはまだ作成していません。'+
       '概要タブに活動状況の判定根拠と出典を示しています。</p>'+
       recFooterHTML(g,"report",false);
     bindDiscovery(box,g,"report");
     return;
   }
   var token=++reportToken;
-  box.innerHTML='<p class="loading">団体レポートを読み込んでいます…</p>';
+  box.innerHTML='<p class="loading">レポートを読み込んでいます…</p>';
   loadReport(g.id,function(r){
     if(token!==reportToken||state.group!==g.id||state.groupTab!=="report")return;
     function fail(){
@@ -4323,7 +4324,7 @@ function renderGroupTab(g){
       markReportRead(g);
       box.innerHTML=
         '<p class="report-meta">約'+Number(charCount).toLocaleString()+'字／出典 '+srcCount+'件</p>'+
-        (short?'<p class="report-note">この団体は公開情報が限られるため、レポートは短めです。'+
+        (short?'<p class="report-note">このコミュニティは公開情報が限られるため、レポートは短めです。'+
           (r.short_reason?esc(r.short_reason):"理由は本文の冒頭に明記しています。")+'</p>':'')+
         '<div class="report-body">'+renderMarkdown(r.report)+'</div>'+
         recFooterHTML(g,"report",false);
@@ -4352,7 +4353,7 @@ function showGroup(id,tab){
   state.groupTab=(tab==="report"||tab==="events")?tab:"overview";
   var loc=focusGroupMap(g);
   syncRoute(groupPath(g,state.groupTab),{},
-    g.name+(state.groupTab==="report"?" 団体レポート":
+    g.name+(state.groupTab==="report"?" レポート":
       state.groupTab==="events"?" イベント":""));
   var meta=REPORT_META[id];
   var evCount=(EV_BY_GROUP[g.name]||[]).length;
@@ -4365,9 +4366,9 @@ function showGroup(id,tab){
     groupTagsHTML(g)+
     '<div id="groupShare">'+shareRowHTML(groupPath(g,state.groupTab),{},g.name)+'</div>'+
     '<p class="focus-note">'+esc(loc.note)+'</p>'+
-    '<div class="tabs" role="tablist" aria-label="団体情報の切り替え">'+
+    '<div class="tabs" role="tablist" aria-label="コミュニティ情報の切り替え">'+
     '<button class="tab" role="tab" data-tab="overview">概要</button>'+
-    '<button class="tab" role="tab" data-tab="report">団体レポート'+
+    '<button class="tab" role="tab" data-tab="report">レポート'+
     (meta?' <span class="n">約'+meta[0].toLocaleString()+'字</span>':' <span class="n">未作成</span>')+'</button>'+
     '<button class="tab" role="tab" data-tab="events">イベント'+
     ' <span class="n">'+evCount+'件</span></button></div>'+
@@ -4400,7 +4401,7 @@ function showGroup(id,tab){
     t.addEventListener("click",function(){
       state.groupTab=t.getAttribute("data-tab");
       syncRoute(groupPath(g,state.groupTab),{},
-        g.name+(state.groupTab==="report"?" 団体レポート":
+        g.name+(state.groupTab==="report"?" レポート":
           state.groupTab==="events"?" イベント":""),{keepContext:true});
       var gs=document.getElementById("groupShare");
       if(gs)gs.innerHTML=shareRowHTML(groupPath(g,state.groupTab),{},g.name);
@@ -4499,7 +4500,7 @@ function renderReportCards(){
     box.innerHTML='<p class="empty">この条件の未読レポートはすべて読みました。'+
       '「既読も表示」を押すと既読'+base.length+'件が見られます。</p>';
   else
-    box.innerHTML='<p class="empty">条件に当てはまる団体はありません。絞り込みを変えてみてください。</p>';
+    box.innerHTML='<p class="empty">条件に当てはまるコミュニティはありません。絞り込みを変えてみてください。</p>';
   box.querySelectorAll("[data-report-group]").forEach(function(b){
     b.addEventListener("click",function(){showGroup(+b.getAttribute("data-report-group"),"report");});});
 }
@@ -4507,7 +4508,7 @@ function showReportList(opts){
   opts=opts||{};
   if(opts.reshuffle||!reportRandomOrder)shuffleReportOrder();
   state.mode="reports";state.panelKind="reports";state.cityEvent=null;
-  state.group=null;crumb("団体レポート一覧");
+  state.group=null;crumb("レポート一覧");
   var f=state.reportFilters;
   if(!f.sort)f.sort="unread";
   var rq={};if(f.q)rq.q=f.q;
@@ -4515,15 +4516,15 @@ function showReportList(opts){
   if(f.status&&f.status!=="all")rq.status=STATUS_EN[f.status];
   if(f.sort!=="unread")rq.sort=f.sort;
   if(f.showRead)rq.read="1";
-  syncRoute("/reports/",rq,"団体レポート一覧");
+  syncRoute("/reports/",rq,"レポート一覧");
   var prefOpts='<option value="all">都道府県：すべて</option>'+
     '<option value="全国・広域">全国・広域</option>'+
     PREFS.map(function(p){return '<option value="'+esc(p.name)+'">'+esc(p.name)+'</option>';}).join("");
   panel.innerHTML='<button class="backbtn" id="backHome">← 全国に戻る</button>'+
-    '<h2>団体レポート一覧</h2>'+
-    '<p class="sub">全'+GROUPS.length+'件すべてに団体レポートがあります（平均約2,730字）。'+
+    '<h2>レポート一覧</h2>'+
+    '<p class="sub">全'+GROUPS.length+'件すべてにレポートがあります（平均約2,730字）。'+
     'デフォルトでは既読を隠し、未読をランダム順に並べています。</p>'+
-    shareRowHTML("/reports/",{},"団体レポート一覧")+
+    shareRowHTML("/reports/",{},"レポート一覧")+
     '<div class="report-tools">'+
     '<div class="rec-progress-box" id="rfProgress"></div>'+
     '<div class="report-tools-row">'+
@@ -4531,7 +4532,7 @@ function showReportList(opts){
     '<span class="rec-dice" aria-hidden="true">⚄</span> ランダム閲覧</button>'+
     '<select id="rfSort" aria-label="レポートの並び順">'+
     '<option value="unread">未読優先（ランダム順）</option>'+
-    '<option value="name">団体名順</option>'+
+    '<option value="name">名前順</option>'+
     '<option value="region">地域順</option>'+
     '<option value="length-desc">文字数の多い順</option>'+
     '<option value="length-asc">文字数の少ない順</option></select>'+
@@ -4541,7 +4542,7 @@ function showReportList(opts){
     '（全部読んだら既読から選びます）。既読の記録はこのブラウザに保存されます。</p>'+
     '</div>'+
     '<div class="filters">'+
-    '<input id="rfQ" type="search" placeholder="団体名・地域で絞り込み" aria-label="レポートを絞り込む検索" value="'+esc(f.q)+'">'+
+    '<input id="rfQ" type="search" placeholder="名前・地域で絞り込み" aria-label="レポートを絞り込む検索" value="'+esc(f.q)+'">'+
     '<div class="row"><select id="rfPref" aria-label="都道府県で絞り込み">'+prefOpts+'</select>'+
     '<select id="rfStatus" aria-label="活動状況で絞り込み">'+
     '<option value="all">活動状況：すべて</option><option value="活動中">活動中</option>'+
@@ -4827,7 +4828,7 @@ function showEventList(opts){
       state.eventView==="calendar"?"イベントカレンダー":"イベント一覧")+
     '<p class="sub">'+EVENTS.length+'件（開催予定'+up+'／開催済み'+past+'／中止'+cancel+
     '）。2026年9月15日〜2027年3月開催分、'+EV_BASE.replace(/-/g,"/")+'時点。'+
-    'うち'+linked+'件は収録団体に紐付け。期間と締切は見出しに表示します。</p>'+
+    'うち'+linked+'件は収録コミュニティに紐付け。期間と締切は見出しに表示します。</p>'+
     '<div class="btnrow"><span class="viewseg" role="group" aria-label="イベントの表示方法">'+
     '<button id="evViewList" aria-pressed="'+(state.eventView==="list")+'">一覧</button>'+
     '<button id="evViewCal" aria-pressed="'+(state.eventView==="calendar")+'">カレンダー</button>'+
@@ -4933,8 +4934,8 @@ function doSearch(q){
       act:function(){setCtx();selectMuni(u.pref,u.name);}});}});
   GROUPS.forEach(function(g){
     if(hit(g.name)||hit(g.alias)||hit(g.area)||hit(g.type))
-      out.push({kind:"団体",label:g.name,
-        meta:prefLabel(g)+"・"+g.status+(isRelated(g)?"・関連団体":""),
+      out.push({kind:"コミュニティ",label:g.name,
+        meta:prefLabel(g)+"・"+g.status+(isRelated(g)?"・関連コミュニティ":""),
         act:function(){setCtx();showGroup(g.id);}});});
   sortEvents(EVENTS).forEach(function(ev){
     if(hit(ev.event_name)||hit(ev.organizer)){
@@ -4946,7 +4947,7 @@ function doSearch(q){
         act:function(){setCtx();showEventDetail(ev);}});}});
   out=out.slice(0,20);
   suggest.innerHTML='<button class="suggest-all" data-all="1">「'+esc(q)+
-    '」の検索結果をすべて見る（団体・イベント・レポート）</button>'+
+    '」の検索結果をすべて見る（コミュニティ・イベント・レポート）</button>'+
     (out.length?out.map(function(o,i){
       return '<button data-i="'+i+'"><span class="kind">'+o.kind+'</span><span>'+
         esc(o.label)+' <span class="meta">'+esc(o.meta)+'</span></span></button>';
@@ -4970,14 +4971,14 @@ document.addEventListener("click",function(e){
 (function(){
   var n=nationalGroups().length,b=document.getElementById("nationalMapBtn");
   b.querySelector(".nat-count").textContent=n;
-  b.setAttribute("aria-label","全国・広域の団体"+n+"件の一覧を表示");
+  b.setAttribute("aria-label","全国・広域のコミュニティ"+n+"件の一覧を表示");
 })();
 /* header stats */
 var c=counts(GROUPS);
 document.getElementById("stats").innerHTML=
-  '<span class="stat">団体 <b>'+GROUPS.length+'</b>件（活動中'+c["活動中"]+
+  '<span class="stat">コミュニティ <b>'+GROUPS.length+'</b>件（活動中'+c["活動中"]+
   '／不明'+c["不明"]+'／終了'+c["終了"]+'）</span>'+
-  '<span class="stat">うち関連団体 <b>'+GROUPS.filter(isRelated).length+'</b>件</span>'+
+  '<span class="stat">うち関連コミュニティ <b>'+GROUPS.filter(isRelated).length+'</b>件</span>'+
   '<span class="stat">イベント <b>'+EVENTS.length+'</b>件（開催予定'+
   EVENTS.filter(function(e){return e.status==="開催予定";}).length+'）</span>';
 /* 右ペインの高さを地図カードに合わせ、内容はペイン内スクロールに収める（デスクトップ） */
