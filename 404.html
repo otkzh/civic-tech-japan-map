@@ -31,11 +31,14 @@
   --active:#0e7c6b; --active-bg:#dff2ec; --dormant:#b7791f; --dormant-bg:#f7ecd4;
   --ended:#7a858c; --ended-bg:#e8ecec; --accent:#0b5563; --sea:#d2e5e1;
   --map-land:#f7faf8; --map-line:#7fa398;
+  --footer-h:63px; /* 下部固定フッタの高さ。JSが実測値で上書きする */
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  /* 内容が短い画面でもフッタが下端に来るよう縦flexにする。
+     下部のセーフエリア余白はフッタ側で確保する */
+  display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 button,input,select{font:inherit;color:inherit}
 button{min-height:36px;cursor:pointer}
 h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;margin:0}
@@ -66,7 +69,7 @@ header p{margin:6px 0 0;color:var(--sub);font-size:13.5px;line-height:1.6;max-wi
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13.5px}
 .chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-.layout{max-width:1440px;margin:0 auto;padding:8px 20px 28px;display:grid;
+.layout{max-width:1440px;margin:0 auto;padding:8px 20px 10px;display:grid;
   grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);gap:16px;align-items:start;
   transition:grid-template-columns .3s ease}
 .mapcard{background:var(--sea);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:sticky;top:12px}
@@ -103,7 +106,10 @@ header p{margin:6px 0 0;color:var(--sub);font-size:13.5px;line-height:1.6;max-wi
 .layerseg button#layerEvents[aria-pressed="true"]{background:#c2511f}
 #statusChips.disabled{opacity:.4;pointer-events:none}
 .mapwrap{position:relative}
-svg#map{display:block;width:100%;height:min(72vh,760px);touch-action:none;cursor:grab;transition:height .3s ease;
+svg#map{display:block;width:100%;height:min(72vh,760px);
+  /* 短い画面では地図カードの下端が固定フッタに潜らないよう頭打ちにする */
+  height:max(300px,min(72vh,760px,calc(100dvh - var(--footer-h,63px) - 140px)));
+  touch-action:none;cursor:grab;transition:height .3s ease;
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
 .layout.map-small{grid-template-columns:minmax(0,.72fr) minmax(340px,1.5fr)}
 .layout.map-small svg#map{height:min(46vh,480px)}
@@ -142,7 +148,10 @@ svg#map:active{cursor:grabbing}
   box-shadow:0 1px 4px rgba(23,36,43,.3);pointer-events:none}
 .inset .inset-marker i{font-style:normal}
 /* イベントも団体と同じ丸数字（色だけ橙で区別） */
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:400px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;min-height:400px;
+  /* 下部固定フッタ分の余白をペイン末尾に確保し、最後の内容がフッタに遮られないようにする */
+  padding:18px 18px calc(18px + var(--footer-h,63px));
+  scroll-padding-bottom:calc(var(--footer-h,63px) + 12px)}
 .panel h2{font-size:22px;line-height:1.35}
 .panel .sub{color:var(--sub);font-size:13px;margin-top:4px;line-height:1.6}
 .overview{font-size:14.5px;line-height:1.85;margin:14px 0}
@@ -155,6 +164,42 @@ svg#map:active{cursor:grabbing}
 .bar i{display:block;height:100%}
 .bar .b-active{background:var(--active)} .bar .b-dormant{background:var(--dormant)} .bar .b-ended{background:var(--ended)}
 h3.sec{font-size:16px;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+/* トップページ右ペイン：概要を主役にし、タグ・イベント・都道府県表は畳む */
+.home-bar-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;
+  color:var(--sub);font-size:12.5px;line-height:1.5}
+.home-bar-legend .dot{margin-right:5px}
+.home-actions{margin-top:12px}
+.home-tags{margin:2px 0 10px}
+.group-tags.home-tags button{font-size:13.5px;padding:5px 13px;min-height:36px}
+.home-ev-list{border-top:1px solid var(--line);margin-top:8px}
+.home-ev{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 12px;
+  width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid var(--line);padding:9px 4px;min-height:44px}
+.home-ev:hover{background:var(--active-bg)}
+.home-ev-date{color:var(--accent);font-weight:800;font-size:13px;
+  line-height:1.5;white-space:nowrap;padding-top:1px}
+.home-ev-main{min-width:0}
+.home-ev-title{display:block;font-weight:700;font-size:14.5px;
+  line-height:1.45;overflow-wrap:anywhere}
+.home-ev-place{display:block;color:var(--sub);font-size:12.5px;
+  line-height:1.5;margin-top:1px;overflow-wrap:anywhere}
+@media (max-width:560px){
+  .home-ev{grid-template-columns:84px minmax(0,1fr);gap:4px 9px;padding:8px 2px}
+  .home-ev-date{font-size:12px}
+}
+.home-fold{margin-top:22px;border-top:2px solid var(--line)}
+.home-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;
+  gap:8px;padding:10px 2px;min-height:44px;
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+  font-size:16px;font-weight:700;line-height:1.4}
+.home-fold>summary::-webkit-details-marker{display:none}
+.home-fold>summary::after{content:"▸";margin-left:auto;color:var(--accent);font-size:13px}
+.home-fold[open]>summary::after{content:"▾"}
+.home-fold>summary .n{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  font-size:12px;color:var(--sub);font-weight:400;white-space:nowrap}
+.home-fold table.rank{margin-bottom:4px}
+.home-ev:focus-visible,.home-fold>summary:focus-visible{
+  outline:3px solid #7fc4ae;outline-offset:2px}
 .gcard{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);
   border-radius:12px;padding:12px 14px;margin-bottom:9px}
 .gcard:hover{border-color:var(--accent)}
@@ -379,7 +424,15 @@ dl.report dd{margin:5px 0 0;font-size:14.5px;line-height:1.8;white-space:pre-wra
 .evsrc{color:var(--sub)}
 @media (max-width:560px){.evcard{gap:10px;padding:12px}.evdate{flex-basis:50px}
   .evdate .md{font-size:16px}}
-footer{max-width:1440px;margin:0 auto;padding:0 20px 36px;color:var(--sub);font-size:12.5px;line-height:1.8}
+/* フッタは画面下部に張り付くバー。スクロールしても常に見え、内容は
+   その下を通過する。「データについて」を開くとバーが上へ伸びて重なる
+   ので、本文はバー内のスクロールに収める */
+footer{position:sticky;bottom:0;z-index:60;margin-top:auto;background:var(--bg);
+  border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;line-height:1.6}
+.footer-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:8px 18px;
+  padding:8px 20px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer:has(details.about[open]){box-shadow:0 -12px 32px rgba(23,36,43,.18)}
+footer:has(details.about[open]) .footer-inner{align-items:flex-start}
 details.about{margin-top:8px}
 details.about summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600;
   list-style:none;display:inline-flex;align-items:center;gap:5px;padding:2px 0}
@@ -387,16 +440,19 @@ details.about summary::-webkit-details-marker{display:none}
 details.about summary::after{content:"▸";font-size:11px}
 details.about[open] summary::after{content:"▾"}
 details.about .about-body{margin-top:6px;color:var(--sub);font-size:13px;line-height:1.75;max-width:900px}
-footer details.about{margin-top:0}
+footer details.about{margin-top:0;flex:1 1 auto;min-width:0}
 footer details.about summary{font-size:12.5px}
-footer details.about .about-body{max-width:none;font-size:12.5px;line-height:1.8}
-footer .footer-brand{display:flex;align-items:center;gap:12px;margin-top:12px}
-footer .neotora-video{width:72px;height:72px;border-radius:16px;object-fit:cover;flex:0 0 auto;background:var(--panel)}
+footer details.about .about-body{max-width:none;font-size:12.5px;line-height:1.8;
+  max-height:min(52dvh,540px);overflow-y:auto;padding-right:8px;overscroll-behavior:contain}
+footer .footer-brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+footer .neotora-video{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:var(--panel)}
 footer .repo-link{margin:0}
 @media (min-width:901px){
-  /* 右ペインは地図カードと同高（JSで同期）にして内部スクロール */
+  /* 右ペインは下部固定フッタの直上まで伸ばし、内容はペイン内スクロール */
   .panel{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
-    position:sticky;top:12px;min-height:0}
+    position:sticky;top:12px;min-height:280px;
+    height:calc(100vh - 12px - var(--footer-h,63px) - 10px);
+    height:calc(100dvh - 12px - var(--footer-h,63px) - 10px)}
 }
 /* 固有URL・検索・地図フォーカス */
 .share-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
@@ -456,10 +512,7 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
 .tag-cat h3{font-size:16px;padding-bottom:6px;border-bottom:2px solid var(--line)}
 .tag-cat h3 .n{font-size:12px;color:var(--sub);font-weight:400;margin-left:6px}
 .tag-cat .tag-cloud{margin:8px 0 0}
-.tag-home-cat{margin-top:14px}
-.tag-home-cat h4{margin:0;font-size:13px;color:var(--sub);
-  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif}
-.tag-home-cat .tag-cloud{margin:4px 0 0}
+
 /* レポート一覧：ランダム閲覧・並び順・既読の表示切替 */
 .report-tools{border:1px solid #bcd8d0;background:#eef6f3;border-radius:12px;
   padding:12px;margin:12px 0;min-width:0}
@@ -489,15 +542,17 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
   border-radius:8px;padding:5px 13px;font-weight:700;font-size:13px;min-height:32px}
 #suggest .suggest-all{font-weight:700;color:var(--accent);background:var(--active-bg)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);z-index:80;
-  bottom:max(calc(env(safe-area-inset-bottom,0px) + 18px),calc(var(--bottom-padding,0px) + 18px));
+  bottom:calc(var(--footer-h,63px) + 14px);
   background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px;font-size:13.5px;
   box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s;
   max-width:92vw;text-align:center;line-height:1.6}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 @media (max-width:900px){
-  .layout{grid-template-columns:minmax(0,1fr);padding:8px 12px 24px}
-  header,.controls,footer{padding-left:12px;padding-right:12px}
+  .layout{grid-template-columns:minmax(0,1fr);padding:8px 12px 10px}
+  header,.controls{padding-left:12px;padding-right:12px}
+  .footer-inner{padding-left:12px;padding-right:12px;gap:8px 12px}
+  footer .neotora-video{width:40px;height:40px;border-radius:10px}
   .mapcard{position:static}
   .layout.map-small{grid-template-columns:1fr}
   svg#map{height:52vh}
@@ -508,7 +563,13 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
   .maptools .crumb{font-size:14px}
   .layerseg button{padding:3px 10px}
   .maptools button{padding:3px 8px}
-  .panel{padding:14px}
+  .panel{padding:14px 14px calc(24px + var(--footer-h,63px) +
+    max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (max-width:560px){
+  /* 狭い画面では固定フッタを1〜2行に収めるため補足表記を省く
+     （版数などは「データについて」本文にもある） */
+  footer .footer-meta{display:none}
 }
 </style>
 </head>
@@ -538,6 +599,8 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
   <button class="chip" id="searchPageBtn">検索ページ</button>
   <button class="chip" id="groupsBtn">コミュニティ一覧</button>
   <button class="chip" id="reportsBtn">レポート一覧</button>
+  <button class="chip" id="topicsBtn">テーマ別一覧</button>
+  <button class="chip" id="tagsBtn">タグ一覧</button>
   <button class="chip" id="eventsBtn">イベント一覧</button>
   <button class="chip" id="calendarBtn">カレンダー</button>
 </div>
@@ -583,18 +646,20 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
 })();
 </script>
 <footer>
-<details class="about"><summary>データについて（判定基準・出典・注記）— コミュニティリスト v9（2026-12-16、367件）／イベント184件</summary><div class="about-body">
+<div class="footer-inner">
+<details class="about"><summary>データについて（判定基準・出典・注記）<span class="footer-meta"> — コミュニティリスト v9（2026-12-16、367件）／イベント184件</span></summary><div class="about-body">
   境界データ：「国土数値情報（行政区域データ）」（国土交通省）を加工して作成（geolonia/japanese-admins 経由、2026年1月1日時点の行政区域、形状を間引き・軽量化）。地図は境界ポリゴンのみで描画しており、位置は概略です。<br>
   コミュニティデータ：全国シビックテック・コミュニティリスト v9（2026-12-16、367件。活動中188／不明83／終了96。通常収録303件＋関連コミュニティ64件）。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件を追加し、追加分の活動状況・公式URL・活動地域を調査済みです。名前に「Code for」「Civictech／Civic Tech」「シビックテック」を含むものはシビックテック団体として通常収録し、団体かプロジェクトか判断が微妙なものは「関連コミュニティ」として収録しています（上部の収録区分チップで切り替えられます）。活動状況はWeb・ニュース・ブログ・SNSの発信をもとに判定したもので、「不明」は発信が確認できないコミュニティ、「終了」には最終確認が古いため終了と判定したコミュニティ（存続の可能性を否定するものではありません）を含みます。市区町村は活動地域の記載から特定できたコミュニティのみ割り当てています（推測では割り当てていません）。各コミュニティの出典は概要とレポート内に、ページタイトルとドメインで記載しています。個人名は、代表者・理事・発起人や登壇者など公開情報で氏名と役割が明記されている人のみを掲載し、一般参加者・未成年・個人の連絡先・家族など私的事情は載せない基準で全件を点検し、v8でキーパーソン・連絡先欄とレポート本文を修正しました（活動名義がある人は活動名義で表記）。<br>
   レポート：全367件に作成（平均約2,730字）。v5収録の280件は平均約3,066字で、公開情報が限られる36件は水増しせず短めにし、理由をレポート冒頭に明記しています。構成は概要／成り立ち・沿革／主な活動と代表事例／近年の動き／キーパーソンと運営体制／地域における位置づけ・他団体との関係／現状と課題・今後の見通し／出典です。v7で追加した87件は平均約1,649字で、概要／成り立ち・沿革／主な活動／近年の動き／キーパーソン／出典の構成とし、確認できていない事項は推測で埋めず本文に明記しています。追加87件は概要タブにも出典と活動状況の判定根拠を示しています。<br>
   イベントデータ：各地のシビックテック関連イベント184件（開催予定73件／開催済み110件／中止1件、2026年9月15日〜2027年3月開催分、2026年12月15日時点の調査）。うち94件は収録コミュニティ50件に紐付け、残り90件は自治体・大学などリスト外主催の関連イベントです。日時・会場・参加費など確認できなかった項目は「未確認」と表示しています。申込方法や最新の開催可否は、申込・出典リンク先で確認してください。地図の「イベント」表示では開催予定のみを市区町村の中心に橙の○で示し（会場の正確な位置ではありません）、オンラインのみの開催予定は地図に出さず件数を凡例に注記しています。複数日のイベントは見出しに「○日間 開始〜終了」、応募・申込の締切が分かるものは「締切 ○/○・あと○日」（基準日2026年12月15日時点）を表示し、カレンダーでは締切日にも赤い印を置いています。締切が確認できない応募系は「締切未確認」と明記します。
 </div></details>
 <div class="footer-brand">
-<video class="neotora-video" width="72" height="72" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="ネオトラ（待機中アニメーション）" title="ネオトラ">
+<video class="neotora-video" width="46" height="46" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="ネオトラ（待機中アニメーション）" title="ネオトラ">
 <source src="assets/neotora-idle-128.mp4" type="video/mp4">
 <source src="assets/neotora-idle-128.webm" type="video/webm">
 </video>
-<p class="repo-link">データ・ソース：<a href="https://github.com/otkzh/civic-tech-japan-map" target="_blank" rel="noopener">GitHubリポジトリ（otkzh/civic-tech-japan-map）</a></p>
+<p class="repo-link"><span class="footer-meta">データ・ソース：</span><a href="https://github.com/otkzh/civic-tech-japan-map" target="_blank" rel="noopener">GitHubリポジトリ<span class="footer-meta">（otkzh/civic-tech-japan-map）</span></a></p>
+</div>
 </div>
 <script>(function(){var nv=document.querySelector(".neotora-video");if(!nv)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){nv.removeAttribute("autoplay");nv.pause();return;}nv.muted=true;function play(){var p=nv.play();if(p&&p.catch)p.catch(function(){});}nv.addEventListener("canplay",play);if("IntersectionObserver" in window){new IntersectionObserver(function(es){if(es[0].isIntersecting)play();}).observe(nv);}document.addEventListener("visibilitychange",function(){if(!document.hidden)play();});play();})();</script>
 </footer>
@@ -2724,6 +2789,32 @@ function eventCard(ev,currentGroupName){
 function eventCardsHTML(list,currentGroupName){
   return sortEvents(list).map(function(ev){return eventCard(ev,currentGroupName);}).join("");
 }
+/* トップページ用：日付＋タイトル＋開催地だけの簡略リスト。
+   詳細・注記・申込・出典は詳細ページ／イベント一覧で見せる */
+function homeEventPlace(ev){
+  var parts=[];
+  [ev.prefecture,ev.city].forEach(function(v){
+    if(v&&v!=="未確認"&&parts.indexOf(v)<0)parts.push(v);});
+  if(ev.online===true)parts.push("オンライン");
+  return parts.length?parts.join(" "):"開催地未確認";
+}
+function homeEventListHTML(list){
+  if(!list.length)
+    return '<p class="empty">開催予定のイベントは収録されていません。</p>';
+  return '<div class="home-ev-list">'+list.map(function(ev){
+    var s=parseDT(ev.start_datetime),per=evPeriod(ev),date;
+    if(per)date=mdText(per.s)+"〜"+mdText(per.e);
+    else if(s)date=s.mo+"/"+s.d+"（"+
+      WD[new Date(Date.UTC(s.y,s.mo-1,s.d)).getUTCDay()]+"）";
+    else date="未確認";
+    return '<button class="home-ev" data-event-open="'+esc(ev.event_id)+
+      '" aria-label="'+esc(ev.event_name)+'の詳細ページを開く">'+
+      '<span class="home-ev-date">'+esc(date)+'</span>'+
+      '<span class="home-ev-main"><span class="home-ev-title">'+
+      esc(ev.event_name)+'</span><span class="home-ev-place">'+
+      esc(homeEventPlace(ev))+'</span></span></button>';
+  }).join("")+'</div>';
+}
 /* イベントカード内の関連団体ボタンは描画箇所によらずここで受ける */
 panel.addEventListener("click",function(e){
   var cp=e.target.closest("[data-copy-link]");
@@ -2769,40 +2860,48 @@ function renderHome(keepView){
   var others=GROUPS.filter(function(g){
     return !groupPrefs(g).some(function(p){return PREF_BY_NAME[p];})&&
       g.pref!=="全国"&&g.pref.indexOf("広域")!==0;}).length;
-  panel.innerHTML='<h2>日本全国の概要</h2><p class="sub">47都道府県すべてに1件以上。ほかに全国・広域のコミュニティが'+nat.length+'件、活動地域未確認・海外のコミュニティが'+others+'件あります（全'+GROUPS.length+'件、うち関連コミュニティ'+GROUPS.filter(isRelated).length+'件）。</p>'+
+  /* 右ペインは概要を主役にし、他は畳む：一覧・検索・テーマ・タグ・
+     レポートへの導線は上部ボタン行に一本化し、ここには置かない */
+  var tagList=recTagIndex().list;
+  panel.innerHTML='<h2>日本全国の概要</h2><p class="sub">47都道府県すべてに1件以上。'+
+    '全'+GROUPS.length+'件（うち関連コミュニティ'+
+    GROUPS.filter(isRelated).length+'件）で、全国・広域が'+nat.length+
+    '件、活動地域未確認・海外が'+others+'件あります。</p>'+
     barHTML(GROUPS)+
-    '<p class="overview">都道府県をタップすると、市区町村ごとにコミュニティをたどれます。地図上部の「イベント」で開催予定イベントの開催地に切り替わります。</p>'+
-    '<div class="btnrow"><button class="chip" id="natBtn2">全国・広域のコミュニティ '+nat.length+'件を見る</button>'+
-    '<button class="chip" id="groupsBtn2">コミュニティ一覧（'+GROUPS.length+'件）</button>'+
-    '<button class="chip" id="searchBtn2">検索ページ</button>'+
-    '<button class="chip" id="topicsBtn2">テーマ別一覧</button>'+
-    '<button class="chip" id="tagsBtn2">タグ一覧</button>'+
-    '<button class="chip" id="repBtn2">レポート一覧（'+Object.keys(REPORT_META).length+'件）</button></div>'+
+    '<div class="home-bar-legend">'+
+    '<span><span class="dot active"></span>活動中 '+hc["活動中"]+'</span>'+
+    '<span><span class="dot dormant"></span>不明 '+hc["不明"]+'</span>'+
+    '<span><span class="dot ended"></span>終了 '+hc["終了"]+'</span></div>'+
+    '<div class="btnrow home-actions"><button class="chip" id="natBtn2">'+
+    '全国・広域 '+nat.length+'件を見る</button></div>'+
     '<h3 class="sec">タグで探す</h3>'+
-    '<p class="sub">テーマ・活動内容のタグ'+recTagIndex().list.length+
-    '種類から、分類ごとにコミュニティの多いものを表示しています。文字の大きさは'+
-    'コミュニティの数です。タップするとそのタグのコミュニティ一覧へ進みます。</p>'+
-    tagHomeHTML()+
-    '<div class="btnrow"><button class="chip" id="tagsAllBtn">タグ一覧をすべて見る（'+
-    recTagIndex().list.length+'種類）</button></div>'+
+    '<div class="group-tags home-tags" aria-label="コミュニティの多いタグ上位8件">'+
+    tagList.slice(0,8).map(function(t){
+      return '<button data-tag="'+esc(t.name)+'" aria-label="タグ「'+
+        esc(t.name)+'」のコミュニティ'+t.count+'件一覧へ">#'+esc(t.name)+
+        '<span class="tag-count">'+t.count+'</span></button>';}).join("")+
+    '</div>'+
+    '<div class="btnrow"><button class="chip" id="tagsAllBtn">タグ一覧（'+
+    tagList.length+'種類）を見る</button></div>'+
     '<h3 class="sec">直近の開催予定イベント</h3>'+
-    '<p class="sub">'+EV_BASE.replace(/-/g,"/")+'以降に始まる直近5件。</p>'+
-    eventCardsHTML(sortEvents(EVENTS.filter(function(e){
+    '<p class="sub">'+EV_BASE.replace(/-/g,"/")+
+    '以降に始まる直近5件。タップで詳細ページへ。</p>'+
+    homeEventListHTML(sortEvents(EVENTS.filter(function(e){
       return e.status==="開催予定"&&e.start_datetime!=="未確認"&&
         e.start_datetime.slice(0,10)>=EV_BASE;})).slice(0,5))+
-    '<div class="btnrow"><button class="chip" id="evBtn2">イベント一覧をすべて見る（'+EVENTS.length+'件）</button>'+
+    '<div class="btnrow home-actions"><button class="chip" id="evBtn2">'+
+    'イベント一覧（'+EVENTS.length+'件）</button>'+
     '<button class="chip" id="calBtn2">カレンダーで見る</button></div>'+
-    '<h3 class="sec">都道府県別 件数</h3><table class="rank"><tr><th>都道府県</th><th>計</th><th>活動中</th><th>不明</th><th>終了</th></tr>'+
-    rows.map(function(r){return '<tr data-pref="'+esc(r.name)+'"><td>'+esc(r.name)+'</td><td><b>'+r.n+'</b></td><td>'+r.c["活動中"]+'</td><td>'+r.c["不明"]+'</td><td>'+r.c["終了"]+'</td></tr>';}).join("")+
-    '</table>';
+    '<details class="home-fold"><summary>都道府県別 件数'+
+    '<span class="n">47都道府県</span></summary>'+
+    '<table class="rank"><tr><th>都道府県</th><th>計</th><th>活動中</th>'+
+    '<th>不明</th><th>終了</th></tr>'+
+    rows.map(function(r){return '<tr data-pref="'+esc(r.name)+'"><td>'+
+      esc(r.name)+'</td><td><b>'+r.n+'</b></td><td>'+r.c["活動中"]+
+      '</td><td>'+r.c["不明"]+'</td><td>'+r.c["終了"]+'</td></tr>';}).join("")+
+    '</table></details>';
   document.getElementById("natBtn2").addEventListener("click",function(){openNational(true);});
-  document.getElementById("groupsBtn2").addEventListener("click",function(){showGroupList({});});
-  document.getElementById("searchBtn2").addEventListener("click",function(){showSearch({});});
-  document.getElementById("topicsBtn2").addEventListener("click",showTopicList);
-  document.getElementById("tagsBtn2").addEventListener("click",showTagList);
   document.getElementById("tagsAllBtn").addEventListener("click",showTagList);
-  document.getElementById("repBtn2").addEventListener("click",function(){
-    showReportList({reshuffle:true});});
   document.getElementById("evBtn2").addEventListener("click",function(){showEventList({view:"list"});});
   document.getElementById("calBtn2").addEventListener("click",function(){showEventList({view:"calendar"});});
   bindCards();scrollPanelToTopSoft();
@@ -3539,16 +3638,6 @@ function tagCloudHTML(list){
       'px" aria-label="タグ「'+esc(t.name)+'」のコミュニティ'+t.count+'件一覧へ">#'+
       esc(t.name)+'<span class="tag-count">'+t.count+'</span></button>';
   }).join("")+'</div>';
-}
-/* トップでは分類ごとに件数の多いタグだけを見せ、全件はタグ一覧へ */
-function tagHomeHTML(){
-  var list=recTagIndex().list;
-  return TAG_CATS.map(function(cat){
-    var inCat=list.filter(function(t){return t.cat===cat.id;});
-    if(!inCat.length)return "";
-    return '<div class="tag-home-cat"><h4>'+esc(cat.label)+
-      '（'+inCat.length+'種類）</h4>'+tagCloudHTML(inCat.slice(0,12))+'</div>';
-  }).join("");
 }
 function bindTags(root){
   if(!root)return;
@@ -4911,6 +5000,8 @@ document.getElementById("groupsBtn").addEventListener("click",function(){
   showGroupList({});});
 document.getElementById("reportsBtn").addEventListener("click",function(){
   showReportList({reshuffle:true});});
+document.getElementById("topicsBtn").addEventListener("click",showTopicList);
+document.getElementById("tagsBtn").addEventListener("click",showTagList);
 document.getElementById("eventsBtn").addEventListener("click",function(){
   showEventList({view:"list",returnTo:null});});
 document.getElementById("calendarBtn").addEventListener("click",function(){
@@ -4981,15 +5072,41 @@ document.getElementById("stats").innerHTML=
   '<span class="stat">うち関連コミュニティ <b>'+GROUPS.filter(isRelated).length+'</b>件</span>'+
   '<span class="stat">イベント <b>'+EVENTS.length+'</b>件（開催予定'+
   EVENTS.filter(function(e){return e.status==="開催予定";}).length+'）</span>';
-/* 右ペインの高さを地図カードに合わせ、内容はペイン内スクロールに収める（デスクトップ） */
-var mapcard=document.querySelector(".mapcard");
+/* フッタは下部固定バー。バーの高さをCSS変数--footer-hへ反映し、
+   デスクトップでは右ペインの下端をフッタ直上まで伸ばす。
+   ページ先頭ではヘッダ分だけペイン上端が下がるので、その分高さを
+   縮めて初期表示でもフッタがペイン内容を遮らないようにし、
+   スクロールでペインが上端に張り付くにつれて伸ばす。
+   「データについて」を開いている間はバーが上へ重なって伸びるだけにし、
+   ペインや地図の高さは変えない */
+var footerEl=document.querySelector("footer");
+var footerDetails=footerEl?footerEl.querySelector("details.about"):null;
+var closedFooterH=63;
 function syncPanelHeight(){
+  if(footerEl&&!(footerDetails&&footerDetails.open)){
+    closedFooterH=footerEl.offsetHeight;
+    document.documentElement.style.setProperty("--footer-h",closedFooterH+"px");
+  }
   if(window.innerWidth<=900){panel.style.height="";return;}
-  panel.style.height=mapcard.offsetHeight+"px";
+  var top=panel.getBoundingClientRect().top;
+  var h=Math.round(window.innerHeight-Math.max(top,12)-closedFooterH-10);
+  h=Math.max(h,200);
+  if(panel.style.height!==h+"px")panel.style.height=h+"px";
 }
 window.addEventListener("resize",function(){
   syncPanelHeight();scheduleMarkerRedraw();});
-if(window.ResizeObserver)new ResizeObserver(syncPanelHeight).observe(mapcard);
+var panelHeightTick=false;
+window.addEventListener("scroll",function(){
+  if(panelHeightTick)return;panelHeightTick=true;
+  requestAnimationFrame(function(){
+    panelHeightTick=false;syncPanelHeight();});
+},{passive:true});
+if(window.ResizeObserver&&footerEl)
+  new ResizeObserver(syncPanelHeight).observe(footerEl);
+if(window.ResizeObserver){
+  var headerEl=document.querySelector("header");
+  if(headerEl)new ResizeObserver(syncPanelHeight).observe(headerEl);
+}
 /* 固有URLで直接開かれた場合はその画面＋関連地図ビューで起動する */
 window.addEventListener("popstate",function(){
   applyRoute(parseRoute(),{fromHistory:true});});
