@@ -42,6 +42,10 @@ h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;margin:0}
 a{color:var(--accent);word-break:break-all}
 header{padding:18px 20px 10px;max-width:1440px;margin:0 auto}
 header h1{font-size:clamp(22px,3.4vw,34px);letter-spacing:.02em}
+.site-title{display:inline-block;border:0;background:none;padding:0;margin:0;
+  font:inherit;color:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;min-height:0}
+.site-title:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.site-title:focus-visible{outline:3px solid #7fc4ae;outline-offset:3px;border-radius:4px}
 header p{margin:6px 0 0;color:var(--sub);font-size:13.5px;line-height:1.6;max-width:900px}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:13px}
@@ -63,7 +67,8 @@ header p{margin:6px 0 0;color:var(--sub);font-size:13.5px;line-height:1.6;max-wi
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13.5px}
 .chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .layout{max-width:1440px;margin:0 auto;padding:8px 20px 28px;display:grid;
-  grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);gap:16px;align-items:start}
+  grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);gap:16px;align-items:start;
+  transition:grid-template-columns .3s ease}
 .mapcard{background:var(--sea);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:sticky;top:12px}
 .maptools{display:flex;gap:6px;align-items:center;padding:7px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:nowrap}
 .maptools .crumb{font-weight:700;font-size:15px;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -77,6 +82,7 @@ header p{margin:6px 0 0;color:var(--sub);font-size:13.5px;line-height:1.6;max-wi
 .mapctl .zoomstack button+button{border-top:1px solid var(--line)}
 .mapctl #resetBtn{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.04em}
 .mapctl button:active{background:var(--active-bg)}
+.mapctl button:disabled{opacity:.35;cursor:default}
 .layerseg button[aria-pressed="true"]{background:var(--accent);color:#fff}
 /* 地域の決まっていない団体への入口。件数は地図の丸数字と同じ形で示す */
 #nationalMapBtn{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent)}
@@ -97,11 +103,11 @@ header p{margin:6px 0 0;color:var(--sub);font-size:13.5px;line-height:1.6;max-wi
 .layerseg button#layerEvents[aria-pressed="true"]{background:#c2511f}
 #statusChips.disabled{opacity:.4;pointer-events:none}
 .mapwrap{position:relative}
-svg#map{display:block;width:100%;height:min(72vh,760px);touch-action:none;cursor:grab;transition:height .25s ease;
+svg#map{display:block;width:100%;height:min(72vh,760px);touch-action:none;cursor:grab;transition:height .3s ease;
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
 .layout.map-small{grid-template-columns:minmax(0,.72fr) minmax(340px,1.5fr)}
 .layout.map-small svg#map{height:min(46vh,480px)}
-@media (prefers-reduced-motion:reduce){svg#map{transition:none}}
+@media (prefers-reduced-motion:reduce){svg#map,.layout{transition:none}}
 svg#map:active{cursor:grabbing}
 .pref{stroke:var(--map-line);stroke-width:1.15;vector-effect:non-scaling-stroke;cursor:pointer}
 .pref:hover{stroke:var(--accent);stroke-width:2}
@@ -507,7 +513,7 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
 </head>
 <body>
 <header>
-  <h1>全国シビックテック団体マップ</h1>
+  <h1><button type="button" class="site-title" id="siteTitleBtn" title="トップページに戻る" aria-label="全国シビックテック団体マップ（トップページに戻る）">全国シビックテック団体マップ</button></h1>
   <p>実質的にシビックテックをしている団体・コミュニティ367件（うち「関連団体」64件）と、関連イベント184件の地図です。都道府県・市区町村をタップするか検索して、地域の概要と各団体のレポートが読めます。</p>
   <details class="about"><summary>このマップについて</summary><div class="about-body">名称を問わず、実質的にシビックテックをしていると思われる団体・コミュニティを網羅的に調査したリスト（2026年12月16日・v9）の地図です。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件（通常収録23件＋「関連団体」64件）を追加し、追加分の活動状況・公式URL・活動地域を調査しました。各団体には概要のタブと「団体レポート」があり、全367件分を作成しています（v5収録の280件は平均約3,100字、追加87件は平均約1,650字。追加87件は概要タブにも出典と判定根拠を示します）。「終了」や活動状況が「不明」の団体も含みます。各地の関連イベント184件（開催予定73件、2026年9月15日〜2027年3月開催分）も収録し、団体・都道府県に紐付けています。地図上部の「団体／イベント」で、団体の数と開催予定イベントの開催地を切り替えて表示できます。イベントは一覧のほか月表示のカレンダーでも見られ、複数日にわたる期間イベントと応募・申込の締切は見出しに明示しています。地図はドラッグで移動、ピンチやホイールで拡大縮小できます。判定基準や出典などの詳細はページ下部の「データについて」にまとめています。</div></details>
   <div class="stats" id="stats"></div>
@@ -562,6 +568,19 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
   </section>
   <section class="panel" id="panel" aria-live="polite"></section>
 </div>
+<script>
+/* 詳細ページの固有URLで直接開かれた場合は、描画前に地図を小さい状態にし、
+   読み込み直後に大きな地図から縮む動き・レイアウトのずれを避ける */
+(function(){
+  var p=(location.hash.indexOf("#/")===0?location.hash.slice(1):location.pathname);
+  if(/(^|\/)(groups\/(?!national\/)[^/]+|events\/(?!calendar\/)[^/]+)\//.test(p)){
+    document.querySelector(".layout").classList.add("map-small");
+    var b=document.getElementById("mapSizeBtn");
+    b.setAttribute("aria-pressed","true");b.textContent="大きく";
+    b.setAttribute("aria-label","地図を大きくする");
+  }
+})();
+</script>
 <footer>
 <details class="about"><summary>データについて（判定基準・出典・注記）— 団体リスト v9（2026-12-16、367件）／イベント184件</summary><div class="about-body">
   境界データ：「国土数値情報（行政区域データ）」（国土交通省）を加工して作成（geolonia/japanese-admins 経由、2026年1月1日時点の行政区域、形状を間引き・軽量化）。地図は境界ポリゴンのみで描画しており、位置は概略です。<br>
@@ -643,8 +662,12 @@ function viewOf(bbox,pad){
   var x0=X(bbox[0]),x1=X(bbox[2]),y0=Y(bbox[3]),y1=Y(bbox[1]);
   var w=x1-x0,h=y1-y0;pad=pad==null?0.04:pad;
   return {x:x0-w*pad,y:y0-h*pad,w:w*(1+pad*2),h:h*(1+pad*2)};}
-function setView(bbox,pad){view=viewOf(bbox,pad);initialView={x:view.x,y:view.y,w:view.w,h:view.h};applyView();}
-function applyView(){svg.setAttribute("viewBox",view.x+" "+view.y+" "+view.w+" "+view.h);}
+function setView(bbox,pad){mapViewReady=true;view=clampViewSize(viewOf(bbox,pad));initialView={x:view.x,y:view.y,w:view.w,h:view.h};applyView();}
+function applyView(){svg.setAttribute("viewBox",view.x+" "+view.y+" "+view.w+" "+view.h);
+  /* ズーム限界では拡大／縮小ボタンを無効化して、押しても動かない状態を見せる */
+  var zi=document.getElementById("zoomIn"),zo=document.getElementById("zoomOut");
+  if(zi)zi.disabled=view.w<=MAP_MIN_VIEW_W*1.01;
+  if(zo)zo.disabled=view.w>=MAP_MAX_VIEW_W*0.99;}
 /* SVGはpreserveAspectRatio="xMidYMid meet"で余白が入るため、画面座標との換算は
    実効スケール（px／地図単位）と余白オフセットで行う。以前は幅・高さ別々に割っており、
    縦横で移動量がずれていた。 */
@@ -657,20 +680,30 @@ function toMap(clientX,clientY,v){
   var s=viewScale(v||view);
   return {x:(v||view).x+(clientX-s.rect.left-s.ox)/s.scale,
           y:(v||view).y+(clientY-s.rect.top-s.oy)/s.scale};}
-function clampView(){
-  if(!initialView)return;
-  var minW=initialView.w/60,maxW=initialView.w*3;
-  if(view.w<minW||view.w>maxW){
-    var r=(view.w<minW?minW:maxW)/view.w,cx=view.x+view.w/2,cy=view.y+view.h/2;
-    view.w*=r;view.h*=r;view.x=cx-view.w/2;view.y=cy-view.h/2;}
-  /* 中心が初期表示の範囲から大きく外れないようにし、地図を見失わないようにする */
-  var cx2=view.x+view.w/2,cy2=view.y+view.h/2;
-  cx2=Math.max(initialView.x-initialView.w*0.7,
-       Math.min(initialView.x+initialView.w*1.7,cx2));
-  cy2=Math.max(initialView.y-initialView.h*0.7,
-       Math.min(initialView.y+initialView.h*1.7,cy2));
-  view.x=cx2-view.w/2;view.y=cy2-view.h/2;}
+/* ズームの上下限は初期表示基準ではなく絶対値で決める。
+   縮小は日本全体が見える広さ（HOME_BBOXの初期表示）まで、それ以上引けない。
+   拡大は一般的な地図のズーム14相当（経度幅360/2^14度、約2km幅）まで。
+   以前は初期表示の1/60〜3倍だったため、全国表示から44倍の広さまで引けて
+   日本が点になり、県表示からは1.6km幅まで寄れて境界しか見えなかった。 */
 var HOME_BBOX=[128.7,30.6,146.4,45.9];
+var MAP_MAX_VIEW_W=(HOME_BBOX[2]-HOME_BBOX[0])*KX*1.02;
+var MAP_MIN_VIEW_W=360/Math.pow(2,14)*KX;
+function clampViewSize(v){
+  if(v.w<MAP_MIN_VIEW_W||v.w>MAP_MAX_VIEW_W){
+    var r=(v.w<MAP_MIN_VIEW_W?MAP_MIN_VIEW_W:MAP_MAX_VIEW_W)/v.w;
+    var cx=v.x+v.w/2,cy=v.y+v.h/2;
+    v.w*=r;v.h*=r;v.x=cx-v.w/2;v.y=cy-v.h/2;}
+  return v;}
+function clampViewCenter(v){
+  /* 中心は日本列島の範囲（沖縄〜北海道）から外れないようにし、
+     パンやURLのlat/lng指定で地図を見失わないようにする */
+  var cx2=v.x+v.w/2,cy2=v.y+v.h/2;
+  cx2=Math.max(X(125.5),Math.min(X(150),cx2));
+  cy2=Math.max(Y(47.5),Math.min(Y(23.5),cy2));
+  v.x=cx2-v.w/2;v.y=cy2-v.h/2;return v;}
+function clampView(){
+  clampViewSize(view);
+  clampViewCenter(view);}
 function el(name,attrs,parent){var e=document.createElementNS(NS,name);
   for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 function ratioColor(r){ /* active ratio 0..1 -> pale to teal */
@@ -1117,8 +1150,9 @@ document.getElementById("zoomOut").addEventListener("click",function(){zoomCente
    右ペインの内容は変えない（全国の概要へ戻るのはペイン内の「← 全国に戻る」）。 */
 document.getElementById("resetBtn").addEventListener("click",function(){
   if(!initialView)return;
+  flyToken++;
   view={x:initialView.x,y:initialView.y,w:initialView.w,h:initialView.h};
-  applyView();renderMarkerLayer();clearMapQuery();
+  clampView();applyView();renderMarkerLayer();clearMapQuery();
 });
 /* 団体／イベント表示の切り替え。地図のマーカーと色だけを替え、
    県→市区町村のたどり方と右ペインの文脈は保つ。 */
@@ -1132,6 +1166,10 @@ function setMapLayer(layer){
   /* 活動状況の絞り込みは団体表示用なので、イベント表示中は無効にする */
   document.getElementById("statusChips").classList.toggle("disabled",layer==="events");
   drawMap();syncLayerQuery();
+  /* レイヤ切替はページ遷移ではないので、画面位置は動かさない。
+     以前は市区町村ページで切り替えると、モバイルで地図のツールバーから
+     下のペイン見出しまで跳んでいた */
+  scrollKeepOnce=true;
   if(layer==="events"&&state.panelKind==="muni"&&state.pref&&state.muni)
     showCityEvents(state.pref,state.muni);
   else if(layer==="groups"&&state.panelKind==="cityEvents"&&state.cityEvent){
@@ -1140,20 +1178,44 @@ function setMapLayer(layer){
   }
   /* 県表示中は、団体一覧とイベントを表示モードで出し分ける */
   else if(state.panelKind==="pref")renderPref();
+  scrollKeepOnce=false;
 }
 document.getElementById("layerGroups").addEventListener("click",function(){
   setMapLayer("groups");});
 document.getElementById("layerEvents").addEventListener("click",function(){
   setMapLayer("events");});
-/* 概要を読むときに地図を小さくして右ペインを広げるトグル */
+/* 地図の大きさ：一覧系（トップ・団体／レポート／イベント一覧・検索・
+   タグ・テーマ・都道府県／市区町村など）では大きく、詳細系（団体概要・
+   レポート・イベント詳細）では小さくして本文のスペースを広げる。
+   遷移のたびにsyncRouteから自動で切り替える。手動トグルで変えた場合は
+   その画面種別（list/detail）の好みとして覚え、次に同じ種別へ来たときも
+   手動の選択を優先する（自動切替と競合しない）。 */
 var mapSizeBtn=document.getElementById("mapSizeBtn"),layoutEl=document.querySelector(".layout");
-mapSizeBtn.addEventListener("click",function(){
-  var small=layoutEl.classList.toggle("map-small");
+var mapSizePref={list:false,detail:true}; /* true=小さく */
+var mapSizeKind="list";
+function mapKindForPath(path){
+  if(/^\/groups\/(?!national\/)[^/]+\//.test(path))return "detail";
+  if(/^\/events\/(?!calendar\/)[^/]+\//.test(path))return "detail";
+  return "list";}
+function setMapSmall(small){
+  var changed=layoutEl.classList.contains("map-small")!==small;
+  layoutEl.classList.toggle("map-small",small);
   mapSizeBtn.setAttribute("aria-pressed",small?"true":"false");
   mapSizeBtn.textContent=small?"大きく":"小さく";
   mapSizeBtn.setAttribute("aria-label",small?"地図を大きくする":"地図を小さくする");
-  /* 地図の大きさが変わるとマーカーの画面上の大きさも変わるので描き直す */
-  scheduleMarkerRedraw();setTimeout(renderMarkerLayer,300);
+  if(changed){
+    /* 地図の大きさが変わるとマーカーの画面上の大きさも変わるので、
+       サイズ遷移（.3秒）の途中と完了後に描き直す */
+    scheduleMarkerRedraw();setTimeout(renderMarkerLayer,340);
+  }
+}
+function applyMapSizeForRoute(path){
+  mapSizeKind=mapKindForPath(path);
+  setMapSmall(mapSizePref[mapSizeKind]);}
+mapSizeBtn.addEventListener("click",function(){
+  var small=!layoutEl.classList.contains("map-small");
+  mapSizePref[mapSizeKind]=small;
+  setMapSmall(small);
 });
 /* ============================================================
    固有URL（ルーティング）・検索ページ・テーマ・リンク取得
@@ -1304,7 +1366,7 @@ function alignPanelTop(){
    スクロールしたら（wheel/touchmove/キー）即座に解除する。 */
 function armTopScrollGuard(){
   topScrollGuard={key:currentScrollKey,until:Date.now()+5000,userMoved:false};
-  [0,60,350].forEach(function(ms){
+  [0,60,160,350,500,900].forEach(function(ms){
     setTimeout(settleTopScroll,ms);});
   if(window.requestAnimationFrame)
     requestAnimationFrame(function(){requestAnimationFrame(settleTopScroll);});
@@ -1329,6 +1391,25 @@ function scrollPanelToTop(){
   deferredScrollRestore=null;
   alignPanelTop();
   armTopScrollGuard();
+}
+var alignPanelOnce=false;
+/* 全国トップと都道府県ページ用。地図上の県・マーカーをタップしたときは
+   地図にとどまって次の市区町村を選べるよう画面を動かさないが、
+   ペイン内の表やチップなど見出しより下から遷移したとき（見出しが
+   画面より上にあるとき）や、固有URLで直接開いたときは見出しへ合わせる。
+   以前はどちらも合わせず、モバイルで一覧の下部から県へ進むと
+   県ページの途中（見出しが画面外）から表示されていた。 */
+function scrollPanelToTopSoft(){
+  if(scrollKeepOnce){scrollKeepOnce=false;topScrollGuard=null;
+    alignPanelOnce=false;panel.scrollTop=0;return;}
+  if(restoreScrollIfPending()){topScrollGuard=null;alignPanelOnce=false;return;}
+  deferredScrollRestore=null;
+  panel.scrollTop=0;
+  if(alignPanelOnce||panel.getBoundingClientRect().top<0){
+    alignPanelOnce=false;
+    alignPanelTop();
+    armTopScrollGuard();
+  }
 }
 function canonicalURL(path,query){
   /* 紹介用リンク。検索文脈（from等）と地図位置は含めない正規URL */
@@ -1355,6 +1436,11 @@ function syncRoute(path,query,title,opts){
     currentScrollKey=newScrollKey;
   }
   scrollRestoreArmed=false;
+  /* 一覧⇔詳細の遷移で地図の大きさを切り替える。離れる画面の
+     スクロール位置を記録した後・遷移先のスクロール（先頭表示／
+     位置復元）を適用する前に切り替えるので、復元位置は遷移先の
+     レイアウト（地図の大きさ）で合う */
+  applyMapSizeForRoute(path);
   currentRoute={path:path,query:q,title:title||"全国シビックテック団体マップ"};
   document.title=title?title+" | 全国シビックテック団体マップ"
     :"全国シビックテック団体マップ";
@@ -1395,13 +1481,16 @@ function scheduleMapQuerySync(){
     var lon=(view.x+view.w/2)/KX,lat=-(view.y+view.h/2);
     var z=Math.round(Math.log2(360/Math.max(0.01,view.w/KX)));
     replaceRouteQuery({lat:lat.toFixed(4),lng:lon.toFixed(4),
-      z:String(Math.max(4,Math.min(16,z)))});
+      z:String(Math.max(4,Math.min(14,z)))});
   },350);}
 function clearMapQuery(){replaceRouteQuery({lat:null,lng:null,z:null});}
 function syncLayerQuery(){
   replaceRouteQuery({layer:state.mapLayer==="events"?"events":null});}
 function applyMapQuery(q){
   if(!q||q.lat==null||q.lng==null)return;
+  /* URLで指定された地図位置を優先し、遷移時の自動ズームアニメーションで
+     上書きされないようにする。範囲外のlat/lng/zはclampViewで制限内へ */
+  flyToken++;mapViewReady=true;
   var lat=parseFloat(q.lat),lng=parseFloat(q.lng),z=parseFloat(q.z||"10");
   if(isNaN(lat)||isNaN(lng))return;
   var lonSpan=360/Math.pow(2,isNaN(z)?10:z);
@@ -1466,9 +1555,11 @@ function bindSearchBack(){
     showSearch(params,{restoreScroll:true});});}
 
 /* ---- 地図フォーカス ---- */
-var flyToken=0;
+var flyToken=0,mapViewReady=false;
 function flyTo(target){
+  clampViewSize(target);
   var token=++flyToken;
+  mapViewReady=true;
   var start={x:view.x,y:view.y,w:view.w,h:view.h};
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){
     view=target;applyView();renderMarkerLayer();return;}
@@ -1483,6 +1574,55 @@ function flyTo(target){
     if(k<1)requestAnimationFrame(frame);else renderMarkerLayer();
   }
   requestAnimationFrame(frame);}
+/* 遷移先が今の表示範囲に収まっていて倍率も大きく変わらないときは、
+   自動ズームし直さない（同じ市区町村の団体間、概要↔イベント、
+   一覧へ戻る等の同地域遷移で地図が無駄に寄ったり引いたりしない）。
+   読者が手動で寄せた倍率もこの範囲では保たれる。
+   団体・イベント詳細と市区町村ページでは、判定は遷移先の範囲の中心
+   ではなくピン（市区町村の中心）の位置で行う。以前は範囲の中心で
+   判定していたため、ピンに寄せて手動拡大した状態で同じ市の団体へ
+   進むと、市の範囲の中心が表示範囲の内側判定から外れて、市の
+   初期表示まで数倍引き直されていた。ピンが表示範囲内なら倍率も
+   中心もそのまま、範囲外なら倍率を保ったままパンだけして見せる。
+   今の表示が遷移先よりずっと広いとき（全国表示から団体詳細など）
+   だけ、遷移先の範囲まで寄せる。 */
+function maybeFlyTo(target,mode,anchor){
+  clampViewSize(target);
+  if(!mapViewReady){
+    /* 初期表示前（固有URLで直接開いた場合）はアニメーションせずその範囲へ */
+    flyToken++;mapViewReady=true;
+    view={x:target.x,y:target.y,w:target.w,h:target.h};
+    clampView();applyView();renderMarkerLayer();return;}
+  var ratio=view.w/target.w;
+  if(anchor&&ratio<=2.2){
+    var ax=X(anchor[0]),ay=Y(anchor[1]);
+    var fx=(ax-view.x)/view.w,fy=(ay-view.y)/view.h;
+    /* ピンが端に張り付いていなければ、倍率も中心も動かさない */
+    if(fx>=0.08&&fx<=0.92&&fy>=0.08&&fy<=0.92){
+      flyToken++;renderMarkerLayer();return;}
+    /* 範囲外（または端）なら、倍率を保ってパンだけする。
+       近ければ最小限の移動で内側へ入れ、遠ければ中心に置く */
+    var nx=view.x,ny=view.y;
+    if(fx<-0.75||fx>1.75)nx=ax-view.w/2;
+    else if(fx<0.2)nx=ax-view.w*0.2;
+    else if(fx>0.8)nx=ax-view.w*0.8;
+    if(fy<-0.75||fy>1.75)ny=ay-view.h/2;
+    else if(fy<0.2)ny=ay-view.h*0.2;
+    else if(fy>0.8)ny=ay-view.h*0.8;
+    flyTo(clampViewCenter({x:nx,y:ny,w:view.w,h:view.h}));
+    return;
+  }
+  if(!anchor){
+    /* 県・全国・ヒット地点の範囲など、範囲そのものが遷移先のときは、
+       その範囲が今の表示に収まっていて倍率も大きく変わらない場合だけ保つ。
+       収まっていなければ、範囲全体が見える位置・倍率へ移動する */
+    var fits=target.x>=view.x-view.w*0.02&&target.y>=view.y-view.h*0.02&&
+      target.x+target.w<=view.x+view.w*1.02&&
+      target.y+target.h<=view.y+view.h*1.02;
+    if(fits&&ratio<=2.2){
+      flyToken++;renderMarkerLayer();return;}
+  }
+  flyTo(target);}
 function bboxAround(c,lonSpan,latSpan){
   return [c[0]-lonSpan/2,c[1]-latSpan/2,c[0]+lonSpan/2,c[1]+latSpan/2];}
 function cityBBox(pref,city){
@@ -1502,13 +1642,15 @@ function setMapLayerSilent(layer){
   document.getElementById("layerEvents").setAttribute("aria-pressed",
     layer==="events"?"true":"false");
   document.getElementById("statusChips").classList.toggle("disabled",layer==="events");}
-function focusPrefMap(pref){
+function focusPrefMap(pref,detailAnchor){
   focusState={kind:"pref",pref:pref};
   mapPref=pref;
   var p=PREF_BY_NAME[pref];
-  var target=viewOf(pref==="沖縄県"?[127.5,25.98,128.42,26.98]:p.view,0.05);
+  var target=clampViewSize(viewOf(pref==="沖縄県"?[127.5,25.98,128.42,26.98]:p.view,0.05));
   initialView={x:target.x,y:target.y,w:target.w,h:target.h};
-  drawMap();flyTo(target);}
+  /* 団体・イベント詳細（市区町村未特定で県の中心にピンを置く場合）は
+     ピンの位置で保持判定し、県ページ自体は県の範囲で判定する */
+  drawMap();maybeFlyTo(target,"pref",detailAnchor||null);}
 function focusCityMap(pref,city,kind,label){
   var u=unitFor(pref,city);
   focusState={kind:kind||"city",pref:pref,city:city,
@@ -1528,7 +1670,7 @@ function focusCityMap(pref,city,kind,label){
       Math.max(spanY*1.7,0.26)),0.03);
   }else if(u)target=viewOf(bboxAround(u.c,0.4,0.3),0.05);
   else target=base;
-  drawMap();flyTo(target);
+  drawMap();maybeFlyTo(target,"city",u?u.c:null);
   return u;}
 function focusJapanMap(points){
   focusState=points&&points.length?{kind:"points",points:points}:null;
@@ -1545,8 +1687,9 @@ function focusJapanMap(points){
   }else if(points&&points.length===1){
     target=viewOf(bboxAround(points[0].c,0.5,0.38),0.05);
   }else target=viewOf(HOME_BBOX,0.01);
+  clampViewSize(target);
   initialView={x:target.x,y:target.y,w:target.w,h:target.h};
-  drawMap();flyTo(target);}
+  drawMap();maybeFlyTo(target,"japan");}
 function groupLocation(g){
   if(g.pref==="全国"||g.pref.indexOf("広域")===0)
     return {kind:"national",note:"全国・広域の団体のため、地図は日本全体を表示しています。"};
@@ -1562,7 +1705,7 @@ function groupLocation(g){
   }
   var p=PREF_BY_NAME[groupPrefs(g)[0]];
   if(p)return {kind:"pref",pref:p.name,c:p.c,
-    note:"市区町村が特定できていないため、地図は"+p.name+"全体を表示しています。"};
+    note:"市区町村が特定できていないため、地図のピンは"+p.name+"の中心です。団体の所在地の正確な位置ではありません。"};
   if(g.pref&&g.pref.indexOf("海外")===0)
     return {kind:"national",note:"海外（"+g.pref.replace(/^海外（|）$/g,"")+"）の団体のため、地図は日本全体を表示しています。"};
   return {kind:"national",note:"活動地域が特定できていないため、地図は日本全体を表示しています。"};}
@@ -1571,7 +1714,7 @@ function focusGroupMap(g){
   var loc=groupLocation(g);
   if(loc.kind==="city")focusCityMap(loc.pref,loc.city,"group",g.name);
   else if(loc.kind==="pref"){
-    focusPrefMap(loc.pref);
+    focusPrefMap(loc.pref,loc.c);
     focusState={kind:"group",pref:loc.pref,c:loc.c,label:g.name};
     renderMarkerLayer();
   }else focusJapanMap(null);
@@ -1592,7 +1735,7 @@ function focusEventMap(ev){
   if(loc.kind==="city"){
     setMapLayerSilent("events");
     if(loc.approx){
-      focusPrefMap(loc.pref);
+      focusPrefMap(loc.pref,loc.c);
       focusState={kind:"event",pref:loc.pref,c:loc.c,label:ev.event_name};
       renderMarkerLayer();
     }else focusCityMap(loc.pref,loc.city,"event",ev.event_name);
@@ -1751,6 +1894,8 @@ function runSearch(params){
 var searchToken=0,searchShowLimit=60;
 function showSearch(params,opts){
   opts=opts||{};
+  /* 絞り込みフォームや種別タブの操作では、画面位置を保ったまま結果だけ替える */
+  var keepPos=opts.keepScroll?{panel:panel.scrollTop,y:window.scrollY}:null;
   params=searchParamsClean(params);
   state.mode="search";state.panelKind="search";state.cityEvent=null;
   state.group=null;crumb("検索");
@@ -1816,12 +1961,12 @@ function showSearch(params,opts){
       sort:document.getElementById("sfSort").value,
       view:document.getElementById("sfView").value});}
   document.getElementById("searchForm").addEventListener("submit",function(e){
-    e.preventDefault();showSearch(collect());});
+    e.preventDefault();showSearch(collect(),{keepScroll:true});});
   ["sfStatus","sfCat","sfSort","sfView","sfFrom","sfTo","sfCity"].forEach(function(id){
     document.getElementById(id).addEventListener("change",function(){
-      showSearch(collect());});});
+      showSearch(collect(),{keepScroll:true});});});
   document.getElementById("sfPref").addEventListener("change",function(){
-    var p=collect();delete p.city;showSearch(p);});
+    var p=collect();delete p.city;showSearch(p,{keepScroll:true});});
   var token=++searchToken;
   function render(){
     if(token!==searchToken||state.panelKind!=="search")return;
@@ -1883,7 +2028,7 @@ function showSearch(params,opts){
         var p={};Object.keys(params).forEach(function(k){p[k]=params[k];});
         var t=b.getAttribute("data-search-type");
         if(t==="all")delete p.type;else p.type=t;
-        showSearch(p);});});
+        showSearch(p,{keepScroll:true});});});
     function setContext(){
       searchSavedScroll={panel:panel.scrollTop,y:window.scrollY,
         view:{x:view.x,y:view.y,w:view.w,h:view.h},
@@ -1944,12 +2089,20 @@ function showSearch(params,opts){
       panel.scrollTop=searchSavedScroll.panel;
       window.scrollTo(0,searchSavedScroll.y);
     }
-    if(opts.restoreScroll)reapplyDeferredScroll();
+    if(opts.restoreScroll&&searchSavedScroll)reapplyDeferredScroll();
+    else settleTopScroll();
   }
   if(params.q&&!allReportsLoaded){
     loadAllReports(render);
   }else render();
-  if(opts.restoreScroll)restoreScrollIfPending();
+  /* 戻る操作でも復元先（保存済み位置）がない場合は先頭から表示する。
+     ハッシュURLを直接開いた／貼り付けた場合がこれに当たる */
+  if(opts.restoreScroll&&(pendingScrollRestore||searchSavedScroll))
+    restoreScrollIfPending();
+  else if(keepPos){
+    topScrollGuard=null;deferredScrollRestore=null;
+    panel.scrollTop=keepPos.panel;window.scrollTo(0,keepPos.y);
+  }
   else scrollPanelToTop();
 }
 
@@ -1958,7 +2111,15 @@ function showGroupList(opts){
   opts=opts||{};
   state.mode="groups";state.panelKind="groups";state.cityEvent=null;
   state.group=null;crumb("団体一覧");
-  focusState=null;mapPref=null;
+  focusState=null;
+  /* 地図は今の表示範囲・倍率のまま文脈として残す（他の一覧と同じ）。
+     以前はmapPrefだけ全国に切り替えて描き直さなかったため、絞り込み
+     チップを押した瞬間に全国の境界へ差し替わっていた。
+     都道府県指定のURL（/groups/?pref=11）ではその県を映す */
+  var prefOpt=opts.pref?PREFS.filter(function(p){
+    return p.code===opts.pref;})[0]:null;
+  if(prefOpt)focusPrefMap(prefOpt.name);
+  else if(mapViewReady)drawMap();
   var q={};if(statusQuery())q.status=statusQuery();
   if(catQuery())q.cat=catQuery();
   if(opts.pref)q.pref=opts.pref;
@@ -2215,6 +2376,8 @@ function applyRoute(route,opts){
       else showGroupList({});
     }
     else if(seg[0]==="pref"&&seg[1]){
+      /* 固有URLで直接開いた県ページは見出しから表示する（戻る操作では復元優先） */
+      if(opts.initial)alignPanelOnce=true;
       var code=seg[1].slice(0,2);
       var pref=PREFS.filter(function(p){return p.code===code;})[0];
       if(!pref)renderHome();
@@ -2265,6 +2428,12 @@ function applyRoute(route,opts){
   /* 現在ルートを実URLに合わせて記録し直す（pushはしない） */
   currentRoute={path:path,query:q,title:document.title};
   applyMapQuery(q);
+  if(!mapViewReady){
+    /* 一覧・検索・オンラインイベント等の固有URLで直接開いた場合も、
+       地図が未描画のままにならないよう全国表示で描く */
+    mapPref=null;focusState=null;
+    setView(HOME_BBOX,0.01);drawMap();
+  }
 }
 
 /* panel rendering */
@@ -2635,9 +2804,20 @@ function renderHome(keepView){
     showReportList({reshuffle:true});});
   document.getElementById("evBtn2").addEventListener("click",function(){showEventList({view:"list"});});
   document.getElementById("calBtn2").addEventListener("click",function(){showEventList({view:"calendar"});});
-  bindCards();restoreScrollIfPending();
+  bindCards();scrollPanelToTopSoft();
 }
 function goHome(){armScrollRestore();renderHome();}
+/* サイトタイトル：どの画面からでもトップページの先頭へ戻る。
+   「全国に戻る」と違いスクロール位置は復元せず、ページ最上部から表示する。
+   地図の大きさはrenderHome内のsyncRouteで一覧系の大きさに戻る */
+function goTop(){
+  var sg=document.getElementById("suggest");
+  if(sg)sg.style.display="none";
+  if(state.panelKind!=="home")renderHome();
+  topScrollGuard=null;deferredScrollRestore=null;pendingScrollRestore=null;
+  panel.scrollTop=0;window.scrollTo(0,0);
+}
+document.getElementById("siteTitleBtn").addEventListener("click",goTop);
 function selectPref(name){
   state.mode="pref";state.panelKind="pref";state.cityEvent=null;
   state.pref=name;state.muni=null;state.group=null;crumb(name);
@@ -2689,7 +2869,7 @@ function renderPref(){
   var peb=document.getElementById("prefEvBtn");
   if(peb)peb.addEventListener("click",function(){
     showEventList({pref:name,status:"all",returnTo:{mode:"pref",pref:name}});});
-  bindCards();restoreScrollIfPending();
+  bindCards();scrollPanelToTopSoft();
 }
 function selectMuni(pref,muni){
   state.mode="pref";state.panelKind="muni";state.cityEvent=null;state.pref=pref;
@@ -4086,7 +4266,7 @@ function renderGroupTab(g){
     return;
   }
   if(state.groupTab!=="report"){
-    if(!seenGroups[g.id]){seenGroups[g.id]=1;saveReadState();}
+    seenGroups[g.id]=1;saveReadState();
     var srcs=[g.src,g.src2].filter(Boolean).join("\n").replace(/；/g,"\n");
     var lead="";
     if(!g.intro){
@@ -4151,8 +4331,9 @@ function renderGroupTab(g){
       if(pendingSection){
         var secEl=document.getElementById("sec-"+pendingSection);
         deferredScrollRestore=null;topScrollGuard=null;
-        if(secEl)secEl.scrollIntoView({behavior:"auto",block:"start"});
         pendingSection=null;
+        if(secEl)secEl.scrollIntoView({behavior:"auto",block:"start"});
+        else{alignPanelTop();armTopScrollGuard();}
       }else{reapplyDeferredScroll();settleTopScroll();
         setTimeout(settleTopScroll,60);}
     }catch(e){fail();}
@@ -4224,8 +4405,17 @@ function showGroup(id,tab){
       var gs=document.getElementById("groupShare");
       if(gs)gs.innerHTML=shareRowHTML(groupPath(g,state.groupTab),{},g.name);
       renderGroupTab(g);scrollPanelToTop();});});
+  var hadSection=!!pendingSection&&state.groupTab==="report";
   renderGroupTab(g);
-  scrollPanelToTop();
+  /* 節アンカー付き遷移では先頭へ戻さない。レポートがキャッシュ済みだと
+     renderGroupTab内で同期的に節へ移動済みで、ここで先頭へ合わせると
+     アンカーが効かなくなる（未キャッシュの非同期読み込み時だけ効いていた） */
+  if(hadSection){
+    topScrollGuard=null;deferredScrollRestore=null;
+  }else{
+    pendingSection=null;
+    scrollPanelToTop();
+  }
 }
 /* 団体レポート一覧：ランダム閲覧・並び順・既読の表示切替つき。
    デフォルトは既読を隠し、未読をランダム順に並べる（開くたび順序が変わる。
@@ -4597,6 +4787,8 @@ function renderEventCards(){
 }
 function showEventList(opts){
   opts=opts||{};
+  /* 一覧／カレンダー切替や絞り込みリセットでは画面位置を保つ */
+  var keepPos=opts.keepScroll?{panel:panel.scrollTop,y:window.scrollY}:null;
   var f=state.eventFilters;
   if(opts.q!=null)f.q=opts.q;
   if(opts.pref!=null)f.pref=opts.pref;
@@ -4665,13 +4857,18 @@ function showEventList(opts){
   pEl.addEventListener("change",function(){f.pref=pEl.value;renderEventCards();});
   oEl.addEventListener("change",function(){f.online=oEl.value;renderEventCards();});
   document.getElementById("evReset").addEventListener("click",function(){
-    showEventList({q:"",pref:"all",status:"開催予定",online:"all"});});
+    showEventList({q:"",pref:"all",status:"開催予定",online:"all",
+      keepScroll:true});});
   document.getElementById("evViewList").addEventListener("click",function(){
-    if(state.eventView!=="list")showEventList({view:"list"});});
+    if(state.eventView!=="list")showEventList({view:"list",keepScroll:true});});
   document.getElementById("evViewCal").addEventListener("click",function(){
-    if(state.eventView!=="calendar")showEventList({view:"calendar"});});
+    if(state.eventView!=="calendar")
+      showEventList({view:"calendar",keepScroll:true});});
   renderEventCards();
-  scrollPanelToTop();
+  if(keepPos){
+    topScrollGuard=null;deferredScrollRestore=null;
+    panel.scrollTop=keepPos.panel;window.scrollTo(0,keepPos.y);
+  }else scrollPanelToTop();
 }
 /* controls */
 function refreshAfterFilter(){
@@ -4726,7 +4923,7 @@ function doSearch(q){
   function setCtx(){pendingContext={from:"search",q:q};}
   PREFS.forEach(function(p){if(hit(p.name)||hit(PREF_SLUG[p.name]||""))
     out.push({kind:"都道府県",label:p.name,meta:byPref(p.name).length+"件",
-      act:function(){setCtx();selectPref(p.name);}});});
+      act:function(){setCtx();alignPanelOnce=true;selectPref(p.name);}});});
   recTagIndex().list.forEach(function(t){if(hit(t.name))
     out.push({kind:"タグ",label:"#"+t.name,meta:t.count+"件",
       act:function(){showTag(t.name);}});});
