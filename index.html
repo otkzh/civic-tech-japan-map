@@ -625,7 +625,7 @@ mark{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
 html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
 /* 出典はURL文字列ではなく「ページタイトル（ドメイン）」で表示する */
 .report-body li a,.src-link{word-break:normal;overflow-wrap:anywhere}
-.src-domain{color:var(--sub);font-size:.92em}
+.src-domain,.src-provider{color:var(--sub);font-size:.92em}
 .city-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .city-chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;
   padding:4px 12px;font-size:13px;min-height:32px}
@@ -745,6 +745,7 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
 <details class="about"><summary>データについて（判定基準・出典・注記）<span class="footer-meta"> — コミュニティリスト v9（2026-12-16、367件）／イベント184件</span></summary><div class="about-body">
   境界データ：「国土数値情報（行政区域データ）」（国土交通省）を加工して作成（geolonia/japanese-admins 経由、2026年1月1日時点の行政区域、形状を間引き・軽量化）。地図は境界ポリゴンのみで描画しており、位置は概略です。<br>
   コミュニティデータ：全国シビックテック・コミュニティリスト v9（2026-12-16、367件。活動中188／不明83／終了96。通常収録303件＋関連コミュニティ64件）。v5の280件に、Code for Japan公式Web・Blogとシビックテックフォーラム過去開催から抽出した87件を追加し、追加分の活動状況・公式URL・活動地域を調査済みです。名前に「Code for」「Civictech／Civic Tech」「シビックテック」を含むものはシビックテック団体として通常収録し、団体かプロジェクトか判断が微妙なものは「関連コミュニティ」として収録しています（上部の収録区分チップで切り替えられます）。活動状況はWeb・ニュース・ブログ・SNSの発信をもとに判定したもので、「不明」は発信が確認できないコミュニティ、「終了」には最終確認が古いため終了と判定したコミュニティ（存続の可能性を否定するものではありません）を含みます。市区町村は活動地域の記載から特定できたコミュニティのみ割り当てています（推測では割り当てていません）。各コミュニティの出典は概要とレポート内に、ページタイトルとドメインで記載しています。個人名は、代表者・理事・発起人や登壇者など公開情報で氏名と役割が明記されている人のみを掲載し、一般参加者・未成年・個人の連絡先・家族など私的事情は載せない基準で全件を点検し、v8でキーパーソン・連絡先欄とレポート本文を修正しました（活動名義がある人は活動名義で表記）。<br>
+  サーバ会社情報：コミュニティの公式Webリンクには、2026年12月18日時点のDNS解決（IPアドレス・逆引き（PTR）・CNAME）からサーバ会社・ホスティングサービスが確定できた157件についてのみ、ドメインの後に会社名等を添えています。確定できなかったものとSNSリンクには付けていません。「Cloudflare経由」「Amazon CloudFront経由」などはCDN経由でオリジンサーバが不明なため、その旨の表記にしています。<br>
   レポート：全367件に作成（平均約2,730字）。v5収録の280件は平均約3,066字で、公開情報が限られる36件は水増しせず短めにし、理由をレポート冒頭に明記しています。構成は概要／成り立ち・沿革／主な活動と代表事例／近年の動き／キーパーソンと運営体制／地域における位置づけ・他団体との関係／現状と課題・今後の見通し／出典です。v7で追加した87件は平均約1,649字で、概要／成り立ち・沿革／主な活動／近年の動き／キーパーソン／出典の構成とし、確認できていない事項は推測で埋めず本文に明記しています。追加87件は概要タブにも出典と活動状況の判定根拠を示しています。<br>
   イベントデータ：各地のシビックテック関連イベント184件（開催予定73件／開催済み110件／中止1件、2026年9月15日〜2027年3月開催分、2026年12月15日時点の調査）。うち94件は収録コミュニティ50件に紐付け、残り90件は自治体・大学などリスト外主催の関連イベントです。日時・会場・参加費など確認できなかった項目は「未確認」と表示しています。申込方法や最新の開催可否は、申込・出典リンク先で確認してください。地図の「イベント」表示では開催予定のみを市区町村の中心に橙の○で示し（会場の正確な位置ではありません）、オンラインのみの開催予定は地図に出さず件数を凡例に注記しています。複数日のイベントは見出しに「○日間 開始〜終了」、応募・申込の締切が分かるものは「締切 ○/○・あと○日」（基準日2026年12月15日時点）を表示し、カレンダーでは締切日にも赤い印を置いています。締切が確認できない応募系は「締切未確認」と明記します。<br>
   アクセス解析：本サイトでは、アクセス状況の把握のためGoogle Analytics（GA4）を利用しています。Google AnalyticsはCookieを使用して、閲覧したページや参照元などの情報を収集します。収集されたデータは<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>に基づいて扱われ、個人を特定する目的では利用しません。ブラウザの設定でCookieを無効にすることで、収集を拒否できます。
@@ -765,6 +766,7 @@ html,body,.panel,#groupContent,.report-body{overflow-anchor:none}
 <script src="assets/slugs.js"></script>
 <script src="assets/recommend-data.js"></script>
 <script src="assets/source-titles.js"></script>
+<script src="assets/server-providers.js"></script>
 <script>
 (function(){
 "use strict";
@@ -3155,6 +3157,18 @@ function openNational(keepView){
   if(state.mapLayer!=="groups")setMapLayer("groups");
   showNational(keepView);
 }
+/* 公式Webのサーバ会社情報：2026-12-18時点のDNS解決（IP・逆引き（PTR）・
+   CNAME）から確定できた157件のみ assets/server-providers.js に収録し、
+   URLが一致する場合だけドメインの後に小さく添える。対応表にないURL
+   （確定できないもの）とSNSリンクには何も付けない。「Cloudflare経由」
+   等はオリジンサーバが不明なため「経由」表記のまま出す。 */
+var SERVER_PROVIDERS=window.CTSERVER_PROVIDERS||{};
+function serverProviderHTML(url){
+  var p=SERVER_PROVIDERS[url];
+  if(!p&&url.slice(-1)==="/")p=SERVER_PROVIDERS[url.slice(0,-1)];
+  if(!p&&url.slice(-1)!=="/")p=SERVER_PROVIDERS[url+"/"];
+  return p?'<span class="src-provider">（'+esc(p)+'）</span>':"";
+}
 /* URLリンク化：「；」「;」「、」や空白で区切られた複数URLは1つずつ分割して
    個別のリンクにする。文末の句読点や閉じ括弧はURLに含めない。 */
 function linkify(text){
@@ -3173,7 +3187,8 @@ function linkify(text){
         trail=last+trail;part=part.slice(0,-1);
       }else break;
     }
-    return '<a href="'+esc(part)+'" target="_blank" rel="noopener">'+esc(part)+'</a>'+esc(trail);
+    return '<a href="'+esc(part)+'" target="_blank" rel="noopener">'+esc(part)+'</a>'+
+      serverProviderHTML(part)+esc(trail);
   }).join("");
 }
 function field(label,val){
@@ -3216,7 +3231,7 @@ function sourceLinkHTML(url){
     label=esc(hp.host+p);
   }
   return '<a class="src-link" href="'+esc(url)+'" target="_blank" rel="noopener">'+
-    label+'</a>';
+    label+'</a>'+serverProviderHTML(url);
 }
 /* 文中のURLを出典表示（タイトル＋ドメイン）に置き換える */
 function sourceLinkify(text){
